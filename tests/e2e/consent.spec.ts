@@ -79,7 +79,7 @@ test.describe('banner de consentimento', () => {
       await page.reload();
       await page.waitForLoadState('networkidle');
       await expect(banner(page)).toBeHidden();
-      await page.goto(locale === 'pt' ? '/projetos' : '/en/projects');
+      await page.goto(locale === 'pt' ? '/projetos/' : '/en/projects/');
       await page.waitForLoadState('networkidle');
       expect(hits.map((r) => r.url())).toEqual([]);
       await expect(page.locator('ins.adsbygoogle[data-adsbygoogle-status]')).toHaveCount(0);

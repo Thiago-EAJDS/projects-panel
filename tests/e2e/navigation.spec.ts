@@ -14,7 +14,9 @@ for (const locale of locales) {
         const nav = page.getByRole('navigation', { name: ui[locale].mainNav });
         await openMobileMenuIfPresent(page, locale);
         await nav.getByRole('link', { name: label, exact: true }).click();
-        await expect(page).toHaveURL(new RegExp(`${pathOf(key, locale)}/?$`));
+        await expect(page).toHaveURL(new RegExp(`${pathOf(key, locale)}$`));
+        // no mobile o menu fecha ao navegar; links ocultos não entram no getByRole
+        await openMobileMenuIfPresent(page, locale);
         await expect(
           page.getByRole('navigation', { name: ui[locale].mainNav }).getByRole('link', { name: label, exact: true }),
         ).toHaveAttribute('aria-current', 'page');

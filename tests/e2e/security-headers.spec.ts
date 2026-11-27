@@ -140,12 +140,10 @@ for (const [name, map] of Object.entries(sources)) {
   });
 }
 
+// docs/decisions.md: CSP ENFORCE.
 test('CSP é aplicada (não apenas Report-Only)', () => {
-  test.fixme(
-    true,
-    'CSP ainda em Report-Only por decisão de rollout; remover fixme quando o security-auditor liberar o enforce',
-  );
   for (const [name, map] of Object.entries(sources)) {
     expect(map.get('/*')?.get('content-security-policy'), name).toBeTruthy();
+    expect(map.get('/*')?.has('content-security-policy-report-only'), name).toBe(false);
   }
 });

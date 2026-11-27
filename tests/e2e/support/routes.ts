@@ -13,15 +13,15 @@ export interface RoutePair {
 /** Rotas estáticas com espelho pt/en. Projetos individuais são descobertos em runtime. */
 export const routePairs: readonly RoutePair[] = [
   { key: 'home', pt: '/', en: '/en/' },
-  { key: 'projects', pt: '/projetos', en: '/en/projects' },
-  { key: 'support', pt: '/apoie', en: '/en/support', noAds: true },
-  { key: 'about', pt: '/sobre', en: '/en/about' },
-  { key: 'contact', pt: '/contato', en: '/en/contact' },
-  { key: 'privacy', pt: '/privacidade', en: '/en/privacy', noAds: true },
-  { key: 'legal', pt: '/aviso-legal', en: '/en/legal', noAds: true },
+  { key: 'projects', pt: '/projetos/', en: '/en/projects/' },
+  { key: 'support', pt: '/apoie/', en: '/en/support/', noAds: true },
+  { key: 'about', pt: '/sobre/', en: '/en/about/' },
+  { key: 'contact', pt: '/contato/', en: '/en/contact/' },
+  { key: 'privacy', pt: '/privacidade/', en: '/en/privacy/', noAds: true },
+  { key: 'legal', pt: '/aviso-legal/', en: '/en/legal/', noAds: true },
 ];
 
-export const NOT_FOUND_PATH = '/esta-pagina-nao-existe';
+export const NOT_FOUND_PATH = '/esta-pagina-nao-existe/';
 
 export const htmlLang: Record<Locale, string> = { pt: 'pt-BR', en: 'en' };
 
@@ -71,14 +71,14 @@ export function pathOf(key: string, locale: Locale): string {
   return pair[locale];
 }
 
-/** Remove barra final (exceto raiz) para comparar caminhos com trailingSlash: 'ignore'. */
+/** Remove barra final (exceto raiz). Só para comparações tolerantes; o site é canônico COM barra (trailingSlash: 'always'). */
 export function normalizePath(path: string): string {
   return path.length > 1 ? path.replace(/\/+$/, '') : path;
 }
 
 /** Slugs de projeto listados em /projetos (vazio se ainda não há projetos publicados). */
 export async function discoverProjectSlugs(page: Page): Promise<string[]> {
-  await page.goto('/projetos');
+  await page.goto('/projetos/');
   const hrefs = await page
     .locator('main a[href^="/projetos/"]')
     .evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''));
@@ -95,8 +95,8 @@ export async function allPages(page: Page): Promise<{ path: string; locale: Loca
     { path: p.en, locale: 'en' as const, key: p.key },
   ]);
   for (const slug of await discoverProjectSlugs(page)) {
-    list.push({ path: `/projetos/${slug}`, locale: 'pt', key: `project:${slug}` });
-    list.push({ path: `/en/projects/${slug}`, locale: 'en', key: `project:${slug}` });
+    list.push({ path: `/projetos/${slug}/`, locale: 'pt', key: `project:${slug}` });
+    list.push({ path: `/en/projects/${slug}/`, locale: 'en', key: `project:${slug}` });
   }
   return list;
 }

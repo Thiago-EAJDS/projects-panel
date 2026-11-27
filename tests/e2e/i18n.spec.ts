@@ -23,7 +23,7 @@ async function checkPair(page: Page, pair: RoutePair): Promise<void> {
     await expect(canonical).toHaveCount(1);
     const canonicalUrl = new URL((await canonical.getAttribute('href')) ?? '');
     expect(canonicalUrl.protocol).toBe('https:');
-    expect(normalizePath(canonicalUrl.pathname)).toBe(normalizePath(path));
+    expect(canonicalUrl.pathname, `${path}: canonical deve terminar com /`).toBe(path);
 
     // hreflang: pt-BR, en e x-default (= pt), recíprocos e com a mesma origem do canonical
     const alternates = await page
@@ -38,7 +38,7 @@ async function checkPair(page: Page, pair: RoutePair): Promise<void> {
     ] as const) {
       const url = new URL(map.get(lang) ?? '');
       expect(url.origin, `${path} hreflang=${lang}`).toBe(canonicalUrl.origin);
-      expect(normalizePath(url.pathname), `${path} hreflang=${lang}`).toBe(normalizePath(expected));
+      expect(url.pathname, `${path} hreflang=${lang}`).toBe(expected);
     }
 
     // og:locale coerente
@@ -66,12 +66,12 @@ test('idioma, canonical e hreflang: páginas de projeto', async ({ page }) => {
   const slugs = await discoverProjectSlugs(page);
   test.skip(slugs.length === 0, 'nenhum projeto publicado ainda');
   for (const slug of slugs) {
-    await checkPair(page, { key: `project:${slug}`, pt: `/projetos/${slug}`, en: `/en/projects/${slug}` });
+    await checkPair(page, { key: `project:${slug}`, pt: `/projetos/${slug}/`, en: `/en/projects/${slug}/` });
   }
 });
 
 test('404 não tem canonical nem hreflang e é noindex', async ({ page }) => {
-  await page.goto('/pagina-inexistente-qa');
+  await page.goto('/pagina-inexistente-qa/');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);

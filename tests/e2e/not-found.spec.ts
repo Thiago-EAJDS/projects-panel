@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { NOT_FOUND_PATH, ui } from './support/routes.ts';
 
-for (const path of [NOT_FOUND_PATH, '/en/this-page-does-not-exist', '/projetos/slug-inexistente']) {
+for (const path of [NOT_FOUND_PATH, '/en/this-page-does-not-exist/', '/projetos/slug-inexistente/']) {
   test(`404 bilíngue em ${path}`, async ({ page }) => {
     const res = await page.goto(path);
     expect(res?.status()).toBe(404);

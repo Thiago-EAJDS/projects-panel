@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { contentDomains, externalLinkDomains } from '../../src/config/site.ts';
+import { contentDomains, externalLinkDomains, site } from '../../src/config/site.ts';
 import { allPages, discoverProjectSlugs, ui } from './support/routes.ts';
 
-function assertSafeExternal(href: string, rel: string, allow: readonly string[], where: string): void {
+/** allow = null: qualquer host https (links do corpo Markdown, ver docs/decisions.md). */
+function assertSafeExternal(href: string, rel: string, allow: readonly string[] | null, where: string): void {
   const url = new URL(href);
   expect(url.protocol, `${where}: ${href}`).toBe('https:');
-  expect(allow, `${where}: host fora da allowlist (${url.hostname})`).toContain(url.hostname);
+  if (allow) expect(allow, `${where}: host fora da allowlist (${url.hostname})`).toContain(url.hostname);
   const tokens = rel.split(/\s+/);
   expect(tokens, `${where}: rel de ${href}`).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
 }
@@ -16,7 +17,7 @@ test.describe('página de projeto', () => {
       const slugs = await discoverProjectSlugs(page);
       test.skip(slugs.length === 0, 'nenhum projeto publicado ainda (só _template.md)');
       for (const slug of slugs) {
-        const path = locale === 'pt' ? `/projetos/${slug}` : `/en/projects/${slug}`;
+        const path = locale === 'pt' ? `/projetos/${slug}/` : `/en/projects/${slug}/`;
         await page.goto(path);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         for (const name of [ui[locale].download, ui[locale].repository]) {
@@ -37,7 +38,10 @@ test.describe('página de projeto', () => {
   }
 });
 
-test('todo link externo do site é https, allowlist e rel=noopener noreferrer', async ({ page }) => {
+// Links de componentes (fora de <article>): https + allowlist + rel.
+// Links do corpo do projeto (dentro de <article>): qualquer https + rel (decisions.md);
+// Baixar/GitHub têm allowlist estrita no teste acima.
+test('todo link externo do site é https e rel=noopener noreferrer; fora do corpo, allowlist', async ({ page }) => {
   for (const { path } of await allPages(page)) {
     await page.goto(path);
     const links = await page.locator('a[href]').evaluateAll((els) =>
@@ -45,13 +49,15 @@ test('todo link externo do site é https, allowlist e rel=noopener noreferrer', 
         href: (a as HTMLAnchorElement).href,
         raw: a.getAttribute('href') ?? '',
         rel: a.getAttribute('rel') ?? '',
+        inBody: a.closest('article') !== null,
       })),
     );
     for (const l of links) {
       if (l.raw.startsWith('mailto:')) continue;
       const url = new URL(l.href);
-      if (url.origin === new URL(page.url()).origin) continue;
-      assertSafeExternal(l.href, l.rel, externalLinkDomains, path);
+      // origem do preview ou URL canônica de produção = link interno
+      if (url.origin === new URL(page.url()).origin || url.origin === site.url) continue;
+      assertSafeExternal(l.href, l.rel, l.inBody ? null : externalLinkDomains, path);
     }
     // nada de javascript: em links
     expect(
@@ -65,7 +71,7 @@ test.describe('filtro e busca de projetos', () => {
   test.fixme(true, 'UI ainda não existe: campo de busca e filtros em /projetos');
 
   for (const locale of ['pt', 'en'] as const) {
-    const listPath = locale === 'pt' ? '/projetos' : '/en/projects';
+    const listPath = locale === 'pt' ? '/projetos/' : '/en/projects/';
 
     test(`busca filtra a lista e anuncia o total (${locale})`, async ({ page }) => {
       await page.goto(listPath);

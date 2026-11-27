@@ -7,15 +7,15 @@
       "numberOfRuns": 3,
       "url": [
         "http://127.0.0.1:4322/",
-        "http://127.0.0.1:4322/projetos",
-        "http://127.0.0.1:4322/apoie",
-        "http://127.0.0.1:4322/sobre",
-        "http://127.0.0.1:4322/contato",
-        "http://127.0.0.1:4322/privacidade",
+        "http://127.0.0.1:4322/projetos/",
+        "http://127.0.0.1:4322/apoie/",
+        "http://127.0.0.1:4322/sobre/",
+        "http://127.0.0.1:4322/contato/",
+        "http://127.0.0.1:4322/privacidade/",
         "http://127.0.0.1:4322/en/",
-        "http://127.0.0.1:4322/en/projects",
-        "http://127.0.0.1:4322/en/support",
-        "http://127.0.0.1:4322/en/about"
+        "http://127.0.0.1:4322/en/projects/",
+        "http://127.0.0.1:4322/en/support/",
+        "http://127.0.0.1:4322/en/about/"
       ],
       "settings": {
         "formFactor": "mobile",

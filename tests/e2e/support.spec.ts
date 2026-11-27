@@ -2,13 +2,16 @@ import { expect, test } from '@playwright/test';
 import { donate } from '../../src/config/site.ts';
 import { ui } from './support/routes.ts';
 
-const supportPath = { pt: '/apoie', en: '/en/support' } as const;
+const supportPath = { pt: '/apoie/', en: '/en/support/' } as const;
 
 for (const locale of ['pt', 'en'] as const) {
   test.describe(`/apoie (${locale})`, () => {
     test('mostra chave Pix e link PayPal; sem AdSlot na página', async ({ page }) => {
       await page.goto(supportPath[locale]);
       await expect(page.getByText(donate.pix.key, { exact: true })).toBeVisible();
+      // com JS o PayPal fica na 2ª aba
+      const paypalTab = page.getByRole('tab', { name: /paypal/i });
+      if ((await paypalTab.count()) > 0) await paypalTab.click();
       const paypal = page.getByRole('link', { name: locale === 'pt' ? 'Doar com PayPal' : /paypal/i });
       await expect(paypal).toHaveAttribute('href', /^https:\/\/www\.paypal\.com\//);
       await expect(paypal).toHaveAttribute('rel', /noopener/);
