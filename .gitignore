@@ -24,3 +24,6 @@ Thumbs.db
 
 # Maestri local state
 .maestri/
+
+# generated at build time from PUBLIC_ADSENSE_CLIENT
+public/ads.txt

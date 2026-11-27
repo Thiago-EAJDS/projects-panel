@@ -35,7 +35,7 @@ gitleaks git -v      # varredura de segredos antes de cada commit
 - Mobile-first desde 320 px, alvos ≥ 44×44 px, WCAG 2.2 AA.
 - Anúncios só via `<AdSlot>`, rotulados "Publicidade" (EN: "Advertisements"), com altura reservada, nunca ao lado de Baixar/GitHub/Pix/PayPal.
 - Projetos: um `.md` por projeto em `src/content/projects/` (ver `docs/adding-a-project.md`).
-- Commits pequenos e frequentes, mensagens em inglês no imperativo. Rodar gitleaks antes.
+- Commits pequenos e frequentes, mensagens em português (pt-BR), no imperativo. Rodar gitleaks antes.
 
 ## Agentes
 
