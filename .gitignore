@@ -12,6 +12,7 @@ dist/
 
 # test / tooling output
 playwright-report/
+playwright/.cache/
 test-results/
 .lighthouseci/
 coverage/
