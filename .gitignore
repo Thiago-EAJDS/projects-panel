@@ -1,8 +1,23 @@
-.env
-.env.*
-!.env.example
+# deps / build
 node_modules/
 dist/
 .astro/
 .vercel/
 .netlify/
+
+# env (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# test / tooling output
+playwright-report/
+test-results/
+.lighthouseci/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json
