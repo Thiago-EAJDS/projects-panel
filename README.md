@@ -2,6 +2,8 @@
 
 Vitrine dos meus projetos open-source: cada projeto tem uma página com descrição, capturas de tela, plataformas e links para o código e para o download no GitHub. O site é **estático** (sem backend, login, banco ou formulários), bilíngue (pt-BR em `/`, inglês em `/en/`) e se sustenta com Google AdSense (só depois do consentimento) e doações via Pix ou PayPal.
 
+Repositório: [github.com/Thiago-EAJDS/projects-panel](https://github.com/Thiago-EAJDS/projects-panel)
+
 ## Stack
 
 - [Astro](https://astro.build/) com saída estática
@@ -72,7 +74,7 @@ Atalho: copie `src/content/projects/_template.md` para `src/content/projects/<sl
 ## Documentação
 
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — como propor mudanças
-- [`SECURITY.md`](SECURITY.md) — como relatar vulnerabilidades e hardening do repositório
+- [`SECURITY.md`](SECURITY.md) — como relatar vulnerabilidades ([Security > Report a vulnerability](https://github.com/Thiago-EAJDS/projects-panel/security/advisories/new)) e hardening do repositório
 - [`docs/adding-a-project.md`](docs/adding-a-project.md) — cadastro de projetos
 - [`docs/design-system.md`](docs/design-system.md) — tokens e componentes
 - [`docs/security-research.md`](docs/security-research.md) — pesquisa de CSP, headers e cadeia de suprimentos

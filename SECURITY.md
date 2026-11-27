@@ -6,7 +6,7 @@ Obrigado por ajudar a manter o **Thiago.dev Projects** seguro. Este documento ex
 
 **Não abra uma issue pública** para falhas de segurança. Use um destes canais privados:
 
-1. **GitHub — Private vulnerability reporting** (preferido): na aba **Security** do repositório, clique em **Report a vulnerability**. O relato fica visível só para você e para o mantenedor.
+1. **GitHub — Private vulnerability reporting** (preferido): em [github.com/Thiago-EAJDS/projects-panel](https://github.com/Thiago-EAJDS/projects-panel), abra a aba **Security** e clique em **Report a vulnerability** ([link direto](https://github.com/Thiago-EAJDS/projects-panel/security/advisories/new)). O relato fica visível só para você e para o mantenedor.
 2. **E-mail:** [thiagoeajds.dev@gmail.com](mailto:thiagoeajds.dev@gmail.com) com o assunto `[SEGURANÇA] <resumo curto>`.
 
 Inclua, se possível:
