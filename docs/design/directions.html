@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direções visuais — Thiago.dev Projects</title>
+<meta name="description" content="Duas direções visuais para escolha antes da implementação.">
+<style>
+/* =========================================================
+   Documento de decisão. Autocontido: sem fontes, imagens ou
+   scripts externos. As fontes reais (OFL, woff2) estão citadas;
+   aqui aparecem os fallbacks do sistema.
+   ========================================================= */
+
+/* ---------- Chrome do documento (neutro, fora das direções) ---------- */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #f7f7f8; color: #1d1d22;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.doc { max-width: 1180px; margin: 0 auto; padding: 32px 20px 96px; }
+.doc > header h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+.doc > header p { max-width: 70ch; margin: 0 0 8px; color: #45454f; }
+.toc { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #c9c9d1; border-radius: 8px; color: inherit; text-decoration: none; background: #fff; }
+.toc a:focus-visible { outline: 3px solid #2f5fcb; outline-offset: 2px; }
+.dir { margin-top: 56px; padding-top: 32px; border-top: 2px solid #dcdce2; }
+.dir > h2 { font-size: 26px; margin: 0 0 4px; }
+.dir .lede { font-size: 18px; max-width: 68ch; margin: 0 0 6px; }
+.dir .tone { color: #45454f; max-width: 68ch; margin: 0 0 24px; }
+h3.sec { font-size: 18px; margin: 36px 0 12px; }
+h4.sub { font-size: 15px; margin: 20px 0 8px; color: #45454f; }
+.note { font-size: 14px; color: #55555f; max-width: 75ch; }
+code { font-size: 0.9em; background: #ececf0; padding: 1px 5px; border-radius: 4px; }
+
+/* Tabela de paleta */
+.pal-wrap { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .pal-wrap { grid-template-columns: 1fr 1fr; } }
+table.pal { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border: 1px solid #dcdce2; }
+table.pal caption { text-align: left; font-weight: 600; padding: 0 0 6px; }
+table.pal th, table.pal td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ececf0; vertical-align: middle; }
+table.pal th { font-weight: 600; background: #fafafb; }
+.sw { display: inline-block; width: 28px; height: 28px; border-radius: 4px; border: 1px solid rgba(0,0,0,.2); vertical-align: middle; }
+.pass { color: #17602f; font-weight: 600; }
+
+/* Tabela de tokens gerais */
+table.tok { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border: 1px solid #dcdce2; }
+table.tok th, table.tok td { text-align: left; padding: 8px; border-bottom: 1px solid #ececf0; vertical-align: top; }
+table.tok th { width: 160px; background: #fafafb; }
+
+/* Grade de exemplos */
+.frames { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(360px, max-content)); }
+.frame-label { font-size: 13px; color: #55555f; margin: 0 0 6px; }
+.scroll-x { overflow-x: auto; padding-bottom: 8px; }
+.frame { container-type: inline-size; border: 1px solid #c9c9d1; overflow: hidden; }
+.f-m { width: 360px; }
+.f-d { width: 1080px; }
+
+/* =========================================================
+   DIREÇÃO A — "Bancada"
+   ========================================================= */
+.dA {
+  --font-display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --fs-xs: 0.8125rem; --fs-sm: 0.875rem; --fs-base: 1rem; --fs-md: 1.25rem; --fs-lg: 1.5625rem; --fs-xl: 1.953rem; --fs-2xl: 2.441rem;
+  --lh-body: 1.5; --lh-tight: 1.15;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --r-tape: 2px; --r-ctl: 4px; --r-card: 6px;
+  --shelf: 3px; /* borda inferior "prateleira" do card */
+}
+.dA.t-light {
+  color-scheme: light;
+  --bg: #EDF0F3; --surface: #FFFFFF; --text: #14202E; --muted: #4A5868;
+  --primary: #1F4FA8; --on-primary: #FFFFFF; --accent: #F5C400; --on-accent: #14202E;
+  --border: #7D8996; --border-soft: #D3D9DF; --focus: #C24400; --success: #17733F;
+}
+.dA.t-dark {
+  color-scheme: dark;
+  --bg: #0F1720; --surface: #18222E; --text: #E6EBF0; --muted: #9AA8B6;
+  --primary: #8DB4FF; --on-primary: #0F1720; --accent: #F5C400; --on-accent: #14202E;
+  --border: #5F6E7E; --border-soft: #2A3542; --focus: #FF9A4D; --success: #5BD08A;
+}
+.dA.frame { background: var(--bg); color: var(--text); font: var(--fs-base)/var(--lh-body) var(--font-body); }
+.dA :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Header A */
+.dA .hdr { background: var(--surface); border-bottom: 1px solid var(--border-soft); }
+.dA .hdr-in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); padding: var(--sp-2) var(--sp-4); }
+.dA .logo { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--on-accent); }
+.dA .logo span { background: var(--accent); padding: 2px 8px 3px; border-radius: var(--r-tape); font: 700 var(--fs-base)/1.2 var(--font-display); letter-spacing: -0.01em; }
+.dA .tools { gap: var(--sp-1); }
+.dA .nav { order: 3; flex-basis: 100%; display: flex; gap: var(--sp-1); margin: 0 calc(var(--sp-2) * -1); }
+.dA .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-2); color: var(--text); text-decoration: none; font-weight: 600; border-bottom: 2px solid transparent; }
+.dA .nav a[aria-current="page"] { border-bottom-color: var(--primary); color: var(--primary); }
+.dA .tools { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); }
+.dA .lang { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-ctl); overflow: hidden; }
+.dA .lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-weight: 700; font-size: var(--fs-sm); color: var(--text); text-decoration: none; }
+.dA .lang a[aria-current="true"] { background: var(--text); color: var(--surface); }
+.dA .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: transparent; color: var(--text); cursor: pointer; }
+@container (min-width: 720px) {
+  .dA .hdr-in { flex-wrap: nowrap; gap: var(--sp-2) var(--sp-4); padding: var(--sp-2) var(--sp-6); }
+  .dA .logo span { font-size: var(--fs-md); padding: 2px 10px 3px; }
+  .dA .tools { gap: var(--sp-2); }
+  .dA .nav { order: 0; flex-basis: auto; margin: 0 0 0 var(--sp-5); }
+}
+
+/* Corpo A */
+.dA .main { padding: var(--sp-5) var(--sp-4) var(--sp-6); display: grid; gap: var(--sp-6); }
+@container (min-width: 720px) { .dA .main { padding: var(--sp-6); } }
+
+/* Card A — título como etiqueta de gaveta */
+.dA .card { background: var(--surface); border: 1px solid var(--border-soft); border-bottom: var(--shelf) solid var(--border); border-radius: var(--r-card); padding: var(--sp-4); display: grid; gap: var(--sp-3); }
+.dA .card-title { margin: 0; font: 700 var(--fs-lg)/var(--lh-tight) var(--font-display); letter-spacing: -0.015em; }
+.dA .card-title span { background: var(--accent); color: var(--on-accent); padding: 0 8px 2px; border-radius: var(--r-tape); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.dA .status { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--muted); }
+.dA .status b { color: var(--success); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.dA .status b::before { content: ""; width: 10px; height: 10px; background: var(--success); border-radius: 1px; }
+.dA .summary { margin: 0; max-width: 62ch; }
+.dA .meta { display: grid; gap: var(--sp-2); margin: 0; font-size: var(--fs-sm); }
+.dA .meta div { display: grid; grid-template-columns: 88px 1fr; gap: var(--sp-2); align-items: start; }
+.dA .meta dt { color: var(--muted); padding-top: 3px; }
+.dA .meta dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dA .chip { display: inline-block; padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--r-ctl); font-size: var(--fs-xs); font-weight: 600; }
+.dA .chip.plat { background: var(--bg); border-color: var(--border-soft); }
+.dA .actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px dashed var(--border-soft); }
+.dA .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 44px; padding: 0 var(--sp-4); border-radius: var(--r-ctl); font: 700 var(--fs-base)/1 var(--font-body); text-decoration: none; flex: 1 1 140px; }
+.dA .btn-primary { background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); }
+.dA .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.dA .btn small { font-weight: 400; font-size: var(--fs-xs); opacity: .9; }
+@container (min-width: 720px) {
+  .dA .card { grid-template-columns: 1fr 300px; column-gap: var(--sp-6); padding: var(--sp-5) var(--sp-6); }
+  .dA .card > .head, .dA .card > .summary { grid-column: 1; }
+  .dA .card > .meta { grid-column: 2; grid-row: 1 / span 2; border-left: 1px solid var(--border-soft); padding-left: var(--sp-5); }
+  .dA .card > .actions { grid-column: 1 / -1; }
+  .dA .btn { flex: 0 0 auto; }
+}
+
+/* Anúncio A */
+.dA .ad { border: 1px dashed var(--border); border-radius: var(--r-card); padding: var(--sp-2) var(--sp-3) var(--sp-3); }
+.dA .ad-label { margin: 0 0 var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
+.dA .ad-box { min-height: 250px; display: grid; place-items: center; background: repeating-linear-gradient(135deg, transparent 0 10px, var(--border-soft) 10px 11px); color: var(--muted); font-size: var(--fs-sm); text-align: center; padding: var(--sp-3); }
+@container (min-width: 720px) { .dA .ad-box { min-height: 90px; } }
+
+/* =========================================================
+   DIREÇÃO B — "Quintal"
+   ========================================================= */
+.dB {
+  --font-display: "Recursive", ui-rounded, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; /* CASL 1, wght 700 */
+  --font-body: "Recursive", "Segoe UI", system-ui, sans-serif; /* CASL 0, wght 400 */
+  --casual: "CASL" 1; --linear: "CASL" 0;
+  --fs-xs: 0.875rem; --fs-sm: 0.9375rem; --fs-base: 1.0625rem; --fs-md: 1.275rem; --fs-lg: 1.53rem; --fs-xl: 1.836rem; --fs-2xl: 2.203rem;
+  --lh-body: 1.6; --lh-tight: 1.2;
+  --sp-1: 6px; --sp-2: 12px; --sp-3: 18px; --sp-4: 24px; --sp-5: 36px; --sp-6: 48px; --sp-7: 72px;
+  --r-ctl: 12px; --r-card: 22px; --r-pill: 999px;
+}
+.dB.t-light {
+  color-scheme: light;
+  --bg: #F2F5EE; --surface: #FFFFFF; --text: #1B2A21; --muted: #4E5E53;
+  --primary: #1E6B45; --on-primary: #FFFFFF; --accent: #8E2C6E; --on-accent: #FFFFFF;
+  --border: #7F8F84; --border-soft: #DCE4D8; --focus: #2F5FCB; --success: #2B6E12;
+  --tint: #E4EFE3; --shadow: 0 1px 2px rgba(27,42,33,.06), 0 12px 28px -14px rgba(30,107,69,.35);
+}
+.dB.t-dark {
+  color-scheme: dark;
+  --bg: #121A15; --surface: #1B2620; --text: #E8EFE9; --muted: #A3B3A8;
+  --primary: #7FD3A4; --on-primary: #121A15; --accent: #E79AC8; --on-accent: #121A15;
+  --border: #5E7265; --border-soft: #2C3A31; --focus: #8FB5FF; --success: #9BE07A;
+  --tint: #22322A; --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 16px 32px -18px rgba(0,0,0,.8);
+}
+.dB.frame { background: var(--bg); color: var(--text); font: var(--fs-base)/var(--lh-body) var(--font-body); font-variation-settings: var(--linear); }
+.dB :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Header B */
+.dB .hdr-in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) var(--sp-3); }
+.dB .logo { display: inline-flex; align-items: baseline; min-height: 44px; padding-top: 6px; text-decoration: none; color: var(--text); font: 800 var(--fs-md)/1.2 var(--font-display); font-variation-settings: var(--casual); letter-spacing: -0.01em; }
+.dB .logo em { font-style: normal; color: var(--primary); }
+.dB .logo i { display: none; font-style: normal; font-weight: 400; color: var(--muted); margin-left: 6px; font-size: var(--fs-sm); }
+.dB .nav { order: 3; flex-basis: 100%; display: flex; gap: var(--sp-1); }
+.dB .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-3); border-radius: var(--r-pill); color: var(--text); text-decoration: none; font-weight: 600; }
+.dB .nav a[aria-current="page"] { background: var(--tint); color: var(--text); }
+.dB .tools { margin-left: auto; display: flex; align-items: center; gap: var(--sp-1); }
+.dB .lang { display: inline-flex; padding: 3px; gap: 2px; background: var(--tint); border-radius: var(--r-pill); }
+.dB .lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: var(--r-pill); font-weight: 700; font-size: var(--fs-sm); color: var(--text); text-decoration: none; }
+.dB .lang a[aria-current="true"] { background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.dB .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border: 0; border-radius: var(--r-pill); background: var(--tint); color: var(--text); cursor: pointer; }
+@container (min-width: 720px) {
+  .dB .hdr-in { flex-wrap: nowrap; padding: var(--sp-3) var(--sp-6); }
+  .dB .logo i { display: inline; }
+  .dB .nav { order: 0; flex-basis: auto; margin-left: var(--sp-4); }
+}
+
+/* Corpo B */
+.dB .main { padding: var(--sp-3) var(--sp-3) var(--sp-5); display: grid; gap: var(--sp-5); }
+@container (min-width: 720px) { .dB .main { padding: var(--sp-4) var(--sp-6) var(--sp-6); } }
+
+/* Card B */
+.dB .card { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow); padding: var(--sp-4) var(--sp-3) var(--sp-3); display: grid; gap: var(--sp-2); }
+.dB .card-title { margin: 0; font: 800 var(--fs-xl)/var(--lh-tight) var(--font-display); font-variation-settings: var(--casual); letter-spacing: -0.02em; }
+.dB .status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font-size: var(--fs-sm); color: var(--muted); }
+.dB .status b { display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px; border-radius: var(--r-pill); background: var(--tint); color: var(--success); font-weight: 700; }
+.dB .status b svg { flex: none; }
+.dB .summary { margin: 0; max-width: 60ch; }
+.dB .meta { display: grid; gap: var(--sp-2); margin: var(--sp-1) 0 0; }
+.dB .meta div { display: grid; gap: 6px; }
+.dB .meta dt { font-size: var(--fs-xs); color: var(--muted); }
+.dB .meta dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dB .chip { display: inline-block; padding: 3px 12px; border-radius: var(--r-pill); border: 1px solid var(--border-soft); font-size: var(--fs-xs); }
+.dB .chip.plat { display: inline-flex; align-items: center; gap: 6px; border-color: var(--border); font-weight: 600; }
+.dB .actions { display: grid; gap: var(--sp-1); margin-top: var(--sp-2); }
+.dB .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-1); min-height: 52px; padding: 0 var(--sp-4); border-radius: var(--r-ctl); font: 700 var(--fs-base)/1 var(--font-body); text-decoration: none; }
+.dB .btn-primary { background: var(--primary); color: var(--on-primary); font-variation-settings: var(--casual); }
+.dB .btn-secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.dB .btn small { font-weight: 400; font-size: var(--fs-xs); }
+@container (min-width: 720px) {
+  .dB .card { grid-template-columns: 1.4fr 1fr; column-gap: var(--sp-5); padding: var(--sp-5); }
+  .dB .card > .head, .dB .card > .summary { grid-column: 1; }
+  .dB .card > .meta { grid-column: 2; grid-row: 1 / span 3; align-content: start; background: var(--bg); border-radius: calc(var(--r-card) - 8px); padding: var(--sp-3); margin: 0; }
+  .dB .card > .actions { grid-column: 1; display: flex; gap: var(--sp-2); }
+}
+
+/* Anúncio B */
+.dB .ad { border-radius: var(--r-card); border: 1.5px dashed var(--border); padding: var(--sp-2) var(--sp-3) var(--sp-3); }
+.dB .ad-label { margin: 0 0 var(--sp-1); font-size: var(--fs-xs); color: var(--muted); }
+.dB .ad-box { min-height: 250px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--tint); color: var(--muted); font-size: var(--fs-sm); text-align: center; padding: var(--sp-3); }
+@container (min-width: 720px) { .dB .ad-box { min-height: 90px; } }
+
+/* Especímenes tipográficos */
+.spec { background: #fff; border: 1px solid #dcdce2; padding: 16px 20px; display: grid; gap: 6px; }
+.spec .row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: baseline; }
+.spec .row > span:first-child { font-size: 12px; color: #6a6a74; }
+.spec.a { font-family: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif; color: #14202E; }
+.spec.a .disp { font-family: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.015em; }
+.spec.b { font-family: "Recursive", ui-rounded, "Segoe UI", system-ui, sans-serif; color: #1B2A21; }
+.spec.b .disp { font-weight: 800; font-variation-settings: "CASL" 1; letter-spacing: -0.02em; }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="doc">
+<header>
+  <h1>Direções visuais para Thiago.dev Projects</h1>
+  <p>Duas propostas distintas para escolher antes da implementação. Cada uma traz paleta com contraste verificado (WCAG 2.2 AA), tipografia, tokens de forma e exemplos de cabeçalho, card de projeto e anúncio, em tema claro e escuro, a 360 px e no desktop.</p>
+  <p class="note">As fontes reais não estão embutidas (arquivo sem recursos externos). O que você vê usa fontes do sistema como substituto. Todas as fontes propostas são SIL Open Font License e existem em woff2 (Fontsource / repositório oficial no GitHub), prontas para self-host.</p>
+  <ul class="toc">
+    <li><a href="#a">A. Bancada</a></li>
+    <li><a href="#b">B. Quintal</a></li>
+    <li><a href="#comparar">Como comparar</a></li>
+  </ul>
+</header>
+
+<!-- ===================================================== A ===================================================== -->
+<section class="dir" id="a" aria-labelledby="a-t">
+  <h2 id="a-t">A. Bancada</h2>
+  <p class="lede">A vitrine como uma bancada de ferramentas organizada: cada projeto é uma gaveta com etiqueta impressa, e a etiqueta amarela é a assinatura da marca.</p>
+  <p class="tone"><strong>Tom:</strong> técnico, direto, de oficina. Fala como quem mostra a ferramenta e diz o que ela faz, sem promessa. Denso o bastante para comparar projetos de relance; o amarelo aparece só em títulos e no logotipo, nunca em texto corrido.</p>
+
+  <h3 class="sec">Paleta (tokens semânticos)</h3>
+  <div class="pal-wrap">
+    <table class="pal">
+      <caption>Claro</caption>
+      <thead><tr><th>Token</th><th>Hex</th><th>Contraste (mínimo AA)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:#EDF0F3"></span> bg</td><td>#EDF0F3</td><td>fundo da página</td></tr>
+        <tr><td><span class="sw" style="background:#FFFFFF"></span> surface</td><td>#FFFFFF</td><td>cards, header</td></tr>
+        <tr><td><span class="sw" style="background:#14202E"></span> text</td><td>#14202E</td><td class="pass">16,46 surface · 14,39 bg (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#4A5868"></span> muted</td><td>#4A5868</td><td class="pass">7,27 surface · 6,36 bg (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#1F4FA8"></span> primary</td><td>#1F4FA8</td><td class="pass">7,66 surface; branco sobre ele 7,66 (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#F5C400"></span> accent</td><td>#F5C400</td><td class="pass">só preenchimento; text sobre ele 10,02 (4,5). Nunca como cor de texto (1,64).</td></tr>
+        <tr><td><span class="sw" style="background:#7D8996"></span> border</td><td>#7D8996</td><td class="pass">3,56 surface · 3,12 bg (3,0 p/ controles)</td></tr>
+        <tr><td><span class="sw" style="background:#D3D9DF"></span> border-soft</td><td>#D3D9DF</td><td>divisórias decorativas (sem exigência)</td></tr>
+        <tr><td><span class="sw" style="background:#C24400"></span> focus</td><td>#C24400</td><td class="pass">5,10 surface · 4,46 bg (3,0)</td></tr>
+        <tr><td><span class="sw" style="background:#17733F"></span> success</td><td>#17733F</td><td class="pass">5,90 surface · 5,16 bg (4,5)</td></tr>
+      </tbody>
+    </table>
+    <table class="pal">
+      <caption>Escuro</caption>
+      <thead><tr><th>Token</th><th>Hex</th><th>Contraste (mínimo AA)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:#0F1720"></span> bg</td><td>#0F1720</td><td>fundo da página</td></tr>
+        <tr><td><span class="sw" style="background:#18222E"></span> surface</td><td>#18222E</td><td>cards, header</td></tr>
+        <tr><td><span class="sw" style="background:#E6EBF0"></span> text</td><td>#E6EBF0</td><td class="pass">13,39 surface · 15,04 bg (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#9AA8B6"></span> muted</td><td>#9AA8B6</td><td class="pass">6,62 surface · 7,43 bg (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#8DB4FF"></span> primary</td><td>#8DB4FF</td><td class="pass">7,73 surface; bg sobre ele 8,68 (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#F5C400"></span> accent</td><td>#F5C400</td><td class="pass">igual ao claro (a etiqueta não muda); #14202E sobre ele 10,02</td></tr>
+        <tr><td><span class="sw" style="background:#5F6E7E"></span> border</td><td>#5F6E7E</td><td class="pass">3,07 surface · 3,45 bg (3,0)</td></tr>
+        <tr><td><span class="sw" style="background:#2A3542"></span> border-soft</td><td>#2A3542</td><td>divisórias decorativas</td></tr>
+        <tr><td><span class="sw" style="background:#FF9A4D"></span> focus</td><td>#FF9A4D</td><td class="pass">7,64 surface · 8,58 bg (3,0)</td></tr>
+        <tr><td><span class="sw" style="background:#5BD08A"></span> success</td><td>#5BD08A</td><td class="pass">8,29 surface · 9,31 bg (4,5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec">Tipografia, densidade e forma</h3>
+  <div class="spec a" aria-label="Espécime tipográfico da direção A">
+    <div class="row"><span>2xl 39 / 1.15</span><span class="disp" style="font-size:39px;line-height:1.15">Ferramentas que eu uso todo dia</span></div>
+    <div class="row"><span>xl 31</span><span class="disp" style="font-size:31px">Lotear</span></div>
+    <div class="row"><span>lg 25</span><span class="disp" style="font-size:25px">Renomeie milhares de arquivos</span></div>
+    <div class="row"><span>md 20</span><span style="font-size:20px;font-weight:700">Como instalar no Windows</span></div>
+    <div class="row"><span>base 16 / 1.5</span><span>Renomeia arquivos em lote com regras que você vê antes de aplicar. Sem conta, sem telemetria.</span></div>
+    <div class="row"><span>sm 14 · xs 13</span><span style="font-size:14px;color:#4A5868">Atualizado em 12 nov 2026. Licença MIT.</span></div>
+  </div>
+  <table class="tok" style="margin-top:16px">
+    <tr><th>Famílias</th><td><strong>Bricolage Grotesque</strong> (OFL, variável, opsz/wdth/wght) para títulos e logotipo; <strong>Atkinson Hyperlegible Next</strong> (OFL, variável) para texto, criada para baixa visão, distingue bem 0/O e l/1/I em nomes de versão e arquivo.</td></tr>
+    <tr><th>Escala</th><td>Base 16 px, razão 1,25 (terça maior): 13 · 14 · 16 · 20 · 25 · 31 · 39. Títulos 700 com tracking −1,5%; texto 400, negrito 700.</td></tr>
+    <tr><th>Densidade</th><td>Compacta. Grade de 4 px: 4 · 8 · 12 · 16 · 24 · 32 · 48. Cards mostram tudo sem expandir.</td></tr>
+    <tr><th>Raios</th><td>Etiqueta 2 px · controles 4 px · card 6 px. Quase reto, como peça de metal.</td></tr>
+    <tr><th>Sombras</th><td>Nenhuma. Profundidade vem da borda inferior de 3 px em <code>border</code> no card (a "prateleira") e de borda de 1 px nos demais.</td></tr>
+    <tr><th>Assinatura</th><td>Título do projeto impresso em fita amarela, quebrando linha como fita (box-decoration-break). Usado só em títulos de projeto e no logotipo.</td></tr>
+  </table>
+
+  <h3 class="sec">Exemplos</h3>
+  <div class="frames">
+    <div><p class="frame-label">Mobile 360 px, claro</p>
+      <div class="frame f-m dA t-light">
+        <header class="hdr"><div class="hdr-in">
+          <a class="logo" href="#a"><span>thiago.dev/projects</span></a>
+          <div class="tools">
+            <nav class="lang" aria-label="Idioma"><a href="#a" aria-current="true" lang="pt-BR">PT</a><a href="#a" lang="en">EN</a></nav>
+            <button class="icon-btn" type="button" aria-label="Usar tema escuro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+          </div>
+          <nav class="nav" aria-label="Principal"><a href="#a" aria-current="page">Projetos</a><a href="#a">Sobre</a><a href="#a">Apoiar</a></nav>
+        </div></header>
+        <main class="main">
+          <article class="card">
+            <div class="head">
+              <h3 class="card-title"><span>Lotear</span></h3>
+              <p class="status"><b>Estável</b> v2.3.1, atualizado em 12 nov 2026</p>
+            </div>
+            <p class="summary">Renomeia milhares de arquivos de uma vez com regras simples. Você vê o resultado antes de aplicar e pode desfazer.</p>
+            <dl class="meta">
+              <div><dt>Plataformas</dt><dd><span class="chip plat">Windows</span><span class="chip plat">macOS</span><span class="chip plat">Linux</span></dd></div>
+              <div><dt>Tags</dt><dd><span class="chip">arquivos</span><span class="chip">produtividade</span><span class="chip">CLI + GUI</span></dd></div>
+            </dl>
+            <div class="actions">
+              <a class="btn btn-primary" href="#a">Baixar <small>4,2 MB</small></a>
+              <a class="btn btn-secondary" href="#a">Ver no GitHub</a>
+            </div>
+          </article>
+          <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 300 × 250<br>(altura fixa, sem salto de layout)</div></aside>
+        </main>
+      </div>
+    </div>
+
+    <div><p class="frame-label">Mobile 360 px, escuro</p>
+      <div class="frame f-m dA t-dark">
+        <header class="hdr"><div class="hdr-in">
+          <a class="logo" href="#a"><span>thiago.dev/projects</span></a>
+          <div class="tools">
+            <nav class="lang" aria-label="Idioma"><a href="#a" aria-current="true" lang="pt-BR">PT</a><a href="#a" lang="en">EN</a></nav>
+            <button class="icon-btn" type="button" aria-label="Usar tema claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+          </div>
+          <nav class="nav" aria-label="Principal"><a href="#a" aria-current="page">Projetos</a><a href="#a">Sobre</a><a href="#a">Apoiar</a></nav>
+        </div></header>
+        <main class="main">
+          <article class="card">
+            <div class="head">
+              <h3 class="card-title"><span>Lotear</span></h3>
+              <p class="status"><b>Estável</b> v2.3.1, atualizado em 12 nov 2026</p>
+            </div>
+            <p class="summary">Renomeia milhares de arquivos de uma vez com regras simples. Você vê o resultado antes de aplicar e pode desfazer.</p>
+            <dl class="meta">
+              <div><dt>Plataformas</dt><dd><span class="chip plat">Windows</span><span class="chip plat">macOS</span><span class="chip plat">Linux</span></dd></div>
+              <div><dt>Tags</dt><dd><span class="chip">arquivos</span><span class="chip">produtividade</span><span class="chip">CLI + GUI</span></dd></div>
+            </dl>
+            <div class="actions">
+              <a class="btn btn-primary" href="#a">Baixar <small>4,2 MB</small></a>
+              <a class="btn btn-secondary" href="#a">Ver no GitHub</a>
+            </div>
+          </article>
+          <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 300 × 250<br>(altura fixa, sem salto de layout)</div></aside>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="sub">Desktop, claro (role horizontalmente se a tela for menor)</h4>
+  <div class="scroll-x" tabindex="0" aria-label="Exemplo desktop claro, direção A">
+    <div class="frame f-d dA t-light">
+      <header class="hdr"><div class="hdr-in">
+        <a class="logo" href="#a"><span>thiago.dev/projects</span></a>
+        <nav class="nav" aria-label="Principal"><a href="#a" aria-current="page">Projetos</a><a href="#a">Sobre</a><a href="#a">Apoiar</a></nav>
+        <div class="tools">
+          <nav class="lang" aria-label="Idioma"><a href="#a" aria-current="true" lang="pt-BR">PT</a><a href="#a" lang="en">EN</a></nav>
+          <button class="icon-btn" type="button" aria-label="Usar tema escuro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        </div>
+      </div></header>
+      <main class="main">
+        <article class="card">
+          <div class="head">
+            <h3 class="card-title"><span>Lotear</span></h3>
+            <p class="status"><b>Estável</b> v2.3.1, atualizado em 12 nov 2026</p>
+          </div>
+          <p class="summary">Renomeia milhares de arquivos de uma vez com regras simples. Você vê o resultado antes de aplicar e pode desfazer.</p>
+          <dl class="meta">
+            <div><dt>Plataformas</dt><dd><span class="chip plat">Windows</span><span class="chip plat">macOS</span><span class="chip plat">Linux</span></dd></div>
+            <div><dt>Tags</dt><dd><span class="chip">arquivos</span><span class="chip">produtividade</span><span class="chip">CLI + GUI</span></dd></div>
+            <div><dt>Licença</dt><dd>MIT</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-primary" href="#a">Baixar <small>4,2 MB</small></a>
+            <a class="btn btn-secondary" href="#a">Ver no GitHub</a>
+          </div>
+        </article>
+        <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 728 × 90 (altura fixa)</div></aside>
+      </main>
+    </div>
+  </div>
+
+  <h4 class="sub">Desktop, escuro</h4>
+  <div class="scroll-x" tabindex="0" aria-label="Exemplo desktop escuro, direção A">
+    <div class="frame f-d dA t-dark">
+      <header class="hdr"><div class="hdr-in">
+        <a class="logo" href="#a"><span>thiago.dev/projects</span></a>
+        <nav class="nav" aria-label="Main"><a href="#a" aria-current="page">Projects</a><a href="#a">About</a><a href="#a">Support</a></nav>
+        <div class="tools">
+          <nav class="lang" aria-label="Language"><a href="#a" lang="pt-BR">PT</a><a href="#a" aria-current="true" lang="en">EN</a></nav>
+          <button class="icon-btn" type="button" aria-label="Use light theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        </div>
+      </div></header>
+      <main class="main" lang="en">
+        <article class="card">
+          <div class="head">
+            <h3 class="card-title"><span>Lotear</span></h3>
+            <p class="status"><b>Stable</b> v2.3.1, updated Nov 12, 2026</p>
+          </div>
+          <p class="summary">Renames thousands of files at once with simple rules. You see the result before applying it, and you can undo.</p>
+          <dl class="meta">
+            <div><dt>Platforms</dt><dd><span class="chip plat">Windows</span><span class="chip plat">macOS</span><span class="chip plat">Linux</span></dd></div>
+            <div><dt>Tags</dt><dd><span class="chip">files</span><span class="chip">productivity</span><span class="chip">CLI + GUI</span></dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-primary" href="#a">Download <small>4.2 MB</small></a>
+            <a class="btn btn-secondary" href="#a">View on GitHub</a>
+          </div>
+        </article>
+        <aside class="ad" aria-label="Advertisement"><p class="ad-label">Advertisement</p><div class="ad-box">Reserved 728 × 90 (fixed height)</div></aside>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== B ===================================================== -->
+<section class="dir" id="b" aria-labelledby="b-t">
+  <h2 id="b-t">B. Quintal</h2>
+  <p class="lede">Um quintal onde as ferramentas ficam à vista e qualquer um pode entrar: verde de mata, roxo de açaí para apoio, formas arredondadas e uma letra com traço de mão.</p>
+  <p class="tone"><strong>Tom:</strong> acolhedor e honesto, de vizinho que fez algo útil e compartilha. Mais ar entre os elementos, alvos maiores, leitura calma. A personalidade vem da tipografia Recursive no eixo casual, nos títulos; o texto corrido fica no eixo linear, sóbrio e técnico.</p>
+
+  <h3 class="sec">Paleta (tokens semânticos)</h3>
+  <div class="pal-wrap">
+    <table class="pal">
+      <caption>Claro</caption>
+      <thead><tr><th>Token</th><th>Hex</th><th>Contraste (mínimo AA)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:#F2F5EE"></span> bg</td><td>#F2F5EE</td><td>fundo da página</td></tr>
+        <tr><td><span class="sw" style="background:#FFFFFF"></span> surface</td><td>#FFFFFF</td><td>cards</td></tr>
+        <tr><td><span class="sw" style="background:#1B2A21"></span> text</td><td>#1B2A21</td><td class="pass">15,00 surface · 13,62 bg (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#4E5E53"></span> muted</td><td>#4E5E53</td><td class="pass">6,89 surface · 6,25 bg (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#1E6B45"></span> primary</td><td>#1E6B45</td><td class="pass">6,47 surface · 5,88 bg; branco sobre ele 6,47 (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#8E2C6E"></span> accent</td><td>#8E2C6E</td><td class="pass">7,68 surface; branco sobre ele 7,68 (4,5). Reservado a Pix/PayPal/Apoiar.</td></tr>
+        <tr><td><span class="sw" style="background:#7F8F84"></span> border</td><td>#7F8F84</td><td class="pass">3,41 surface · 3,09 bg (3,0)</td></tr>
+        <tr><td><span class="sw" style="background:#DCE4D8"></span> border-soft / tint</td><td>#DCE4D8 / #E4EFE3</td><td>decorativos, sem exigência</td></tr>
+        <tr><td><span class="sw" style="background:#2F5FCB"></span> focus</td><td>#2F5FCB</td><td class="pass">5,80 surface · 5,27 bg (3,0)</td></tr>
+        <tr><td><span class="sw" style="background:#2B6E12"></span> success</td><td>#2B6E12</td><td class="pass">6,28 surface · 5,71 bg (4,5)</td></tr>
+      </tbody>
+    </table>
+    <table class="pal">
+      <caption>Escuro</caption>
+      <thead><tr><th>Token</th><th>Hex</th><th>Contraste (mínimo AA)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:#121A15"></span> bg</td><td>#121A15</td><td>fundo da página</td></tr>
+        <tr><td><span class="sw" style="background:#1B2620"></span> surface</td><td>#1B2620</td><td>cards</td></tr>
+        <tr><td><span class="sw" style="background:#E8EFE9"></span> text</td><td>#E8EFE9</td><td class="pass">13,35 surface · 15,16 bg (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#A3B3A8"></span> muted</td><td>#A3B3A8</td><td class="pass">7,12 surface · 8,08 bg (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#7FD3A4"></span> primary</td><td>#7FD3A4</td><td class="pass">8,74 surface; bg sobre ele 9,93 (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#E79AC8"></span> accent</td><td>#E79AC8</td><td class="pass">7,33 surface; bg sobre ele 8,32 (4,5)</td></tr>
+        <tr><td><span class="sw" style="background:#5E7265"></span> border</td><td>#5E7265</td><td class="pass">3,03 surface · 3,44 bg (3,0)</td></tr>
+        <tr><td><span class="sw" style="background:#2C3A31"></span> border-soft / tint</td><td>#2C3A31 / #22322A</td><td>decorativos</td></tr>
+        <tr><td><span class="sw" style="background:#8FB5FF"></span> focus</td><td>#8FB5FF</td><td class="pass">7,60 surface · 8,63 bg (3,0)</td></tr>
+        <tr><td><span class="sw" style="background:#9BE07A"></span> success</td><td>#9BE07A</td><td class="pass">9,92 surface · 11,26 bg (4,5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Success e primary são ambos verdes. O status nunca depende só da cor: leva ícone e texto ("Estável", "Beta").</p>
+
+  <h3 class="sec">Tipografia, densidade e forma</h3>
+  <div class="spec b" aria-label="Espécime tipográfico da direção B">
+    <div class="row"><span>2xl 35 / 1.2</span><span class="disp" style="font-size:35px;line-height:1.2">Ferramentas que eu uso todo dia</span></div>
+    <div class="row"><span>xl 29</span><span class="disp" style="font-size:29px">Lotear</span></div>
+    <div class="row"><span>lg 24,5</span><span class="disp" style="font-size:24.5px">Renomeie milhares de arquivos</span></div>
+    <div class="row"><span>md 20,4</span><span style="font-size:20.4px;font-weight:700">Como instalar no Windows</span></div>
+    <div class="row"><span>base 17 / 1.6</span><span style="font-size:17px">Renomeia arquivos em lote com regras que você vê antes de aplicar. Sem conta, sem telemetria.</span></div>
+    <div class="row"><span>sm 15 · xs 14</span><span style="font-size:15px;color:#4E5E53">Atualizado em 12 nov 2026. Licença MIT.</span></div>
+  </div>
+  <table class="tok" style="margin-top:16px">
+    <tr><th>Famílias</th><td><strong>Recursive</strong> (OFL, variável: wght, CASL, MONO, slnt, CRSV). Uma família só, dois papéis: títulos em CASL 1 / 800 (traço de pincel), texto em CASL 0 / 400. Bônus: MONO 1 serve para trechos de comando na página do projeto sem baixar outra fonte. Um único woff2 variável com subset latin ≈ 90–110 KB; dá para gerar dois arquivos estáticos menores se o peso pesar no Lighthouse.</td></tr>
+    <tr><th>Escala</th><td>Base 17 px, razão 1,2 (terça menor): 14 · 15 · 17 · 20,4 · 24,5 · 29,4 · 35,2. Títulos 800 com tracking −2%.</td></tr>
+    <tr><th>Densidade</th><td>Arejada. Grade de 6 px: 6 · 12 · 18 · 24 · 36 · 48 · 72. Botões com 52 px de altura no mobile.</td></tr>
+    <tr><th>Raios</th><td>Controles 12 px · card 22 px · chips e idioma em pílula (999 px). Hierarquia por raio: maior o objeto, maior o raio.</td></tr>
+    <tr><th>Sombras</th><td>Uma só, tingida de verde no claro: <code>0 1px 2px rgba(27,42,33,.06), 0 12px 28px -14px rgba(30,107,69,.35)</code>. No escuro, sombra preta mais funda e brilho interno de 1 px. Cards sem borda.</td></tr>
+    <tr><th>Assinatura</th><td>Títulos casuais da Recursive e o roxo de açaí reservado a apoio (Pix/PayPal), separando claramente "pegar a ferramenta" (verde) de "apoiar o autor" (roxo).</td></tr>
+  </table>
+
+  <h3 class="sec">Exemplos</h3>
+  <div class="frames">
+    <div><p class="frame-label">Mobile 360 px, claro</p>
+      <div class="frame f-m dB t-light">
+        <header class="hdr"><div class="hdr-in">
+          <a class="logo" href="#b">thiago<em>.dev</em><i>projetos</i></a>
+          <div class="tools">
+            <nav class="lang" aria-label="Idioma"><a href="#b" aria-current="true" lang="pt-BR">PT</a><a href="#b" lang="en">EN</a></nav>
+            <button class="icon-btn" type="button" aria-label="Usar tema escuro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+          </div>
+          <nav class="nav" aria-label="Principal"><a href="#b" aria-current="page">Projetos</a><a href="#b">Sobre</a><a href="#b">Apoiar</a></nav>
+        </div></header>
+        <main class="main">
+          <article class="card">
+            <div class="head">
+              <h3 class="card-title">Lotear</h3>
+              <p class="status"><b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Estável</b> v2.3.1, atualizado em 12 nov 2026</p>
+            </div>
+            <p class="summary">Renomeia milhares de arquivos de uma vez com regras simples. Você vê o resultado antes de aplicar e pode desfazer.</p>
+            <dl class="meta">
+              <div><dt>Funciona em</dt><dd><span class="chip plat">Windows</span><span class="chip plat">macOS</span><span class="chip plat">Linux</span></dd></div>
+              <div><dt>Assuntos</dt><dd><span class="chip">arquivos</span><span class="chip">produtividade</span><span class="chip">CLI + GUI</span></dd></div>
+            </dl>
+            <div class="actions">
+              <a class="btn btn-primary" href="#b">Baixar <small>4,2 MB</small></a>
+              <a class="btn btn-secondary" href="#b">Ver no GitHub</a>
+            </div>
+          </article>
+          <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 300 × 250<br>(altura fixa, sem salto de layout)</div></aside>
+        </main>
+      </div>
+    </div>
+
+    <div><p class="frame-label">Mobile 360 px, escuro</p>
+      <div class="frame f-m dB t-dark">
+        <header class="hdr"><div class="hdr-in">
+          <a class="logo" href="#b">thiago<em>.dev</em><i>projetos</i></a>
+          <div class="tools">
+            <nav class="lang" aria-label="Idioma"><a href="#b" aria-current="true" lang="pt-BR">PT</a><a href="#b" lang="en">EN</a></nav>
+            <button class="icon-btn" type="button" aria-label="Usar tema claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+          </div>
+          <nav class="nav" aria-label="Principal"><a href="#b" aria-current="page">Projetos</a><a href="#b">Sobre</a><a href="#b">Apoiar</a></nav>
+        </div></header>
+        <main class="main">
+          <article class="card">
+            <div class="head">
+              <h3 class="card-title">Lotear</h3>
+              <p class="status"><b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Estável</b> v2.3.1, atualizado em 12 nov 2026</p>
+            </div>
+            <p class="summary">Renomeia milhares de arquivos de uma vez com regras simples. Você vê o resultado antes de aplicar e pode desfazer.</p>
+            <dl class="meta">
+              <div><dt>Funciona em</dt><dd><span class="chip plat">Windows</span><span class="chip plat">macOS</span><span class="chip plat">Linux</span></dd></div>
+              <div><dt>Assuntos</dt><dd><span class="chip">arquivos</span><span class="chip">produtividade</span><span class="chip">CLI + GUI</span></dd></div>
+            </dl>
+            <div class="actions">
+              <a class="btn btn-primary" href="#b">Baixar <small>4,2 MB</small></a>
+              <a class="btn btn-secondary" href="#b">Ver no GitHub</a>
+            </div>
+          </article>
+          <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 300 × 250<br>(altura fixa, sem salto de layout)</div></aside>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="sub">Desktop, claro (role horizontalmente se a tela for menor)</h4>
+  <div class="scroll-x" tabindex="0" aria-label="Exemplo desktop claro, direção B">
+    <div class="frame f-d dB t-light">
+      <header class="hdr"><div class="hdr-in">
+        <a class="logo" href="#b">thiago<em>.dev</em><i>projetos</i></a>
+        <nav class="nav" aria-label="Principal"><a href="#b" aria-current="page">Projetos</a><a href="#b">Sobre</a><a href="#b">Apoiar</a></nav>
+        <div class="tools">
+          <nav class="lang" aria-label="Idioma"><a href="#b" aria-current="true" lang="pt-BR">PT</a><a href="#b" lang="en">EN</a></nav>
+          <button class="icon-btn" type="button" aria-label="Usar tema escuro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        </div>
+      </div></header>
+      <main class="main">
+        <article class="card">
+          <div class="head">
+            <h3 class="card-title">Lotear</h3>
+            <p class="status"><b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Estável</b> v2.3.1, atualizado em 12 nov 2026</p>
+          </div>
+          <p class="summary">Renomeia milhares de arquivos de uma vez com regras simples. Você vê o resultado antes de aplicar e pode desfazer.</p>
+          <dl class="meta">
+            <div><dt>Funciona em</dt><dd><span class="chip plat">Windows</span><span class="chip plat">macOS</span><span class="chip plat">Linux</span></dd></div>
+            <div><dt>Assuntos</dt><dd><span class="chip">arquivos</span><span class="chip">produtividade</span><span class="chip">CLI + GUI</span></dd></div>
+            <div><dt>Licença</dt><dd>MIT</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-primary" href="#b">Baixar <small>4,2 MB</small></a>
+            <a class="btn btn-secondary" href="#b">Ver no GitHub</a>
+          </div>
+        </article>
+        <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 728 × 90 (altura fixa)</div></aside>
+      </main>
+    </div>
+  </div>
+
+  <h4 class="sub">Desktop, escuro</h4>
+  <div class="scroll-x" tabindex="0" aria-label="Exemplo desktop escuro, direção B">
+    <div class="frame f-d dB t-dark">
+      <header class="hdr"><div class="hdr-in">
+        <a class="logo" href="#b">thiago<em>.dev</em><i>projects</i></a>
+        <nav class="nav" aria-label="Main"><a href="#b" aria-current="page">Projects</a><a href="#b">About</a><a href="#b">Support</a></nav>
+        <div class="tools">
+          <nav class="lang" aria-label="Language"><a href="#b" lang="pt-BR">PT</a><a href="#b" aria-current="true" lang="en">EN</a></nav>
+          <button class="icon-btn" type="button" aria-label="Use light theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        </div>
+      </div></header>
+      <main class="main" lang="en">
+        <article class="card">
+          <div class="head">
+            <h3 class="card-title">Lotear</h3>
+            <p class="status"><b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Stable</b> v2.3.1, updated Nov 12, 2026</p>
+          </div>
+          <p class="summary">Renames thousands of files at once with simple rules. You see the result before applying it, and you can undo.</p>
+          <dl class="meta">
+            <div><dt>Works on</dt><dd><span class="chip plat">Windows</span><span class="chip plat">macOS</span><span class="chip plat">Linux</span></dd></div>
+            <div><dt>Topics</dt><dd><span class="chip">files</span><span class="chip">productivity</span><span class="chip">CLI + GUI</span></dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-primary" href="#b">Download <small>4.2 MB</small></a>
+            <a class="btn btn-secondary" href="#b">View on GitHub</a>
+          </div>
+        </article>
+        <aside class="ad" aria-label="Advertisement"><p class="ad-label">Advertisement</p><div class="ad-box">Reserved 728 × 90 (fixed height)</div></aside>
+      </main>
+    </div>
+  </div>
+</section>
+
+<section class="dir" id="comparar" aria-labelledby="c-t">
+  <h2 id="c-t">Como comparar</h2>
+  <table class="tok">
+    <tr><th>Pergunta</th><td><strong>A. Bancada</strong></td><td><strong>B. Quintal</strong></td></tr>
+    <tr><th>Sensação</th><td>Catálogo técnico, oficina organizada</td><td>Casa aberta, conversa de vizinho</td></tr>
+    <tr><th>Densidade</th><td>Alta: mais projetos por tela</td><td>Média: menos por tela, leitura calma</td></tr>
+    <tr><th>Fontes / peso</th><td>2 famílias variáveis (≈ 2 × 40–60 KB latin)</td><td>1 família variável (≈ 90–110 KB latin)</td></tr>
+    <tr><th>Risco</th><td>Amarelo pode parecer "aviso" se usado demais; fica restrito a títulos e logotipo</td><td>Eixo casual em excesso infantiliza; fica restrito a títulos e ao botão Baixar</td></tr>
+    <tr><th>Doações</th><td>Botões Pix/PayPal em primary/secondary, separados de anúncios</td><td>Cor própria (açaí) só para apoio, separada de anúncios</td></tr>
+  </table>
+  <p class="note">Regras comuns às duas: anúncio só via <code>&lt;AdSlot&gt;</code>, rotulado "Publicidade", com altura reservada (250 px mobile, 90 px desktop) e nunca encostado em Baixar/GitHub/Pix/PayPal; alvos de toque de 44 px ou mais; foco visível com cor própria; status sempre com texto além da cor.</p>
+</section>
+</div>
+</body>
+</html>
