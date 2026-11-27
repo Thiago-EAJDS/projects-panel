@@ -33,7 +33,7 @@ gitleaks git -v      # varredura de segredos antes de cada commit
 - i18n: pt-BR em `/`, inglês em `/en/`. Todo texto de UI em `src/i18n/{pt,en}.ts`. Toda página tem espelho e hreflang.
 - Design tokens em `src/styles/global.css` e documentados em `docs/design-system.md`. Não usar cores soltas.
 - Mobile-first desde 320 px, alvos ≥ 44×44 px, WCAG 2.2 AA.
-- Anúncios só via `<AdSlot>`, rotulados "Publicidade", com altura reservada, nunca ao lado de Baixar/GitHub/Pix/PayPal.
+- Anúncios só via `<AdSlot>`, rotulados "Publicidade" (EN: "Advertisements"), com altura reservada, nunca ao lado de Baixar/GitHub/Pix/PayPal.
 - Projetos: um `.md` por projeto em `src/content/projects/` (ver `docs/adding-a-project.md`).
 - Commits pequenos e frequentes, mensagens em inglês no imperativo. Rodar gitleaks antes.
 

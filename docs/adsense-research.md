@@ -234,9 +234,9 @@ Fonte: https://support.google.com/adsense/answer/16283098?hl=en
 
 ## 6. Dúvidas / decisões pendentes para o dono
 
-1. **[DECIDIR]** Mensagem de estados dos EUA em Privacidade e mensagens: ativar? (Novas leis em 2027: Louisiana, Vermont, Oklahoma, Alabama, segundo o anúncio de 16/11/2026.)
-2. **[DECIDIR]** Anúncios automáticos (âncora/vinheta): recomendo **desligar**.
-3. **[DECIDIR]** Prazo de revalidação do consentimento (sugestão: 12 meses).
+1. **[DECIDIDO 2026-11-27: ativar]** Mensagem de estados dos EUA em Privacidade e mensagens. (Novas leis em 2027: Louisiana, Vermont, Oklahoma, Alabama, segundo o anúncio de 16/11/2026.)
+2. **[DECIDIDO 2026-11-27: desligados]** Anúncios automáticos (âncora/vinheta).
+3. **[DECIDIDO 2026-11-27: 12 meses ou mudança da versão da política]** Prazo de revalidação do consentimento.
 4. **[DECIDIR]** Rótulo inglês: "Advertisements" (política) vs "Advertisement" (CLAUDE.md atual).
 5. **[VERIFICAR]** Cookies gravados pelo CMP do Google no EEA e retenção de logs da Vercel, para a política de privacidade.
 6. **[VERIFICAR]** Enquadramento como agente de pequeno porte (Res. CD/ANPD nº 2/2022).

@@ -346,24 +346,52 @@ Pílula: fundo `tint`, raio pílula, `text-sm` 700, ícone 14 px + palavra.
 |---|---|
 | Container | `<aside aria-label="Publicidade">` (en: `aria-label="Advertisements"`), borda tracejada `border` 1 px, `radius-card`, padding `space-2 space-3 space-3` |
 | Rótulo | Texto visível "Publicidade" / "Advertisements", `muted` `text-xs`, acima do anúncio |
-| Área | Fundo `tint`, `radius-ctl`, **altura reservada**: 250 px (< 720 px), 90 px (≥ 720 px), ou a definida por slot. `overflow: hidden` |
+| Área | Fundo `tint`, `radius-ctl`, **altura reservada por posição** (tabela abaixo; o rótulo fica fora dela). `overflow: hidden`. (Ledger) |
 | Distância | Nunca adjacente a Baixar/GitHub/Pix/PayPal: no mínimo `space-6` (32 px) e um elemento de conteúdo entre eles. Nunca dentro de um card de projeto |
-| Proibido | Imitar card de projeto ou botão; usar `primary`/`accent`; texto "Baixar" perto |
+| Proibido | Imitar card de projeto ou botão; usar `primary`/`accent`; texto "Baixar" perto; `position: sticky`/`fixed`; cobrir conteúdo |
+
+**Alturas reservadas por posição (Ledger).** `min-height` no contêiner e tamanho fixo no `<ins>` com `data-full-width-responsive="false"`, para o anúncio nunca passar da altura reservada (sem CLS):
+
+| Posição | < 720 px | ≥ 720 px | Tamanho-alvo |
+|---|---|---|---|
+| Topo (abaixo do header, antes do conteúdo) | 100 px | 90 px | 320×100 / 728×90 |
+| Entre cards da listagem (no máx. 1 a cada 6 cards) | 250 px | 250 px | 300×250 |
+| Lateral (só ≥ 1024 px, não sticky) | não renderiza | 600 px | 300×600 |
+| Antes do footer (longe de Pix/PayPal/GitHub do footer) | 100 px | 90 px | 320×100 / 728×90 |
+
+**Estados (Ledger):**
+
+| Estado | Comportamento |
+|---|---|
+| Sem decisão / `npm run dev` | Placeholder neutro com a mesma altura: só o rótulo e fundo `tint`. Sem link, sem CTA, sem doação |
+| Recusou | `<html data-ads="off">` (setado pelo bootstrap antes do primeiro paint) e `.ad-slot { display: none }`. Nenhum script do Google |
+| Aceitou, `data-ad-status="unfilled"` | **Não** usar `display: none` no contêiner (gera CLS). Ocultar só o `<ins>` e manter a altura com o placeholder |
+| `PUBLIC_ADS_ENABLED=false` | O build não renderiza slots |
+
+**Limites (Ledger):** no máx. 2 slots por página no mobile. Sem slot em privacidade, aviso legal, 404 e páginas sem conteúdo próprio. Anúncios automáticos (âncora, vinheta e demais formatos automáticos) **desligados** no painel AdSense (decisão do dono). Rótulos aceitos pela política: "Publicidade" e "Advertisements" (não "Advertisement", "Links úteis" ou "Recursos"). Fontes: posição de anúncios, https://support.google.com/adsense/answer/1346295?hl=pt-BR · rótulos, https://support.google.com/adsense/answer/3394713?hl=pt-BR · `data-ad-status`, https://support.google.com/adsense/answer/10762946?hl=en
 
 ### 6.7 Banner de consentimento
 
-Aparece na primeira visita, fixo no rodapé, sem bloquear a página. Sem anúncios personalizados até a escolha.
+Aparece em todos os países, fixo no rodapé, sem bloquear a página. **Nenhum script do Google e nenhum anúncio até "Aceitar"** (nem anúncio não personalizado). (Ledger)
+
+**Quando aparece (Ledger):** sem registro de consentimento; registro com mais de **12 meses** (`consent.v1.ts`); ou versão da política diferente da atual (`consent.v1.policy`). Também ao clicar no link fixo do footer "Preferências de privacidade" / "Privacy preferences", presente em todas as páginas (revogação tão fácil quanto consentir, LGPD art. 8º, §5º).
 
 | Parte | Especificação |
 |---|---|
-| Container | `<section role="region" aria-labelledby="...">`, `surface-2`, borda `border-soft`, `radius-card` (cantos inferiores 0 no mobile), `shadow-1`, padding `space-4`, max-width 720 px centralizado |
+| Container | `<section role="region" aria-labelledby="...">`, `surface-2`, borda `border-soft`, `radius-card` (cantos inferiores 0 no mobile), `shadow-1`, padding `space-4`, max-width 720 px centralizado. Oculto no HTML; o script o mostra (sem JS: sem banner e sem anúncio). (Ledger) |
 | Título | Atkinson 700 `text-base`: "Cookies e anúncios" / "Cookies and ads" |
-| Texto | `text-sm`, 2 frases no máximo, link "Política de privacidade" em `primary` sublinhado |
-| Ações | Dois botões de **mesmo peso visual** (ambos `secondary`): "Aceitar" / "Accept" e "Recusar" / "Decline". Mais "Escolher" / "Choose" como link, se houver CMP. Nada de botão de aceite destacado e recusa escondida |
+| Texto | `text-sm`, 2 frases no máximo, link "Política de privacidade" em `primary` sublinhado. Precisa nomear o Google AdSense e a finalidade, e dizer que recusar não muda o site. (Ledger) Sugestão: "Usamos o Google AdSense para exibir anúncios, que usa cookies e pode personalizá-los. Se recusar, o site funciona igual, sem anúncios." / "We use Google AdSense to show ads, which uses cookies and may personalize them. If you decline, the site works the same, without ads." |
+| Ações | **Três** botões de **mesmo tamanho, cor e peso** (todos `secondary`, ≥ 44 × 44 px): "Recusar" / "Decline", "Personalizar" / "Customize", "Aceitar" / "Accept". Mesma ordem nos dois idiomas. Nada de aceite destacado, recusa em link ou opção de gerenciar escondida (Guia ANPD: rejeitar com o mesmo destaque do aceitar e opção de gerenciar já no 1º nível). (Ledger) |
+| Personalizar (2º nível) | Expande no próprio banner. Categorias: **Necessários** (sempre ativos, sem controle: tema e registro de consentimento) e **Publicidade (Google AdSense)**, switch **desligado por padrão**. Botão "Salvar escolhas" / "Save choices", também `secondary`. Nada pré-marcado. (Ledger) |
+| Fechar (X) | Evitar. Se existir, equivale a "Recusar". (Ledger) |
+| Após escolher | Grava `localStorage['ads-consent']` (`on`/`off`) e `consent.v1` (`{v, ads, ts, policy}`). Aceitar carrega o AdSense; recusar não carrega nada. Revogar um aceite **recarrega a página** (script carregado não se descarrega). (Ledger) |
 | Teclado | Entra na ordem de foco logo após o skip link; não prende o foco; Esc não fecha sem escolha |
 | Movimento | Entra com fade de `duration-base`; sem movimento com reduced motion |
+| Não cobrir | Enquanto visível, `padding-bottom` no `<body>` igual à altura do banner, para o fim da página continuar alcançável. (Ledger) |
 
-Detalhes legais (TCF, CMP certificada pelo Google) ficam com monetization-compliance.
+**Camadas do Google após "Aceitar" (Ledger):** no EEA/UK/CH o Google mostra a mensagem TCF da CMP certificada (Privacidade e mensagens). Nos estados dos EUA com lei de privacidade, mostra a mensagem de opt-out (**ativada**, decisão do dono). Essas mensagens são do Google e não seguem este design system. No EEA/UK/CH, o painel "Preferências de privacidade" oferece também "Alterar consentimento de anúncios (Google)", que chama `googlefc.showRevocationMessage()` só se o script já carregou.
+
+Fontes: LGPD arts. 5º XII, 8º e 9º, https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm · Guia orientativo ANPD "Cookies e proteção de dados pessoais" (out/2022), https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais · Exigência de CMP certificada, https://support.google.com/adsense/answer/13554116?hl=en. Detalhes em `docs/adsense-research.md`.
 
 ### 6.8 Tabs
 
