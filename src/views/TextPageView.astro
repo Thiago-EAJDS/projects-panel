@@ -1,0 +1,22 @@
+---
+/**
+ * Placeholder for prose pages (about, privacy, legal). Final copy comes from
+ * docs-writer / monetization-compliance. privacy/legal must NEVER contain <AdSlot>.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  route: 'about' | 'privacy' | 'legal';
+}
+
+const { locale, route } = Astro.props;
+const dict = t(locale).pages[route];
+---
+
+<BaseLayout locale={locale} page={{ route }} title={dict.title} description={dict.description}>
+  <h1>{dict.title}</h1>
+  <p>{dict.description}</p>
+  <slot />
+</BaseLayout>

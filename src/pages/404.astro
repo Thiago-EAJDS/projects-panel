@@ -1,0 +1,23 @@
+---
+/** Single 404 for both languages (static hosts serve one 404.html). No ads. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pathFor, t } from '../i18n/index.ts';
+
+const pt = t('pt').pages.notFound;
+const en = t('en').pages.notFound;
+---
+
+<BaseLayout locale="pt" page={null} title={pt.title} description={pt.description} noindex>
+  <h1>{pt.title}</h1>
+  <p>{pt.description}</p>
+  <p>
+    <a href={pathFor({ route: 'home' }, 'pt')}>{pt.back}</a>
+  </p>
+  <section lang="en" aria-labelledby="nf-en">
+    <h2 id="nf-en">{en.title}</h2>
+    <p>{en.description}</p>
+    <p>
+      <a href={pathFor({ route: 'home' }, 'en')}>{en.back}</a>
+    </p>
+  </section>
+</BaseLayout>

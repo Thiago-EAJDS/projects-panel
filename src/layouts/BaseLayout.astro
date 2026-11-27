@@ -1,0 +1,67 @@
+---
+/**
+ * Semantic skeleton only; visual design comes later (Loom).
+ * Head: title, description, canonical, hreflang alternates, OG/Twitter basics.
+ */
+import '../styles/global.css';
+import ThemeBootstrap from '../components/ThemeBootstrap.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../config/site.ts';
+import { alternatesFor, localeMeta, pathFor, t, type Locale, type PageRef } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  /** null = page without a mirror (404): no canonical/hreflang. */
+  page: PageRef | null;
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { locale, page, title, description, noindex = false } = Astro.props;
+const dict = t(locale);
+const siteUrl = Astro.site?.origin ?? site.url;
+const fullTitle = page?.route === 'home' ? site.name : `${title} · ${site.name}`;
+const desc = description ?? dict.meta.defaultDescription;
+const canonical = page ? new URL(pathFor(page, locale), siteUrl).href : null;
+const alternates = page ? alternatesFor(page, siteUrl) : [];
+const meta = localeMeta[locale];
+---
+
+<!doctype html>
+<html lang={meta.lang} data-ads="unset">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeBootstrap />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+    ))}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={site.name}
+      href={locale === 'en' ? '/en/rss.xml' : '/rss.xml'}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:locale" content={meta.og} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a href="#main">{dict.a11y.skipToContent}</a>
+    <SiteHeader locale={locale} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+  </body>
+</html>

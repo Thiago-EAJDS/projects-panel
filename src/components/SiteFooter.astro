@@ -1,0 +1,35 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import { site } from '../config/site.ts';
+import { pathFor, t, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<footer>
+  <ul>
+    <li>
+      <a href={pathFor({ route: 'privacy' }, locale)}>{dict.nav.privacy}</a>
+    </li>
+    <li>
+      <a href={pathFor({ route: 'legal' }, locale)}>{dict.nav.legal}</a>
+    </li>
+    <li>
+      <ExternalLink href={site.github.url}>GitHub</ExternalLink>
+    </li>
+  </ul>
+  <!-- Opened by the consent module in /scripts/main.js; inert without JS. -->
+  <button type="button" data-consent-open hidden>
+    {dict.footer.privacyPreferences}
+  </button>
+  <p>
+    <small>
+      © {new Date().getFullYear()} {site.author}. {dict.footer.rights}
+    </small>
+  </p>
+</footer>

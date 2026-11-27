@@ -1,0 +1,1 @@
+(function(){var d=document.documentElement,t,c;try{t=localStorage.getItem('theme');c=localStorage.getItem('ads-consent')}catch{t=c=null}if(t==='dark'||t==='light'){d.setAttribute('data-theme',t)}d.setAttribute('data-ads',c==='on'?'on':c==='off'?'off':'unset');var s=document.createElement('script');s.src='/scripts/main.js';s.type='module';document.head.appendChild(s)})();

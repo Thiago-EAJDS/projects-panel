@@ -1,0 +1,12 @@
+---
+/**
+ * THE ONLY inline script allowed on the site. Its exact text lives in
+ * src/scripts/bootstrap.inline.js; its sha256 goes into the CSP and is
+ * verified against dist/ by `npm run build` (scripts/security-headers.ts).
+ * Changing the file changes the hash: run `npm run headers:write` afterwards.
+ */
+import source from '../scripts/bootstrap.inline.js?raw';
+const code = source.trim();
+---
+
+<script is:inline set:html={code} />

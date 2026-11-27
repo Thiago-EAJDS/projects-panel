@@ -1,0 +1,38 @@
+---
+/**
+ * The ONLY way to place an ad. Renders nothing unless ads are enabled for the
+ * build (PUBLIC_ADS_ENABLED=true + client + slot id) AND for the page
+ * (`enabled`, e.g. project frontmatter `ads`). Never on privacy/legal/404.
+ * Never adjacent to Download/GitHub/Pix/PayPal. No inline script: the
+ * adsbygoogle push() runs in /scripts/main.js after consent.
+ * Visual (reserved min-height per format) belongs to Loom; see docs/adsense-research.md §4.
+ */
+import { t, type Locale } from '../i18n/index.ts';
+
+type SlotName = 'top' | 'infeed' | 'sidebar' | 'footer';
+
+interface Props {
+  locale: Locale;
+  name: SlotName;
+  enabled?: boolean;
+}
+
+const { locale, name, enabled = true } = Astro.props;
+const env = import.meta.env;
+const client = env.PUBLIC_ADSENSE_CLIENT?.trim() ?? '';
+const slotIds: Record<SlotName, string | undefined> = {
+  top: env.PUBLIC_ADSENSE_SLOT_TOP,
+  infeed: env.PUBLIC_ADSENSE_SLOT_INFEED,
+  sidebar: env.PUBLIC_ADSENSE_SLOT_SIDEBAR,
+  footer: env.PUBLIC_ADSENSE_SLOT_FOOTER,
+};
+const slotId = slotIds[name]?.trim() ?? '';
+const show = enabled && env.PUBLIC_ADS_ENABLED === 'true' && /^ca-pub-\d{16}$/.test(client) && /^\d+$/.test(slotId);
+---
+
+{show && (
+  <aside class="ad-slot" data-ad-slot-name={name} aria-label={t(locale).ad.label}>
+    <p>{t(locale).ad.label}</p>
+    <ins class="adsbygoogle" data-ad-client={client} data-ad-slot={slotId} />
+  </aside>
+)}

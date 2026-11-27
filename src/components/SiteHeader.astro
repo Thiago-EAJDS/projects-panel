@@ -1,0 +1,41 @@
+---
+import { site } from '../config/site.ts';
+import { localeMeta, pathFor, t, type Locale, type PageRef } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  page: PageRef | null;
+}
+
+const { locale, page } = Astro.props;
+const dict = t(locale);
+const other: Locale = locale === 'pt' ? 'en' : 'pt';
+const otherHref = pathFor(page ?? { route: 'home' }, other);
+const nav = [
+  { route: 'projects', label: dict.nav.projects },
+  { route: 'support', label: dict.nav.support },
+  { route: 'about', label: dict.nav.about },
+  { route: 'contact', label: dict.nav.contact },
+] as const;
+---
+
+<header>
+  <a href={pathFor({ route: 'home' }, locale)}>{site.name}</a>
+  <nav aria-label={dict.a11y.mainNav}>
+    <ul>
+      {nav.map((item) => (
+        <li>
+          <a
+            href={pathFor({ route: item.route }, locale)}
+            aria-current={page?.route === item.route ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <a href={otherHref} hreflang={localeMeta[other].hreflang} lang={localeMeta[other].lang}>
+    {dict.nav.switchTo}
+  </a>
+</header>

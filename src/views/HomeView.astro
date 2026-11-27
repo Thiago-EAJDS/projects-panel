@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { pathFor, t, type Locale } from '../i18n/index.ts';
+import { getProjects } from '../lib/projects.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale).pages.home;
+const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 6);
+---
+
+<BaseLayout locale={locale} page={{ route: 'home' }} title={dict.title} description={dict.description}>
+  <h1>{dict.title}</h1>
+  <p>{dict.description}</p>
+  {featured.length > 0 && (
+    <section aria-labelledby="featured-heading">
+      <h2 id="featured-heading">{dict.featured}</h2>
+      <ProjectList locale={locale} projects={featured} />
+    </section>
+  )}
+  <p>
+    <a href={pathFor({ route: 'projects' }, locale)}>{dict.allProjects}</a>
+  </p>
+</BaseLayout>

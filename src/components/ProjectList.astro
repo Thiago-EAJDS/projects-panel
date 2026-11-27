@@ -1,0 +1,28 @@
+---
+import { pathFor, t, type Locale } from '../i18n/index.ts';
+import type { Project } from '../lib/projects.ts';
+
+interface Props {
+  locale: Locale;
+  projects: Project[];
+}
+
+const { locale, projects } = Astro.props;
+const dict = t(locale);
+---
+
+<ul>
+  {projects.map((p) => (
+    <li>
+      <article>
+        <h3>
+          <a href={pathFor({ route: 'project', slug: p.data.slug }, locale)}>{p.data.title}</a>
+        </h3>
+        <p>{p.data.summary[locale]}</p>
+        <p>
+          {dict.pages.project.status[p.data.status]} · {p.data.platforms.map((pl) => dict.platforms[pl]).join(', ')}
+        </p>
+      </article>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,52 @@
+---
+/** Donations. NO <AdSlot> on this page (policy: never next to Pix/PayPal). */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import paypalQr from '../assets/donate/paypal-qr.png';
+import { donate } from '../config/site.ts';
+import { t, type Locale } from '../i18n/index.ts';
+import { buildPixPayload } from '../lib/pix.ts';
+import { qrSvg } from '../lib/qr.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale).pages.support;
+const { pix, paypal } = donate;
+const pixPayload = buildPixPayload({ key: pix.key, name: pix.receiverName, city: pix.city });
+/** Generated at build time from our own payload (trusted, no user input). */
+const pixSvg = await qrSvg(pixPayload, { label: `${dict.pixQrLabel} ${pix.receiverDisplayName}` });
+---
+
+<BaseLayout locale={locale} page={{ route: 'support' }} title={dict.title} description={dict.description}>
+  <h1>{dict.title}</h1>
+  <p>{dict.intro}</p>
+
+  <section aria-labelledby="pix-heading">
+    <h2 id="pix-heading">{dict.pixTitle}</h2>
+    <div set:html={pixSvg} />
+    <dl>
+      <dt>{dict.pixReceiver}</dt>
+      <dd>{pix.receiverDisplayName}</dd>
+      <dt>{dict.pixKey}</dt>
+      <dd>
+        <code>{pix.key}</code>
+      </dd>
+      <dt>{dict.pixCopyPaste}</dt>
+      <dd>
+        <code data-copy>{pixPayload}</code>
+      </dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="paypal-heading">
+    <h2 id="paypal-heading">{dict.paypalTitle}</h2>
+    <Image src={paypalQr} alt={dict.paypalQrAlt} />
+    <p>
+      <ExternalLink href={paypal.url}>{dict.paypalLink}</ExternalLink>
+    </p>
+  </section>
+</BaseLayout>

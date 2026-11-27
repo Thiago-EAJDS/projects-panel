@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import { contentDomains } from '../config/site.ts';
+import { localeMeta, t, type Locale } from '../i18n/index.ts';
+import { renderProjectBody, type Project } from '../lib/projects.ts';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const { data } = project;
+const dict = t(locale);
+const labels = dict.pages.project;
+/** Sanitised by rehype-sanitize in lib/markdown.ts. */
+const bodyHtml = await renderProjectBody(project, locale);
+const date = new Intl.DateTimeFormat(localeMeta[locale].lang, { dateStyle: 'long', timeZone: 'UTC' }).format(
+  data.updatedAt,
+);
+// data.ads gates <AdSlot enabled={data.ads}> once ad placement is designed (Loom/Ledger).
+---
+
+<BaseLayout
+  locale={locale}
+  page={{ route: 'project', slug: data.slug }}
+  title={data.title}
+  description={data.summary[locale]}
+>
+  <article>
+    <header>
+      <h1>{data.title}</h1>
+      <p>{data.summary[locale]}</p>
+      <p>{labels.status[data.status]}</p>
+    </header>
+    <ul>
+      <li>
+        <ExternalLink href={data.downloadUrl} allowlist={contentDomains}>
+          {labels.download}
+        </ExternalLink>
+      </li>
+      <li>
+        <ExternalLink href={data.repoUrl} allowlist={contentDomains}>
+          {labels.repository}
+        </ExternalLink>
+      </li>
+    </ul>
+    <dl>
+      <dt>{labels.version}</dt>
+      <dd>{data.version}</dd>
+      <dt>{labels.updatedAt}</dt>
+      <dd>
+        <time datetime={data.updatedAt.toISOString().slice(0, 10)}>{date}</time>
+      </dd>
+      <dt>{labels.license}</dt>
+      <dd>{data.license}</dd>
+      <dt>{labels.platforms}</dt>
+      <dd>{data.platforms.map((p) => dict.platforms[p]).join(', ')}</dd>
+      {data.tags.length > 0 && (
+        <>
+          <dt>{labels.tags}</dt>
+          <dd>{data.tags.join(', ')}</dd>
+        </>
+      )}
+    </dl>
+    {data.disclaimer && <p role="note">{data.disclaimer[locale]}</p>}
+    <div set:html={bodyHtml} />
+    {data.screenshots.length > 0 && (
+      <section aria-labelledby="screenshots-heading">
+        <h2 id="screenshots-heading">{labels.screenshots}</h2>
+        {data.screenshots.map((s) => (
+          <figure>
+            <Image src={s.src} alt={s.alt[locale]} />
+          </figure>
+        ))}
+      </section>
+    )}
+  </article>
+</BaseLayout>
