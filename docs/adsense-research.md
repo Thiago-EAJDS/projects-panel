@@ -67,11 +67,11 @@ Portanto a regra do projeto "recusar = sem script de anúncio" só se cumpre com
 ### 1.5 Fluxo concreto recomendado (opção b)
 
 1. **Primeira visita (qualquer país):** sem anúncio e sem script do Google. Slots com altura reservada e placeholder neutro rotulado "Publicidade". Banner próprio (pt/en) com **Aceitar / Recusar / Personalizar**, mesmo peso visual.
-2. **Recusar:** grava `{ads:false}` no `localStorage`. O `adsbygoogle.js` nunca é carregado. Os slots somem (ver §4.3 sobre CLS).
-3. **Aceitar:** grava `{ads:true}`. O script externo `src/scripts/consent.ts` injeta `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8292392407762438` (`async`, `crossorigin="anonymous"`) e faz `push({})` dos slots.
+2. **Recusar:** grava `ads-consent=off` e o registro `consent.v1` no `localStorage`. O `adsbygoogle.js` nunca é carregado. Os slots somem (ver §4.3 sobre CLS).
+3. **Aceitar:** grava `ads-consent=on` e o registro `consent.v1`. O script externo `src/scripts/consent.ts` injeta `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8292392407762438` (`async`, `crossorigin="anonymous"`) e faz `push({})` dos slots.
    - **EEA/UK/CH:** o AdSense exibe a mensagem europeia do Google (publicada em Privacidade e mensagens, TCF). O anúncio respeita o TC string: limitado, não personalizado ou personalizado.
    - **Brasil/resto do mundo:** sem mensagem do Google (exceto estados dos EUA, se ativada). Anúncios servidos normalmente.
-4. **Revogar a qualquer momento:** link fixo no rodapé, "Preferências de privacidade" / "Privacy preferences", reabre o banner próprio. Ao revogar, grava `{ads:false}` e **recarrega a página**, porque um script carregado não se descarrega. No EEA o mesmo painel oferece "Alterar consentimento de anúncios (Google)", que chama `googlefc.showRevocationMessage()` (só se o script já carregou).
+4. **Revogar a qualquer momento:** link fixo no rodapé, "Preferências de privacidade" / "Privacy preferences", reabre o banner próprio. Ao revogar, grava `ads-consent=off` e **recarrega a página**, porque um script carregado não se descarrega. No EEA o mesmo painel oferece "Alterar consentimento de anúncios (Google)", que chama `googlefc.showRevocationMessage()` (só se o script já carregou).
 5. **Configuração no painel AdSense (dono do site):** publicar mensagem "Regulamentações europeias" com 3 botões (inclui "Não consentir"), idiomas pt + en. URL da política de privacidade = `/en/privacy` e `/privacidade`. Ativar "Maximize message coverage". Mensagem de estados dos EUA: opcional **[DECIDIR]**.
 
 Alternativa futura: se o volume no EEA justificar, migrar para (a) ou para `googlefc.controlledMessagingFunction`. Hoje não compensa.
@@ -104,7 +104,8 @@ Aplicação ao projeto:
 | Categorias | **Necessários** (sempre ativos: tema e o próprio registro de consentimento) · **Publicidade (Google AdSense)** (opt-in) |
 | Botões 1º nível | `Aceitar` · `Recusar` · `Personalizar`: mesmo tamanho, cor e peso; alvo ≥ 44×44 px |
 | Fechar (X) | Se existir, equivale a **Recusar** |
-| Registro | `localStorage['consent.v1'] = {"v":1,"ads":true\|false,"ts":"<ISO-8601>","policy":"<versão da política>"}` (atende também ao registro de data/hora exigido pela política da UE) |
+| Estado | `localStorage['ads-consent'] = 'on' \| 'off'` (ausente = não decidido). Lido pelo bootstrap do tema (§4.3) |
+| Registro | `localStorage['consent.v1'] = {"v":1,"ads":"on"\|"off","ts":"<ISO-8601>","policy":"<versão da política>"}` (atende também ao registro de data/hora exigido pela política da UE) |
 | Revalidação | Pedir de novo quando `policy` mudar ou após 12 meses **[DECIDIR** prazo; o guia não fixa um] |
 | Revogar | Link "Preferências de privacidade" no rodapé de todas as páginas |
 | Sem JS | O banner não aparece, nenhum anúncio carrega (padrão seguro) |
@@ -217,7 +218,7 @@ Limite mobile sugerido: **no máx. 2 slots por página** (topo + 1 in-feed ou ro
 - Após a requisição, o AdSense põe `data-ad-status="filled"|"unfilled"` no `<ins class="adsbygoogle">`. Não confundir com `data-adsbygoogle-status`. Só funciona na janela principal. Com "Fill empty in-page ads" ativo, vale só para os não otimizados.
 - O Google mostra como esconder com `ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }`. Ele **desaconselha** carregar o bloco oculto para revelar depois.
 - **Recomendação:** **não** usar `display:none` (gera CLS). Manter a altura do contêiner e mostrar placeholder neutro (fundo `--color-surface-muted`, sem link, sem CTA, sem doação). Para isso, estilizar o **contêiner** via `:has(ins[data-ad-status="unfilled"])` ou ocultar só o `<ins>` e manter o contêiner com `min-height`.
-- **Recusou consentimento / sem `PUBLIC_ADS_ENABLED`:** o ideal é o slot nem ocupar espaço. Para evitar CLS, o estado precisa ser conhecido **antes do primeiro paint**. Proposta: o bootstrap inline do tema (já liberado por hash) também lê `consent.v1` e seta `<html data-ads="on|off|unset">`. CSS: `[data-ads="off"] .ad-slot{display:none}`. Isso **muda o hash do inline**: coordenar com Sentinel. Alternativa sem mexer no inline: sempre reservar o espaço com placeholder neutro.
+- **Recusou consentimento / sem `PUBLIC_ADS_ENABLED`:** o ideal é o slot nem ocupar espaço. Para evitar CLS, o estado precisa ser conhecido **antes do primeiro paint**. **Aprovado pelo Sentinel** (docs/security-research.md §8.1/§9 D3): o bootstrap inline do tema (continua o único inline; hash recalculado no build sobre `dist/`) lê `localStorage['ads-consent']` dentro de `try/catch`. Ele **só compara com os literais `'on'`/`'off'`** e seta `<html data-ads="on"|"off"|"unset">` com valor literal, **nunca o valor cru**. CSS: `[data-ads="off"] .ad-slot{display:none}`. Com `PUBLIC_ADS_ENABLED=false`, o build não renderiza slots.
 
 ---
 
@@ -225,7 +226,7 @@ Limite mobile sugerido: **no máx. 2 slots por página** (topo + 1 in-feed ou ro
 
 Fonte: https://support.google.com/adsense/answer/16283098?hl=en
 
-- O Google **só suporta CSP estrita (nonce + `'strict-dynamic'`)**. Ele **não** publica allowlist de domínios ("os domínios mudam com o tempo"). Site estático não gera nonce por requisição. Alternativa: **CSP estrita por hash**, `script-src 'sha256-<bootstrap>' 'strict-dynamic'`. Scripts carregados por um script confiável herdam a confiança. **Atenção:** com `'strict-dynamic'` o `'self'` é ignorado, então `src/scripts/*.js` precisa ser injetado pelo bootstrap com hash (ou levar hash de integridade). Decisão do Sentinel.
+- O Google **só suporta CSP estrita (nonce + `'strict-dynamic'`)**. Ele **não** publica allowlist de domínios ("os domínios mudam com o tempo"). Site estático não gera nonce por requisição. Alternativa: **CSP estrita por hash**, `script-src 'sha256-<bootstrap>' 'strict-dynamic'`. Scripts carregados por um script confiável herdam a confiança. **Atenção:** com `'strict-dynamic'` o `'self'` é ignorado, então `consent.js` (ou um `main.js` que o carregue) é **injetado pelo bootstrap hasheado**. Decidido pelo Sentinel. Permissions-Policy: não setar `browsing-topics`, `attribution-reporting`, `interest-cohort`, `run-ad-auction` nem `join-ad-interest-group`.
 - O exemplo do Google inclui `'unsafe-inline' 'unsafe-eval' https: http:` como fallback para navegadores antigos. Com hash/nonce + `strict-dynamic`, navegadores CSP3 ignoram `'unsafe-inline'`. Mas a regra do projeto proíbe o literal, e `'unsafe-eval'` **não** é ignorado. Testar se o AdSense funciona sem `'unsafe-eval'` usando `Content-Security-Policy-Report-Only`.
 - Lista de domínios **empírica, não oficial** (para Report-Only ou fallback de allowlist), em §5 da mensagem ao Sentinel. **[VERIFICAR]** em produção com `report-uri`/`report-to`.
 
