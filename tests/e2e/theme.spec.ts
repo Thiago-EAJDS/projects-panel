@@ -45,7 +45,6 @@ test('valor inválido em localStorage é ignorado (segue o sistema)', async ({ p
 });
 
 test('sem preferência salva, o fundo acompanha prefers-color-scheme', async ({ page }, testInfo) => {
-  test.fixme(true, 'tokens de cor/tema ainda não implementados (Loom)');
   await page.goto('/');
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const [r = 0, g = 0, b = 0] = (bg.match(/\d+/g) ?? []).map(Number);
@@ -56,8 +55,6 @@ test('sem preferência salva, o fundo acompanha prefers-color-scheme', async ({ 
 });
 
 test.describe('botão de tema', () => {
-  test.fixme(true, 'UI ainda não existe: botão de alternar tema');
-
   for (const locale of ['pt', 'en'] as const) {
     test(`alterna, anuncia estado e persiste após recarregar (${locale})`, async ({ page }) => {
       await page.goto(locale === 'pt' ? '/' : '/en/');

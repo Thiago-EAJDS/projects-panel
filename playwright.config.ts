@@ -49,7 +49,8 @@ export default defineConfig({
       })),
     ),
   ],
-  // Exige dist/ pronto (`npm run build`). Em CI o dist/ vem do job build.
+  // Exige dist/ de `npm run build:fixtures` (demo + PUBLIC_ADS_PLACEHOLDERS=true).
+  // Local: reutiliza um preview já aberto em :4321 (Astro 7 só permite UM preview por projeto).
   webServer: {
     command: `npm run preview -- --host 127.0.0.1 --port ${PORT}`,
     url: BASE_URL,

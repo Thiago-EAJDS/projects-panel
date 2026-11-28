@@ -68,8 +68,6 @@ test('todo link externo do site é https e rel=noopener noreferrer; fora do corp
 });
 
 test.describe('filtro e busca de projetos', () => {
-  test.fixme(true, 'UI ainda não existe: campo de busca e filtros em /projetos');
-
   for (const locale of ['pt', 'en'] as const) {
     const listPath = locale === 'pt' ? '/projetos/' : '/en/projects/';
 
@@ -77,7 +75,7 @@ test.describe('filtro e busca de projetos', () => {
       await page.goto(listPath);
       const items = page.getByRole('main').getByRole('listitem');
       const total = await items.count();
-      test.skip(total < 2, 'precisa de pelo menos 2 projetos');
+      test.skip(total < 1, 'precisa de pelo menos 1 projeto (build:fixtures)');
 
       const firstTitle = (await items.first().getByRole('heading').first().textContent())?.trim() ?? '';
       const search = page.getByRole('searchbox', { name: ui[locale].search });

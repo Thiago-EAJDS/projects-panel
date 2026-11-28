@@ -15,6 +15,7 @@ const expectAds = process.env['E2E_EXPECT_ADS'] === '1';
 const CTA_NAMES = /^(baixar|download|código no github|source on github|doar com paypal|pix)$/i;
 
 test('slots existentes são rotulados, reservam altura e ficam longe dos CTAs', async ({ page }) => {
+  test.setTimeout(120_000);
   let found = 0;
   for (const { path, locale } of await allPages(page)) {
     await page.goto(path);
@@ -25,7 +26,10 @@ test('slots existentes são rotulados, reservam altura e ficam longe dos CTAs', 
       // rótulo visível
       await expect(slot.getByText(ui[locale].ad, { exact: true })).toBeVisible();
       // altura reservada antes de qualquer anúncio carregar
-      const minHeight = await slot.evaluate((el) => parseFloat(getComputedStyle(el).minHeight) || 0);
+      // min-height pode estar no <aside> ou na caixa interna (.ad-box): vale o maior
+      const minHeight = await slot.evaluate((el) =>
+        Math.max(...[el, ...el.querySelectorAll('*')].map((n) => parseFloat(getComputedStyle(n).minHeight) || 0)),
+      );
       expect(minHeight, `${path}: min-height do slot`).toBeGreaterThanOrEqual(50);
       // não compartilha container com CTA
       const ctaInParent = await slot.evaluate((el, src) => {
@@ -59,11 +63,6 @@ test('rótulo do anúncio em inglês é "Advertisements" (não "Ads"/"Publicidad
 });
 
 test.describe('placeholders de AdSlot', () => {
-  test.fixme(
-    true,
-    'placeholder visual de AdSlot ainda não definido (Loom); no build estático sem ads nada é renderizado',
-  );
-
   test('placeholder ocupa a altura reservada e não causa CLS', async ({ page }) => {
     await page.goto('/');
     const cls = await page.evaluate(

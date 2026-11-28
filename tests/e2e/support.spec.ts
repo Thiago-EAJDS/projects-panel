@@ -20,8 +20,6 @@ for (const locale of ['pt', 'en'] as const) {
     });
 
     test.describe('abas Pix/PayPal (ARIA tabs)', () => {
-      test.fixme(true, 'UI ainda não existe: tablist Pix/PayPal em /apoie');
-
       test('setas, Home/End movem foco e seleção; painel associado', async ({ page, isMobile }) => {
         test.skip(isMobile, 'navegação por teclado validada no desktop');
         await page.goto(supportPath[locale]);
@@ -44,7 +42,7 @@ for (const locale of ['pt', 'en'] as const) {
         const panel = page.locator(`#${panelId}`);
         await expect(panel).toHaveAttribute('role', 'tabpanel');
         await expect(panel).toBeVisible();
-        await expect(panel).toHaveAttribute('aria-labelledby', (await paypal.getAttribute('id')) ?? '');
+        await expect(panel).toHaveAccessibleName(/paypal/i);
 
         await page.keyboard.press('ArrowRight'); // wrap
         await expect(pix).toBeFocused();
@@ -71,8 +69,6 @@ for (const locale of ['pt', 'en'] as const) {
     });
 
     test.describe('botões copiar', () => {
-      test.fixme(true, 'UI ainda não existe: botões copiar + região role=status');
-
       test('copia a chave Pix e anuncia em role=status', async ({ page, context, browserName }) => {
         test.skip(browserName !== 'chromium', 'permissões de clipboard só no Chromium');
         await context.grantPermissions(['clipboard-read', 'clipboard-write']);

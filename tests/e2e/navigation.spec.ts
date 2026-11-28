@@ -57,8 +57,6 @@ for (const locale of locales) {
     });
 
     test.describe('menu móvel', () => {
-      test.fixme(true, 'UI ainda não existe: botão de menu com aria-expanded/aria-controls');
-
       test('abre e fecha com botão, Esc devolve o foco', async ({ page, isMobile }) => {
         test.skip(!isMobile, 'menu colapsado só em telas estreitas');
         await page.goto(home);

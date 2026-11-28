@@ -17,6 +17,27 @@ function trackAdRequests(page: Page): Request[] {
   return hits;
 }
 
+/**
+ * Semeia uma escolha no formato real de src/scripts/modules/consent.js:
+ * ads-consent 'on'|'off' + consent.v1 {v:1, ads, ts, policy:'v1'}. Só na 1ª
+ * navegação da aba (sessionStorage), para não desfazer escolhas feitas no teste
+ * (ex.: Recusar após "on" recarrega a página).
+ */
+async function seedConsent(page: Page, ads: boolean, overrides: { ts?: number; policy?: string } = {}): Promise<void> {
+  await page.addInitScript(
+    ({ ads, overrides }) => {
+      if (sessionStorage.getItem('__qa_seeded')) return;
+      sessionStorage.setItem('__qa_seeded', '1');
+      localStorage.setItem('ads-consent', ads ? 'on' : 'off');
+      localStorage.setItem(
+        'consent.v1',
+        JSON.stringify({ v: 1, ads, ts: overrides.ts ?? Date.now(), policy: overrides.policy ?? 'v1' }),
+      );
+    },
+    { ads, overrides },
+  );
+}
+
 const banner = (page: Page) =>
   page
     .getByRole('region', { name: /privacidade|cookies|consentimento|privacy|consent/i })
@@ -46,9 +67,33 @@ test('valor adulterado em localStorage não libera anúncios', async ({ page }) 
   expect(hits.map((r) => r.url())).toEqual([]);
 });
 
-test.describe('banner de consentimento', () => {
-  test.fixme(true, 'UI ainda não existe: banner com Aceitar/Recusar e link "Preferências de privacidade"');
+test('flag "on" sem registro consent.v1 não vale: banner aparece e data-ads=unset', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ads-consent', 'on'));
+  await page.goto('/');
+  await expect(banner(page)).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-ads', 'unset');
+});
 
+test('escolha válida (consent.v1) esconde o banner e aplica data-ads', async ({ page }) => {
+  await seedConsent(page, false);
+  await page.goto('/');
+  await expect(banner(page)).toBeHidden();
+  await expect(page.locator('html')).toHaveAttribute('data-ads', 'off');
+});
+
+test('registro com mais de 12 meses ou outra política reabre o banner', async ({ page, context }) => {
+  await seedConsent(page, true, { ts: Date.now() - 366 * 24 * 60 * 60 * 1000 });
+  await page.goto('/');
+  await expect(banner(page)).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-ads', 'unset');
+
+  const page2 = await context.newPage();
+  await seedConsent(page2, true, { policy: 'v0' }); // nova aba: sessionStorage limpo, semeia de novo
+  await page2.goto('/en/');
+  await expect(banner(page2)).toBeVisible();
+});
+
+test.describe('banner de consentimento', () => {
   for (const locale of ['pt', 'en'] as const) {
     const home = locale === 'pt' ? '/' : '/en/';
 
@@ -99,7 +144,7 @@ test.describe('banner de consentimento', () => {
     });
 
     test(`"Preferências de privacidade" no rodapé reabre o banner e permite revogar (${locale})`, async ({ page }) => {
-      await page.addInitScript(() => localStorage.setItem('ads-consent', 'on'));
+      await seedConsent(page, true);
       await page.goto(home);
       await expect(banner(page)).toBeHidden();
       await page.getByRole('contentinfo').getByRole('button', { name: ui[locale].privacyPrefs }).click();
