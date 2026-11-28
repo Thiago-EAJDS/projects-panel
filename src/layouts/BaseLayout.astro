@@ -29,6 +29,10 @@ const dict = t(locale);
 const siteUrl = Astro.site?.origin ?? site.url;
 const fullTitle = page?.route === 'home' ? site.name : `${title} · ${site.name}`;
 const desc = description ?? dict.meta.defaultDescription;
+// AdSense site verification (meta tag method): no script, so it works under the CSP
+// and before consent. Only a well-formed publisher ID from the env is emitted.
+const adsenseClient = (import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '').trim();
+const adsenseAccount = /^ca-pub-\d{16}$/.test(adsenseClient) ? adsenseClient : null;
 const canonical = page ? new URL(pathFor(page, locale), siteUrl).href : null;
 const alternates = page ? alternatesFor(page, siteUrl) : [];
 const meta = localeMeta[locale];
@@ -46,6 +50,7 @@ const preloadFonts = [
     <ThemeBootstrap />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
+    {adsenseAccount && <meta name="google-adsense-account" content={adsenseAccount} />}
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {alternates.map((a) => (

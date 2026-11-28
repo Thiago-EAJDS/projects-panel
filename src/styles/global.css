@@ -239,8 +239,6 @@
     background: var(--bg);
     color: var(--text);
     font-size: var(--text-base);
-    /* Keeps the end of the page reachable while the consent banner is open. */
-    padding-bottom: var(--consent-h, 0px);
   }
   /* --consent-h is set on <html> by consent.js: focused elements scroll clear of the banner. */
   html {

@@ -45,7 +45,7 @@ Alguns projetos funcionam junto com programas, serviços ou jogos de outras empr
 - **Gostou de um projeto?** Uma estrela no GitHub ou indicar para alguém já ajuda bastante.
 - **Quer falar comigo?** Veja a página de [Contato](/contato/).
 
-O site está disponível em **português** e **inglês**. Se encontrar algum problema de tradução ou de acessibilidade, me avise: quero que ele funcione bem para todo mundo, inclusive em celulares simples e com leitores de tela.
+O site está disponível em **português** e **inglês**. Se encontrar algum problema de tradução ou de acessibilidade, me avise: quero que ele funcione bem para todo mundo.
 
 ## en
 
@@ -94,4 +94,4 @@ Some projects work alongside software, services or games made by other companies
 - **Like a project?** A star on GitHub or telling someone about it already helps a lot.
 - **Want to talk to me?** See the [Contact](/en/contact/) page.
 
-The site is available in **Portuguese** and **English**. If you find a translation or accessibility problem, please let me know: I want it to work well for everyone, including on basic phones and with screen readers.
+The site is available in **Portuguese** and **English**. If you find a translation or accessibility problem, please let me know: I want it to work well for everyone.
