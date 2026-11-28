@@ -57,7 +57,7 @@ export const en: Dictionary = {
       allProjects: 'See all projects',
       supportTitle: 'Did a project help you?',
       supportText:
-        'The projects stay free for everyone. If you want, a donation via Pix or PayPal helps pay for the time spent maintaining them.',
+        'The projects stay free for everyone. If you want, a donation via Pix or PayPal will help me a lot to keep going.',
       supportCta: 'Support the projects',
     },
     projects: {

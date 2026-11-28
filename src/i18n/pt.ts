@@ -56,7 +56,7 @@ export const pt = {
       allProjects: 'Ver todos os projetos',
       supportTitle: 'Algum projeto te ajudou?',
       supportText:
-        'Os projetos continuam gratuitos para todo mundo. Se quiser, uma doação via Pix ou PayPal ajuda a pagar o tempo de manutenção.',
+        'Os projetos continuam gratuitos para todo mundo. Se quiser, uma doação via Pix ou PayPal irá me ajudar muito a continuar.',
       supportCta: 'Apoiar os projetos',
     },
     projects: {
