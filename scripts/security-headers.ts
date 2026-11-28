@@ -75,7 +75,21 @@ if (write) {
   const stale = Object.entries(outputs)
     .filter(([rel, content]) => {
       const path = join(root, rel);
-      return !existsSync(path) || readFileSync(path, 'utf8').replace(/\r\n/g, '\n') !== content;
+      if (!existsSync(path)) return true;
+      const current = readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+      if (current === content) return false;
+      // Vercel may rewrite vercel.json during its build (extra keys, formatting).
+      // What matters for security is the `headers` list (CSP hash included): compare that.
+      if (rel === 'vercel.json') {
+        try {
+          const a = (JSON.parse(current) as { headers?: unknown }).headers;
+          const b = (JSON.parse(content) as { headers?: unknown }).headers;
+          return JSON.stringify(a) !== JSON.stringify(b);
+        } catch {
+          return true;
+        }
+      }
+      return true;
     })
     .map(([rel]) => rel);
   if (stale.length > 0) {
