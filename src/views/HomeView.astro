@@ -19,14 +19,6 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 6
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">{dict.heroTitle}</h1>
     <p class="lead">{dict.heroLead}</p>
-    <ul class="points">
-      {dict.points.map((point) => (
-        <li>
-          <Icon name="check" />
-          {point}
-        </li>
-      ))}
-    </ul>
     <div class="btn-row">
       <a class="btn btn-primary" href={pathFor({ route: 'projects' }, locale)}>
         {dict.allProjects}
@@ -35,9 +27,18 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 6
         {dict.howItWorks}
       </a>
     </div>
+    <ul class="points">
+      {dict.points.map((point) => (
+        <li>
+          <Icon name="check" />
+          {point}
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <!-- Between the hero and the "Featured" heading: never next to Download/GitHub/support buttons. -->
+  <!-- After the hero's text list (buttons stay above it), before the "Featured" heading:
+       never next to Download/GitHub/support buttons. -->
   <AdSlot locale={locale} name="top" />
 
   <section aria-labelledby="featured-heading">

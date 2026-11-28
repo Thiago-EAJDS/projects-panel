@@ -49,8 +49,12 @@
     }
   }
 
+  // Space covered by the banner, from its top edge to the bottom of the viewport
+  // (includes the desktop bottom offset). Set on <html>: body padding and
+  // scroll-padding-bottom read it, so focused elements are never hidden behind it.
   function reserve() {
-    document.body.style.setProperty('--consent-h', `${banner.offsetHeight}px`);
+    const covered = Math.max(0, Math.ceil(window.innerHeight - banner.getBoundingClientRect().top));
+    root.style.setProperty('--consent-h', `${covered}px`);
   }
 
   function open(focus) {
@@ -71,9 +75,14 @@
   }
 
   function close() {
+    // First visit (no opener): keep keyboard users in context instead of dropping focus to <body>.
+    if (!opener && banner.contains(document.activeElement)) {
+      const main = document.getElementById('main');
+      if (main) main.focus();
+    }
     banner.hidden = true;
     togglePrefs(false);
-    document.body.style.removeProperty('--consent-h');
+    root.style.removeProperty('--consent-h');
     if (opener && typeof opener.focus === 'function') opener.focus();
     opener = null;
   }
@@ -157,7 +166,9 @@
   // Initial state.
   const choice = read();
   if (choice === null) {
-    root.setAttribute('data-ads', 'unset');
+    // Expired/old record that was "off": the bootstrap already hid the slots;
+    // keep them hidden until the new choice (no layout shift). Otherwise "unset".
+    if (root.getAttribute('data-ads') !== 'off') root.setAttribute('data-ads', 'unset');
     open(false);
   } else {
     root.setAttribute('data-ads', choice ? 'on' : 'off');

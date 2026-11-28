@@ -1,10 +1,9 @@
 ---
 /**
  * Project cards. Each <li> carries data-* used by /scripts/filter.js
- * (platforms, tags, normalized search text). With `adEvery`, an in-feed
- * <AdSlot> goes between two lists after the first N cards (once: mobile max 2 slots).
+ * (platforms, tags, normalized search text). No in-feed ads (owner decision:
+ * an ad between cards would sit next to Download/GitHub buttons).
  */
-import AdSlot from './AdSlot.astro';
 import ExternalLink from './ExternalLink.astro';
 import Icon from './Icon.astro';
 import { contentDomains } from '../config/site.ts';
@@ -15,101 +14,91 @@ interface Props {
   locale: Locale;
   projects: Project[];
   headingLevel?: 2 | 3;
-  /** Insert one in-feed ad after this many cards (only if more cards follow). */
-  adEvery?: number;
 }
 
-const { locale, projects, headingLevel = 3, adEvery } = Astro.props;
+const { locale, projects, headingLevel = 3 } = Astro.props;
 const dict = t(locale);
 const labels = dict.pages.project;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const statusIcon = { ativo: 'check', beta: 'alert', arquivado: 'archive' } as const;
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-
-const split = adEvery && projects.length > adEvery ? adEvery : projects.length;
-const groups = [projects.slice(0, split), projects.slice(split)].filter((g) => g.length > 0);
 ---
 
-{groups.map((group, gi) => (
-  <>
-    {gi > 0 && <AdSlot locale={locale} name="infeed" />}
-    <ul class="card-list" data-project-list>
-      {group.map((p) => {
-        const d = p.data;
-        const titleId = `card-${d.slug}`;
-        const search = norm(
-          [d.title, d.summary[locale], ...d.tags, ...d.platforms.map((pl) => dict.platforms[pl])].join(' '),
-        );
-        return (
-          <li
-            data-project
-            data-platforms={d.platforms.join(' ')}
-            data-tags={d.tags.map(norm).join('|')}
-            data-search={search}
-          >
-            <article class="card" aria-labelledby={titleId}>
+<ul class="card-list" data-project-list>
+  {projects.map((p) => {
+    const d = p.data;
+    const titleId = `card-${d.slug}`;
+    const search = norm(
+      [d.title, d.summary[locale], ...d.tags, ...d.platforms.map((pl) => dict.platforms[pl])].join(' '),
+    );
+    return (
+      <li
+        data-project
+        data-platforms={d.platforms.join(' ')}
+        data-tags={d.tags.map(norm).join('|')}
+        data-search={search}
+      >
+        <article class="card" aria-labelledby={titleId}>
+          <div>
+            <Heading class="card-title" id={titleId}>
+              <a href={pathFor({ route: 'project', slug: d.slug }, locale)}>{d.title}</a>
+            </Heading>
+            <p class="card-meta">
+              <span class:list={['status', `status-${d.status}`]}>
+                <Icon name={statusIcon[d.status]} />
+                {labels.status[d.status]}
+              </span>
+              <span>v{d.version}</span>
+            </p>
+          </div>
+          <p class="card-summary">{d.summary[locale]}</p>
+          <dl class="facts">
+            <div>
+              <dt>{labels.platforms}</dt>
+              <dd>
+                <ul class="chip-list">
+                  {d.platforms.map((pl) => (
+                    <li class="chip chip-plat">{dict.platforms[pl]}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            {d.tags.length > 0 && (
               <div>
-                <Heading class="card-title" id={titleId}>
-                  <a href={pathFor({ route: 'project', slug: d.slug }, locale)}>{d.title}</a>
-                </Heading>
-                <p class="card-meta">
-                  <span class:list={['status', `status-${d.status}`]}>
-                    <Icon name={statusIcon[d.status]} />
-                    {labels.status[d.status]}
-                  </span>
-                  <span>v{d.version}</span>
-                </p>
+                <dt>{labels.tags}</dt>
+                <dd>
+                  <ul class="chip-list">
+                    {d.tags.map((tag) => (
+                      <li class="chip">{tag}</li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
-              <p class="card-summary">{d.summary[locale]}</p>
-              <dl class="facts">
-                <div>
-                  <dt>{labels.platforms}</dt>
-                  <dd>
-                    <ul class="chip-list">
-                      {d.platforms.map((pl) => (
-                        <li class="chip chip-plat">{dict.platforms[pl]}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-                {d.tags.length > 0 && (
-                  <div>
-                    <dt>{labels.tags}</dt>
-                    <dd>
-                      <ul class="chip-list">
-                        {d.tags.map((tag) => (
-                          <li class="chip">{tag}</li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                )}
-              </dl>
-              <div class="card-actions">
-                <ExternalLink
-                  href={d.downloadUrl}
-                  allowlist={contentDomains}
-                  class="btn btn-primary"
-                  aria-describedby={titleId}
-                >
-                  <Icon name="download" />
-                  {labels.download}
-                </ExternalLink>
-                <ExternalLink
-                  href={d.repoUrl}
-                  allowlist={contentDomains}
-                  class="btn btn-secondary"
-                  aria-describedby={titleId}
-                >
-                  <Icon name="code" />
-                  {labels.repository}
-                </ExternalLink>
-              </div>
-            </article>
-          </li>
-        );
-      })}
-    </ul>
-  </>
-))}
+            )}
+          </dl>
+          <div class="card-actions">
+            <ExternalLink
+              href={d.downloadUrl}
+              allowlist={contentDomains}
+              class="btn btn-primary"
+              aria-describedby={titleId}
+            >
+              <Icon name="download" />
+              {labels.download}
+            </ExternalLink>
+            <ExternalLink
+              href={d.repoUrl}
+              allowlist={contentDomains}
+              class="btn btn-secondary"
+              aria-describedby={titleId}
+            >
+              <Icon name="code" />
+              {labels.repository}
+            </ExternalLink>
+          </div>
+        </article>
+      </li>
+    );
+  })}
+</ul>

@@ -36,7 +36,6 @@ const tags = [...tagMap.entries()].sort((a, b) => a[1].localeCompare(b[1], local
 
   {projects.length > 0 ? (
     <>
-      <AdSlot locale={locale} name="top" />
       <div
         class="filters js-only"
         data-filter
@@ -88,9 +87,13 @@ const tags = [...tagMap.entries()].sort((a, b) => a[1].localeCompare(b[1], local
           </fieldset>
         )}
       </div>
-      <p class="results-count" role="status" data-filter-status />
-      {/* Ads: "top" above the filters + one in-feed after 6 cards (mobile max 2). None after the last card's buttons. */}
-      <ProjectList locale={locale} projects={projects} headingLevel={2} adEvery={6} />
+      <p class="results-count" role="status" data-filter-status>
+        {(projects.length === 1 ? page.resultsOne : page.resultsMany).replace('{n}', String(projects.length))}
+      </p>
+      {/* Only ad on this page: after the controls and the result count, before the first card title.
+          No in-feed (it would sit next to Download/GitHub buttons). */}
+      <AdSlot locale={locale} name="top" />
+      <ProjectList locale={locale} projects={projects} headingLevel={2} />
     </>
   ) : (
     <p class="empty-note">{page.empty}</p>
