@@ -1,5 +1,10 @@
 ---
-import { site } from '../config/site.ts';
+/**
+ * Site header: brand, main nav (collapsible on mobile via /scripts/menu.js),
+ * language link to the mirror page, theme toggle (/scripts/theme.js).
+ * Without JS the nav stays expanded and the script-only buttons are hidden (.js-only).
+ */
+import Icon from './Icon.astro';
 import { localeMeta, pathFor, t, type Locale, type PageRef } from '../i18n/index.ts';
 
 interface Props {
@@ -19,23 +24,50 @@ const nav = [
 ] as const;
 ---
 
-<header>
-  <a href={pathFor({ route: 'home' }, locale)}>{site.name}</a>
-  <nav aria-label={dict.a11y.mainNav}>
-    <ul>
-      {nav.map((item) => (
-        <li>
-          <a
-            href={pathFor({ route: item.route }, locale)}
-            aria-current={page?.route === item.route ? 'page' : undefined}
-          >
-            {item.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-  <a href={otherHref} hreflang={localeMeta[other].hreflang} lang={localeMeta[other].lang}>
-    {dict.nav.switchTo}
-  </a>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href={pathFor({ route: 'home' }, locale)}>
+      <span>
+        thiago<span class="brand-dot">.dev</span>
+      </span>
+      <span class="brand-sfx">{locale === 'pt' ? 'projetos' : 'projects'}</span>
+    </a>
+    <nav class="site-nav" aria-label={dict.a11y.mainNav}>
+      <ul class="nav-list" id="site-nav-list">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={pathFor({ route: item.route }, locale)}
+              class={item.route === 'support' ? 'nav-support' : undefined}
+              aria-current={page?.route === item.route ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <a class="lang-link" href={otherHref} hreflang={localeMeta[other].hreflang} lang={localeMeta[other].lang}>
+        <Icon name="globe" />
+        {dict.nav.switchTo}
+      </a>
+      <button type="button" class="icon-btn theme-toggle js-only" data-theme-toggle aria-pressed="false">
+        <Icon name="moon" class="icon-moon" />
+        <Icon name="sun" class="icon-sun" />
+        <span class="sr-only">{dict.a11y.darkTheme}</span>
+      </button>
+      <button
+        type="button"
+        class="icon-btn menu-btn js-only"
+        data-menu-toggle
+        aria-controls="site-nav-list"
+        aria-expanded="false"
+      >
+        <Icon name="menu" class="icon-menu" />
+        <Icon name="close" class="icon-close" />
+        <span class="sr-only">{dict.a11y.menu}</span>
+      </button>
+    </div>
+  </div>
 </header>

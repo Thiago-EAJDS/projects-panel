@@ -11,25 +11,33 @@ const { locale } = Astro.props;
 const dict = t(locale);
 ---
 
-<footer>
-  <ul>
-    <li>
-      <a href={pathFor({ route: 'privacy' }, locale)}>{dict.nav.privacy}</a>
-    </li>
-    <li>
-      <a href={pathFor({ route: 'legal' }, locale)}>{dict.nav.legal}</a>
-    </li>
-    <li>
-      <ExternalLink href={site.github.url}>GitHub</ExternalLink>
-    </li>
-  </ul>
-  <!-- Opened by the consent module in /scripts/main.js; inert without JS. -->
-  <button type="button" data-consent-open hidden>
-    {dict.footer.privacyPreferences}
-  </button>
-  <p>
-    <small>
-      © {new Date().getFullYear()} {site.author}. {dict.footer.rights}
-    </small>
-  </p>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">{site.name}</p>
+      <p class="footer-note">{dict.footer.rights}</p>
+    </div>
+    <nav aria-label={dict.a11y.footerNav}>
+      <ul class="footer-links">
+        <li>
+          <a href={pathFor({ route: 'privacy' }, locale)}>{dict.nav.privacy}</a>
+        </li>
+        <li>
+          <a href={pathFor({ route: 'legal' }, locale)}>{dict.nav.legal}</a>
+        </li>
+        <li class="js-only">
+          <!-- Reopens the consent banner (/scripts/consent.js); hidden without JS. -->
+          <button type="button" data-consent-open>
+            {dict.footer.privacyPreferences}
+          </button>
+        </li>
+        <li>
+          <ExternalLink href={site.github.url}>GitHub</ExternalLink>
+        </li>
+      </ul>
+    </nav>
+    <p class="footer-copy">
+      © {new Date().getFullYear()} {site.author}
+    </p>
+  </div>
 </footer>
