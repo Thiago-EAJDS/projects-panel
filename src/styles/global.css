@@ -1261,7 +1261,10 @@
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: auto auto;
     column-gap: var(--space-3);
+    row-gap: 2px;
     align-items: center;
+    /* Equal-height cards in a row: keep title + handle together, centred. */
+    align-content: center;
     padding: var(--space-4);
     background: var(--surface);
     border: 1px solid var(--border-soft);
