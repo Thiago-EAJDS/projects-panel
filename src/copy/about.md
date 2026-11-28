@@ -2,7 +2,7 @@
 
 ## Sobre o Thiago.dev Projects
 
-O **Thiago.dev Projects** é a vitrine dos projetos de código aberto que eu, **Thiago Araujo**, desenvolvo e mantenho a partir de Teresina, no Piauí. Cada projeto publicado aqui é gratuito, tem o código-fonte aberto no GitHub e pode ser estudado, usado e modificado de acordo com a licença indicada na própria página.
+O **Thiago.dev Projects** é a vitrine dos projetos de código aberto que eu, **Thiago Araújo**, desenvolvo e mantenho. Resido em Teresina, no Piauí. Cada projeto publicado aqui é gratuito, tem o código-fonte aberto no GitHub e pode ser estudado, usado e modificado de acordo com a licença indicada na própria página.
 
 A ideia do site é simples: reunir num só lugar ferramentas que hoje estão espalhadas em repositórios, com uma explicação em português e em inglês que qualquer pessoa consiga entender antes de baixar. Um README técnico é ótimo para quem já sabe o que procura. Para quem chegou agora, falta contexto: para que serve, para quem é, o que precisa ter no computador, quais são os limites e onde pedir ajuda. É esse contexto que cada página daqui tenta dar.
 
@@ -51,7 +51,7 @@ O site está disponível em **português** e **inglês**. Se encontrar algum pro
 
 ## About Thiago.dev Projects
 
-**Thiago.dev Projects** is the showcase for the open-source projects that I, **Thiago Araujo**, build and maintain from Teresina, in the state of Piauí, Brazil. Every project listed here is free, has its source code published on GitHub, and can be studied, used and modified under the license shown on its own page.
+**Thiago.dev Projects** is the showcase for the open-source projects that I, **Thiago Araújo**, build and maintain. I live in Teresina, in the state of Piauí, Brazil. Every project listed here is free, has its source code published on GitHub, and can be studied, used and modified under the license shown on its own page.
 
 The idea is simple: bring together tools that are otherwise scattered across repositories, each with a plain-language explanation in Portuguese and English that anyone can follow before downloading. A technical README is great if you already know what you are looking for. If you just arrived, it often lacks context: what the tool is for, who it is for, what your computer needs, what its limits are and where to get help. That context is what each page here tries to provide.
 

@@ -72,6 +72,7 @@ export function rehypeHardenContent(siteUrl: string = site.url) {
               if (!result.ok) throw new Error(`Unsafe link in Markdown${where}: ${result.reason}`);
               props['href'] = result.url.href;
               props['rel'] = EXTERNAL_REL.split(' ');
+              props['target'] = '_blank';
             }
           }
         }
