@@ -52,7 +52,7 @@ export const pt = {
       heroLead: 'Baixe, use e veja o código.',
       howItWorks: 'Como o site funciona',
       featured: 'Em destaque',
-      noFeatured: 'Os primeiros projetos chegam em breve. Enquanto isso, o código já está no GitHub.',
+      noFeatured: 'Os primeiros projetos chegam em breve.',
       allProjects: 'Ver todos os projetos',
       supportTitle: 'Algum projeto te ajudou?',
       supportText:

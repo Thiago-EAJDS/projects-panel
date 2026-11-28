@@ -4,7 +4,8 @@
  * src/copy/<route>.md with "## pt" / "## en" halves, synced from docs/copy
  * (Ledger). Rendered through the same sanitising pipeline as project bodies;
  * [PREENCHER]/[VERIFICAR] markers are HTML comments there and are stripped.
- * privacy/legal must NEVER contain <AdSlot>; about may have one at the end.
+ * privacy/legal must NEVER contain <AdSlot>; about has a vertical unit in the
+ * empty right column (>= 1024 px only; nothing on smaller screens).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -27,6 +28,12 @@ const html = await renderCopy(route, locale);
     <p class="lead">{dict.description}</p>
   </div>
   <!-- Markdown body: <article> marks it as content (any https link allowed, always rel=noopener noreferrer). -->
-  <article class="prose" aria-labelledby="page-title" set:html={html} />
-  {route === 'about' && <AdSlot locale={locale} name="footer" />}
+  {route === 'about' ? (
+    <div class="with-aside">
+      <article class="prose" aria-labelledby="page-title" set:html={html} />
+      <AdSlot locale={locale} name="sidebar" />
+    </div>
+  ) : (
+    <article class="prose" aria-labelledby="page-title" set:html={html} />
+  )}
 </BaseLayout>

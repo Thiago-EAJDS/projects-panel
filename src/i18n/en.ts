@@ -53,7 +53,7 @@ export const en: Dictionary = {
       heroLead: 'Download, use and read the code.',
       howItWorks: 'How this site works',
       featured: 'Featured',
-      noFeatured: 'The first projects are coming soon. Meanwhile, the code is already on GitHub.',
+      noFeatured: 'The first projects are coming soon.',
       allProjects: 'See all projects',
       supportTitle: 'Did a project help you?',
       supportText:

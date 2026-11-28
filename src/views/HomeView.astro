@@ -30,10 +30,6 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 6
     <p class="lead">{dict.heroLead}</p>
   </section>
 
-  <!-- After the hero's lead text (buttons stay above it), before the "Featured" heading:
-       never next to Download/GitHub/support buttons. -->
-  <AdSlot locale={locale} name="top" />
-
   <section aria-labelledby="featured-heading">
     <div class="section-head">
       <h2 id="featured-heading">{dict.featured}</h2>
@@ -54,4 +50,8 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 6
       {dict.supportCta}
     </a>
   </section>
+
+  <!-- Horizontal unit below the support box (no auto ads). The box ends with its own
+       padding and the slot wrapper adds a larger gap, so the ad never touches the button. -->
+  <AdSlot locale={locale} name="footer" />
 </BaseLayout>

@@ -1519,6 +1519,16 @@
     .ad-wrap-sidebar {
       display: block;
     }
+    /* Text on the left, vertical ad (300 x 600) in the otherwise empty right column. */
+    .with-aside {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      column-gap: var(--space-7);
+      align-items: start;
+    }
+    .with-aside > .ad-wrap-sidebar {
+      margin-block: 0;
+    }
   }
   html[data-ads='off'] .ad-wrap {
     display: none;
