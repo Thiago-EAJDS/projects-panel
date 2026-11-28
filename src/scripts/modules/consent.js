@@ -2,7 +2,7 @@
 //
 // Storage (written together, read by the hashed bootstrap and here):
 //   localStorage['ads-consent'] = 'on' | 'off'
-//   localStorage['consent.v1']  = JSON {v: 1, ads: boolean, ts: epoch ms, policy: 'v1'}
+//   localStorage['consent.v1']  = JSON {v: 1, ads: boolean, ts: epoch ms, policy: 'v2'}
 // A choice is valid only if both agree, the record is < 12 months old and its
 // policy matches the banner's data-policy. Otherwise the banner shows and
 // html[data-ads] becomes 'unset' (no ads).

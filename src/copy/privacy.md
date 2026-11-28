@@ -1,12 +1,12 @@
 ## pt
 
-**Versão 1 · Vigente desde 27 de novembro de 2026**
+**Versão 2 · Vigente desde 28 de novembro de 2026**
 
 Esta política explica, de forma direta, quais dados pessoais são tratados quando você visita o **Thiago.dev Projects** (https://thiagodev-projects.vercel.app), por que, por quanto tempo, com quem são compartilhados e como você exerce seus direitos. Ela descreve o funcionamento real do site. Se o site mudar, esta política muda junto, e você será avisado.
 
 **Resumo:**
 
-- O site não tem cadastro, login, formulários, comentários nem ferramentas de análise de audiência.
+- O site não tem cadastro, login, formulários nem comentários. Usa apenas uma contagem anônima de visitas (Vercel Web Analytics), sem cookies.
 - O site guarda no seu navegador apenas sua preferência de tema e sua escolha sobre anúncios.
 - Anúncios do Google só são carregados se você **aceitar**. Se recusar, nenhum script de publicidade é carregado e o site funciona normalmente.
 - Você pode mudar de ideia a qualquer momento pelo link **"Preferências de privacidade"**, no rodapé de todas as páginas.
@@ -25,7 +25,7 @@ Como agente de tratamento de pequeno porte, nos termos da Resolução CD/ANPD n�
 Para deixar claro desde o início, este site **não**:
 
 - pede cadastro, login, nome, e-mail, CPF ou qualquer outro dado em formulário;
-- usa Google Analytics, Vercel Analytics, pixels de redes sociais ou qualquer outra ferramenta de medição de audiência;
+- usa Google Analytics, pixels de redes sociais ou ferramentas de medição que usem cookies ou identifiquem você;
 - carrega fontes, vídeos ou outros conteúdos incorporados de terceiros;
 - hospeda arquivos para download (os downloads ficam no GitHub);
 - recebe ou processa dados de pagamento;
@@ -55,6 +55,14 @@ O site é hospedado pela **Vercel Inc.** (Estados Unidos). Como acontece com qua
 - Quem acessa: a Vercel, como operadora de hospedagem, e eu, apenas quando necessário para diagnosticar problemas.
 - Retenção: definida pela Vercel conforme o plano contratado. <!-- VERIFICAR: prazo de retenção dos logs de requisição no plano atual da Vercel e incluí-lo aqui. -->
 - Política de privacidade da Vercel: https://vercel.com/legal/privacy-policy
+
+### 3.2.1 Contagem anônima de visitas (Vercel Web Analytics)
+
+Para saber quais páginas são mais visitadas, o site usa o **Vercel Web Analytics**. Ele não usa cookies nem grava nada no seu navegador. Cada visita é contada a partir de dados da requisição (página, origem, país, tipo de dispositivo e navegador), e a Vercel identifica visitas repetidas por um código temporário derivado da requisição, descartado em até 24 horas. Nenhum dado permite identificar você e nada é usado para publicidade.
+
+- Base legal: legítimo interesse em entender o uso do site e melhorá-lo (LGPD, art. 7º, IX).
+- Quem acessa: a Vercel, como operadora, e eu, apenas em números agregados.
+- Mais detalhes: https://vercel.com/docs/analytics/privacy-policy
 
 ### 3.3 Anúncios do Google AdSense (somente com seu consentimento)
 
@@ -172,13 +180,13 @@ Quando esta política mudar de forma relevante, ela ganha uma nova versão e dat
 
 ## en
 
-**Version 1 · Effective 27 November 2026**
+**Version 2 · Effective 28 November 2026**
 
 This policy explains, in plain terms, what personal data is processed when you visit **Thiago.dev Projects** (https://thiagodev-projects.vercel.app), why, for how long, who it is shared with and how to exercise your rights. It describes how the site actually works. If the site changes, this policy changes with it, and you will be told.
 
 **Summary:**
 
-- The site has no sign-up, login, forms, comments or audience analytics.
+- The site has no sign-up, login, forms or comments. It only uses an anonymous visit count (Vercel Web Analytics), without cookies.
 - The site stores only your theme preference and your choice about ads in your browser.
 - Google ads are only loaded if you **accept**. If you decline, no advertising script is loaded and the site works normally.
 - You can change your mind at any time through the **"Privacy preferences"** link in the footer of every page.
@@ -197,7 +205,7 @@ As a small-scale processing agent under Brazilian ANPD Resolution CD/ANPD No. 2/
 To be clear from the start, this site does **not**:
 
 - ask for sign-up, login, name, email, ID numbers or any other data through a form;
-- use Google Analytics, Vercel Analytics, social media pixels or any other audience measurement tool;
+- use Google Analytics, social media pixels or measurement tools that use cookies or identify you;
 - load fonts, videos or other embedded content from third parties;
 - host downloadable files (downloads live on GitHub);
 - receive or process payment data;
@@ -227,6 +235,14 @@ The site is hosted by **Vercel Inc.** (United States). As with any website, when
 - Who has access: Vercel, as hosting provider, and me, only when needed to diagnose problems.
 - Retention: set by Vercel according to the plan in use. <!-- VERIFY: retention period of request logs on the current Vercel plan and state it here. -->
 - Vercel's privacy policy: https://vercel.com/legal/privacy-policy
+
+### 3.2.1 Anonymous visit count (Vercel Web Analytics)
+
+To know which pages are visited most, the site uses **Vercel Web Analytics**. It uses no cookies and stores nothing in your browser. Each visit is counted from request data (page, referrer, country, device type and browser), and Vercel recognizes repeat visits through a temporary code derived from the request, discarded within 24 hours. None of this identifies you and nothing is used for advertising.
+
+- Legal basis: legitimate interest in understanding and improving the site (LGPD, art. 7, IX; GDPR art. 6(1)(f)).
+- Who has access: Vercel, as processor, and me, only as aggregate numbers.
+- More details: https://vercel.com/docs/analytics/privacy-policy
 
 ### 3.3 Google AdSense ads (only with your consent)
 

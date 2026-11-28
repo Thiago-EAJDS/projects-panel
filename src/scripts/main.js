@@ -21,4 +21,21 @@ if (document.querySelector('[data-filter]')) load('filter');
 if (document.querySelector('[data-tabs]')) load('tabs');
 if (document.querySelector('[data-copy]')) load('copy');
 
+// Vercel Web Analytics (cookieless, no personal data stored; see the privacy policy).
+// Same as @vercel/analytics' inject(): its script is served by Vercel from this
+// origin. Loaded from here because a <script src> tag would be blocked by the CSP.
+// Only on the Vercel deployment (the path does not exist locally or on Netlify).
+if (window.location.hostname.endsWith('.vercel.app')) {
+  const w = /** @type {any} */ (window);
+  w.va =
+    w.va ||
+    function (/** @type {unknown[]} */ ...args) {
+      (w.vaq = w.vaq || []).push(args);
+    };
+  const va = document.createElement('script');
+  va.src = '/_vercel/insights/script.js';
+  va.defer = true;
+  document.head.appendChild(va);
+}
+
 export {};

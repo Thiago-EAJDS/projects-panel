@@ -19,7 +19,7 @@ function trackAdRequests(page: Page): Request[] {
 
 /**
  * Semeia uma escolha no formato real de src/scripts/modules/consent.js:
- * ads-consent 'on'|'off' + consent.v1 {v:1, ads, ts, policy:'v1'}. Só na 1ª
+ * ads-consent 'on'|'off' + consent.v1 {v:1, ads, ts, policy:'v2'}. Só na 1ª
  * navegação da aba (sessionStorage), para não desfazer escolhas feitas no teste
  * (ex.: Recusar após "on" recarrega a página).
  */
@@ -31,7 +31,7 @@ async function seedConsent(page: Page, ads: boolean, overrides: { ts?: number; p
       localStorage.setItem('ads-consent', ads ? 'on' : 'off');
       localStorage.setItem(
         'consent.v1',
-        JSON.stringify({ v: 1, ads, ts: overrides.ts ?? Date.now(), policy: overrides.policy ?? 'v1' }),
+        JSON.stringify({ v: 1, ads, ts: overrides.ts ?? Date.now(), policy: overrides.policy ?? 'v2' }),
       );
     },
     { ads, overrides },

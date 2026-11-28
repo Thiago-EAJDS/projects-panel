@@ -32,8 +32,8 @@ Leia isto em vez dos documentos longos. Detalhes só se a tarefa exigir.
 
 ## Anúncios e consentimento
 - AdSense só carrega após "Aceitar"; Recusar = nenhum script do Google
-- Banner: Recusar / Personalizar / Aceitar, mesmo peso; revalida a cada 12 meses ou nova versão da política (v1)
-- localStorage: theme, ads-consent ('on'|'off'), consent.v1 {v, ads, ts, policy}
+- Banner: Recusar / Personalizar / Aceitar, mesmo peso; revalida a cada 12 meses ou nova versão da política (v2)
+- localStorage: theme, ads-consent ('on'|'off'), consent.v1 {v, ads, ts, policy}; política v2 (Vercel Web Analytics sem cookies)
 - Rótulo: "Publicidade" / "Advertisements"; altura reservada; ≥ 32 px + um bloco longe de botões
 - Sem anúncio em: privacidade, aviso legal, contato, 404, /apoie, projetos com ads:false; máx. 2 no mobile
 - Âncora/vinheta desligadas; mensagem EUA ativada; CMP Google para EEA/UK/CH
