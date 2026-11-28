@@ -1,8 +1,10 @@
 ---
+/** Contact: mailto + GitHub only (no form). No <AdSlot> on this page. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import { site } from '../config/site.ts';
 import { t, type Locale } from '../i18n/index.ts';
+import { renderCopy } from '../lib/copy.ts';
 
 interface Props {
   locale: Locale;
@@ -10,19 +12,24 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale).pages.contact;
+const html = await renderCopy('contact', locale);
 ---
 
 <BaseLayout locale={locale} page={{ route: 'contact' }} title={dict.title} description={dict.description}>
-  <h1>{dict.title}</h1>
-  <p>{dict.description}</p>
-  <dl>
-    <dt>{dict.email}</dt>
-    <dd>
+  <div class="page-head">
+    <h1 id="page-title">{dict.title}</h1>
+    <p class="lead">{dict.description}</p>
+  </div>
+  <ul class="contact-cards">
+    <li class="contact-card">
+      <h2>{dict.email}</h2>
       <a href={`mailto:${site.email}`}>{site.email}</a>
-    </dd>
-    <dt>{dict.github}</dt>
-    <dd>
-      <ExternalLink href={site.github.url}>{site.github.user}</ExternalLink>
-    </dd>
-  </dl>
+    </li>
+    <li class="contact-card">
+      <h2>{dict.github}</h2>
+      <ExternalLink href={site.github.url}>github.com/{site.github.user}</ExternalLink>
+    </li>
+  </ul>
+  <!-- Markdown body: <article> marks it as content (any https link allowed, always rel=noopener noreferrer). -->
+  <article class="prose" aria-labelledby="page-title" set:html={html} />
 </BaseLayout>

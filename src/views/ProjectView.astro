@@ -1,9 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
 import ExternalLink from '../components/ExternalLink.astro';
+import Icon from '../components/Icon.astro';
 import { contentDomains } from '../config/site.ts';
-import { localeMeta, t, type Locale } from '../i18n/index.ts';
+import { localeMeta, pathFor, t, type Locale } from '../i18n/index.ts';
 import { renderProjectBody, type Project } from '../lib/projects.ts';
 
 interface Props {
@@ -20,7 +22,7 @@ const bodyHtml = await renderProjectBody(project, locale);
 const date = new Intl.DateTimeFormat(localeMeta[locale].lang, { dateStyle: 'long', timeZone: 'UTC' }).format(
   data.updatedAt,
 );
-// data.ads gates <AdSlot enabled={data.ads}> once ad placement is designed (Loom/Ledger).
+const statusIcon = { ativo: 'check', beta: 'alert', arquivado: 'archive' } as const;
 ---
 
 <BaseLayout
@@ -29,53 +31,101 @@ const date = new Intl.DateTimeFormat(localeMeta[locale].lang, { dateStyle: 'long
   title={data.title}
   description={data.summary[locale]}
 >
-  <article>
-    <header>
-      <h1>{data.title}</h1>
-      <p>{data.summary[locale]}</p>
-      <p>{labels.status[data.status]}</p>
-    </header>
-    <ul>
+  <nav class="breadcrumb" aria-label={dict.a11y.breadcrumb}>
+    <ol>
       <li>
-        <ExternalLink href={data.downloadUrl} allowlist={contentDomains}>
+        <a href={pathFor({ route: 'projects' }, locale)}>{dict.nav.projects}</a>
+      </li>
+      <li aria-current="page">{data.title}</li>
+    </ol>
+  </nav>
+
+  <article class="project">
+    <header class="project-head">
+      <h1>{data.title}</h1>
+      <p class="card-meta">
+        <span class:list={['status', `status-${data.status}`]}>
+          <Icon name={statusIcon[data.status]} />
+          {labels.status[data.status]}
+        </span>
+        <span>v{data.version}</span>
+      </p>
+      <p class="lead">{data.summary[locale]}</p>
+      <div class="btn-row">
+        <ExternalLink href={data.downloadUrl} allowlist={contentDomains} class="btn btn-primary">
+          <Icon name="download" />
           {labels.download}
         </ExternalLink>
-      </li>
-      <li>
-        <ExternalLink href={data.repoUrl} allowlist={contentDomains}>
+        <ExternalLink href={data.repoUrl} allowlist={contentDomains} class="btn btn-secondary">
+          <Icon name="code" />
           {labels.repository}
         </ExternalLink>
-      </li>
-    </ul>
-    <dl>
-      <dt>{labels.version}</dt>
-      <dd>{data.version}</dd>
-      <dt>{labels.updatedAt}</dt>
-      <dd>
-        <time datetime={data.updatedAt.toISOString().slice(0, 10)}>{date}</time>
-      </dd>
-      <dt>{labels.license}</dt>
-      <dd>{data.license}</dd>
-      <dt>{labels.platforms}</dt>
-      <dd>{data.platforms.map((p) => dict.platforms[p]).join(', ')}</dd>
-      {data.tags.length > 0 && (
-        <>
-          <dt>{labels.tags}</dt>
-          <dd>{data.tags.join(', ')}</dd>
-        </>
-      )}
-    </dl>
-    {data.disclaimer && <p role="note">{data.disclaimer[locale]}</p>}
-    <div set:html={bodyHtml} />
-    {data.screenshots.length > 0 && (
-      <section aria-labelledby="screenshots-heading">
-        <h2 id="screenshots-heading">{labels.screenshots}</h2>
-        {data.screenshots.map((s) => (
-          <figure>
-            <Image src={s.src} alt={s.alt[locale]} />
-          </figure>
-        ))}
+      </div>
+    </header>
+
+    <div class="project-grid">
+      <section class="project-facts" aria-labelledby="facts-heading">
+        <h2 id="facts-heading">{labels.details}</h2>
+        <dl class="facts">
+          <div>
+            <dt>{labels.version}</dt>
+            <dd>{data.version}</dd>
+          </div>
+          <div>
+            <dt>{labels.updatedAt}</dt>
+            <dd>
+              <time datetime={data.updatedAt.toISOString().slice(0, 10)}>{date}</time>
+            </dd>
+          </div>
+          <div>
+            <dt>{labels.license}</dt>
+            <dd>{data.license}</dd>
+          </div>
+          <div>
+            <dt>{labels.platforms}</dt>
+            <dd>
+              <ul class="chip-list">
+                {data.platforms.map((p) => (
+                  <li class="chip chip-plat">{dict.platforms[p]}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          {data.tags.length > 0 && (
+            <div>
+              <dt>{labels.tags}</dt>
+              <dd>
+                <ul class="chip-list">
+                  {data.tags.map((tag) => (
+                    <li class="chip">{tag}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
       </section>
-    )}
+
+      <div class="project-main">
+        {data.disclaimer && (
+          <p class="note" role="note">
+            {data.disclaimer[locale]}
+          </p>
+        )}
+        <div class="prose" set:html={bodyHtml} />
+        {data.screenshots.length > 0 && (
+          <section class="screenshots" aria-labelledby="screenshots-heading">
+            <h2 id="screenshots-heading">{labels.screenshots}</h2>
+            {data.screenshots.map((s) => (
+              <figure>
+                <Image src={s.src} alt={s.alt[locale]} widths={[480, 960]} sizes="(min-width: 1024px) 760px, 100vw" />
+              </figure>
+            ))}
+          </section>
+        )}
+      </div>
+    </div>
   </article>
+
+  <AdSlot locale={locale} name="footer" enabled={data.ads} />
 </BaseLayout>

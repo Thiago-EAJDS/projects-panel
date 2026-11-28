@@ -1,10 +1,15 @@
 ---
 /**
- * Placeholder for prose pages (about, privacy, legal). Final copy comes from
- * docs-writer / monetization-compliance. privacy/legal must NEVER contain <AdSlot>.
+ * Prose pages (about, privacy, legal, contact intro). Copy lives in
+ * src/copy/<route>.md with "## pt" / "## en" halves, synced from docs/copy
+ * (Ledger). Rendered through the same sanitising pipeline as project bodies;
+ * [PREENCHER]/[VERIFICAR] markers are HTML comments there and are stripped.
+ * privacy/legal must NEVER contain <AdSlot>; about may have one at the end.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { t, type Locale } from '../i18n/index.ts';
+import { renderCopy } from '../lib/copy.ts';
 
 interface Props {
   locale: Locale;
@@ -13,10 +18,15 @@ interface Props {
 
 const { locale, route } = Astro.props;
 const dict = t(locale).pages[route];
+const html = await renderCopy(route, locale);
 ---
 
 <BaseLayout locale={locale} page={{ route }} title={dict.title} description={dict.description}>
-  <h1>{dict.title}</h1>
-  <p>{dict.description}</p>
-  <slot />
+  <div class="page-head">
+    <h1 id="page-title">{dict.title}</h1>
+    <p class="lead">{dict.description}</p>
+  </div>
+  <!-- Markdown body: <article> marks it as content (any https link allowed, always rel=noopener noreferrer). -->
+  <article class="prose" aria-labelledby="page-title" set:html={html} />
+  {route === 'about' && <AdSlot locale={locale} name="footer" />}
 </BaseLayout>

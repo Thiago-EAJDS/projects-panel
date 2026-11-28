@@ -1,19 +1,98 @@
 ---
+/**
+ * Project list with search + platform/tag filters (/scripts/filter.js).
+ * Without JS the controls are hidden (.js-only) and every project is listed.
+ * Filter state lives in the URL (?q=, ?platform=, ?tag=), not in a form.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { t, type Locale } from '../i18n/index.ts';
-import { getProjects } from '../lib/projects.ts';
+import { getProjects, type Project } from '../lib/projects.ts';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const dict = t(locale).pages.projects;
+const dict = t(locale);
+const page = dict.pages.projects;
 const projects = await getProjects();
+
+const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+type Platform = Project['data']['platforms'][number];
+const allPlatforms = Object.keys(dict.platforms) as Platform[];
+const usedPlatforms = allPlatforms.filter((pl) => projects.some((p) => p.data.platforms.includes(pl)));
+const tagMap = new Map<string, string>();
+for (const p of projects) for (const tag of p.data.tags) if (!tagMap.has(norm(tag))) tagMap.set(norm(tag), tag);
+const tags = [...tagMap.entries()].sort((a, b) => a[1].localeCompare(b[1], locale));
 ---
 
-<BaseLayout locale={locale} page={{ route: 'projects' }} title={dict.title} description={dict.description}>
-  <h1>{dict.title}</h1>
-  {projects.length > 0 ? <ProjectList locale={locale} projects={projects} /> : <p>{dict.empty}</p>}
+<BaseLayout locale={locale} page={{ route: 'projects' }} title={page.title} description={page.description}>
+  <div class="page-head">
+    <h1>{page.title}</h1>
+    <p class="lead">{page.description}</p>
+  </div>
+
+  {projects.length > 0 ? (
+    <>
+      <AdSlot locale={locale} name="top" />
+      <div
+        class="filters js-only"
+        data-filter
+        data-one={page.resultsOne}
+        data-many={page.resultsMany}
+        data-none={page.resultsNone}
+      >
+        <div class="search-field">
+          <label class="field-label" for="project-search">
+            {page.search}
+          </label>
+          <input
+            class="search-input"
+            id="project-search"
+            type="search"
+            placeholder={page.searchHint}
+            autocomplete="off"
+            spellcheck="false"
+            data-filter-search
+          />
+        </div>
+        <button type="button" class="btn btn-secondary" data-filter-clear>
+          {page.clear}
+        </button>
+        {usedPlatforms.length > 1 && (
+          <fieldset class="filter-group">
+            <legend>{page.filterPlatforms}</legend>
+            <div class="chip-list">
+              {usedPlatforms.map((pl) => (
+                <label class="filter-option">
+                  <input type="checkbox" name="platform" value={pl} data-filter-key="platform" />
+                  <span>{dict.platforms[pl]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        {tags.length > 1 && (
+          <fieldset class="filter-group">
+            <legend>{page.filterTags}</legend>
+            <div class="chip-list">
+              {tags.map(([value, label]) => (
+                <label class="filter-option">
+                  <input type="checkbox" name="tag" value={value} data-filter-key="tag" />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+      </div>
+      <p class="results-count" role="status" data-filter-status />
+      {/* Ads: "top" above the filters + one in-feed after 6 cards (mobile max 2). None after the last card's buttons. */}
+      <ProjectList locale={locale} projects={projects} headingLevel={2} adEvery={6} />
+    </>
+  ) : (
+    <p class="empty-note">{page.empty}</p>
+  )}
 </BaseLayout>

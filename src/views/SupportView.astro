@@ -1,8 +1,15 @@
 ---
-/** Donations. NO <AdSlot> on this page (policy: never next to Pix/PayPal). */
+/**
+ * Donations. NO <AdSlot> on this page (policy: never next to Pix/PayPal).
+ * Tabs Pix | PayPal via /scripts/tabs.js (ARIA tabs, arrows/Home/End).
+ * Without JS: the tablist is hidden and both sections are stacked.
+ * Copy buttons + toast via /scripts/copy.js (hidden without JS: the values
+ * stay visible and selectable).
+ */
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExternalLink from '../components/ExternalLink.astro';
+import Icon from '../components/Icon.astro';
 import paypalQr from '../assets/donate/paypal-qr.png';
 import { donate } from '../config/site.ts';
 import { t, type Locale } from '../i18n/index.ts';
@@ -22,31 +29,100 @@ const pixSvg = await qrSvg(pixPayload, { label: `${dict.pixQrLabel} ${pix.receiv
 ---
 
 <BaseLayout locale={locale} page={{ route: 'support' }} title={dict.title} description={dict.description}>
-  <h1>{dict.title}</h1>
-  <p>{dict.intro}</p>
+  <div class="page-head">
+    <h1>{dict.title}</h1>
+    <p class="lead">{dict.intro}</p>
+  </div>
 
-  <section aria-labelledby="pix-heading">
-    <h2 id="pix-heading">{dict.pixTitle}</h2>
-    <div set:html={pixSvg} />
-    <dl>
-      <dt>{dict.pixReceiver}</dt>
-      <dd>{pix.receiverDisplayName}</dd>
-      <dt>{dict.pixKey}</dt>
-      <dd>
-        <code>{pix.key}</code>
-      </dd>
-      <dt>{dict.pixCopyPaste}</dt>
-      <dd>
-        <code data-copy>{pixPayload}</code>
-      </dd>
-    </dl>
+  <div class="donate" data-tabs>
+    <div class="tablist" role="tablist" aria-label={dict.methods} hidden>
+      <button type="button" class="tab" role="tab" id="tab-pix" aria-controls="panel-pix" aria-selected="true">
+        {dict.pixTitle}
+      </button>
+      <button
+        type="button"
+        class="tab"
+        role="tab"
+        id="tab-paypal"
+        aria-controls="panel-paypal"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        {dict.paypalTitle}
+      </button>
+    </div>
+
+    <section class="donate-panel" id="panel-pix" aria-labelledby="pix-heading">
+      <h2 class="panel-title" id="pix-heading">
+        {dict.pixTitle}
+      </h2>
+      <div class="qr-box" set:html={pixSvg} />
+      <div class="donate-body">
+        <p>{dict.pixHowTo}</p>
+        <p class="receiver">
+          {dict.pixCheckName} <strong>{pix.receiverDisplayName}</strong>.
+        </p>
+        <div class="copy-field">
+          <p class="field-label" id="pix-key-label">
+            {dict.pixKey}
+          </p>
+          <code class="copy-value" id="pix-key" aria-labelledby="pix-key-label">
+            {pix.key}
+          </code>
+          <button
+            type="button"
+            class="btn btn-secondary js-only"
+            data-copy="pix-key"
+            data-copied={dict.copiedKey}
+            data-error={dict.copyError}
+          >
+            {dict.copyKey}
+          </button>
+        </div>
+        <div class="copy-field">
+          <p class="field-label" id="pix-code-label">
+            {dict.pixCopyPaste}
+          </p>
+          <code class="copy-value" id="pix-code" aria-labelledby="pix-code-label">
+            {pixPayload}
+          </code>
+          <button
+            type="button"
+            class="btn btn-secondary js-only"
+            data-copy="pix-code"
+            data-copied={dict.copiedPayload}
+            data-error={dict.copyError}
+          >
+            {dict.copyPayload}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="donate-panel" id="panel-paypal" aria-labelledby="paypal-heading">
+      <h2 class="panel-title" id="paypal-heading">
+        {dict.paypalTitle}
+      </h2>
+      <div class="qr-box">
+        <Image src={paypalQr} alt={dict.paypalQrAlt} width={207} height={215} loading="lazy" />
+      </div>
+      <div class="donate-body">
+        <p>{dict.paypalText}</p>
+        <p>
+          <ExternalLink href={paypal.url} class="btn btn-support" target="_blank">
+            <Icon name="heart" />
+            {dict.paypalLink}
+          </ExternalLink>
+        </p>
+        <p>{dict.paypalQrHint}</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="thanks" aria-labelledby="thanks-heading">
+    <h2 id="thanks-heading">{dict.thanksTitle}</h2>
+    <p>{dict.thanksText}</p>
   </section>
 
-  <section aria-labelledby="paypal-heading">
-    <h2 id="paypal-heading">{dict.paypalTitle}</h2>
-    <Image src={paypalQr} alt={dict.paypalQrAlt} />
-    <p>
-      <ExternalLink href={paypal.url}>{dict.paypalLink}</ExternalLink>
-    </p>
-  </section>
+  <p class="toast" role="status" aria-live="polite" data-toast></p>
 </BaseLayout>

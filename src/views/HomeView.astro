@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Icon from '../components/Icon.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { pathFor, t, type Locale } from '../i18n/index.ts';
 import { getProjects } from '../lib/projects.ts';
@@ -14,15 +16,48 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 6
 ---
 
 <BaseLayout locale={locale} page={{ route: 'home' }} title={dict.title} description={dict.description}>
-  <h1>{dict.title}</h1>
-  <p>{dict.description}</p>
-  {featured.length > 0 && (
-    <section aria-labelledby="featured-heading">
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">{dict.heroTitle}</h1>
+    <p class="lead">{dict.heroLead}</p>
+    <ul class="points">
+      {dict.points.map((point) => (
+        <li>
+          <Icon name="check" />
+          {point}
+        </li>
+      ))}
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={pathFor({ route: 'projects' }, locale)}>
+        {dict.allProjects}
+      </a>
+      <a class="btn btn-secondary" href={pathFor({ route: 'about' }, locale)}>
+        {dict.howItWorks}
+      </a>
+    </div>
+  </section>
+
+  <!-- Between the hero and the "Featured" heading: never next to Download/GitHub/support buttons. -->
+  <AdSlot locale={locale} name="top" />
+
+  <section aria-labelledby="featured-heading">
+    <div class="section-head">
       <h2 id="featured-heading">{dict.featured}</h2>
-      <ProjectList locale={locale} projects={featured} />
-    </section>
-  )}
-  <p>
-    <a href={pathFor({ route: 'projects' }, locale)}>{dict.allProjects}</a>
-  </p>
+      {featured.length > 0 && <a href={pathFor({ route: 'projects' }, locale)}>{dict.allProjects}</a>}
+    </div>
+    {featured.length > 0 ? (
+      <ProjectList locale={locale} projects={featured} headingLevel={3} />
+    ) : (
+      <p class="empty-note">{dict.noFeatured}</p>
+    )}
+  </section>
+
+  <section class="support-callout" aria-labelledby="support-heading">
+    <h2 id="support-heading">{dict.supportTitle}</h2>
+    <p>{dict.supportText}</p>
+    <a class="btn btn-support" href={pathFor({ route: 'support' }, locale)}>
+      <Icon name="heart" />
+      {dict.supportCta}
+    </a>
+  </section>
 </BaseLayout>
