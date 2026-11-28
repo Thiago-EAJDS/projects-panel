@@ -39,4 +39,5 @@ Leia isto em vez dos documentos longos. Detalhes só se a tarefa exigir.
 - Âncora/vinheta desligadas; mensagem EUA ativada; CMP Google para EEA/UK/CH
 
 ## Textos prontos
-- Páginas institucionais: docs/copy/*.md (pt/en)
+- Páginas institucionais: src/copy/*.md (canônico; pt/en)
+- In-feed removido (A1); sem "sem rastreamento" na copy
