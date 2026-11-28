@@ -1,0 +1,73 @@
+---
+/**
+ * Consent banner (docs/design-system.md §6.7). Hidden in the HTML; shown by
+ * /scripts/consent.js when there is no valid choice. Without JS: no banner and
+ * no ads. Three buttons with the same weight; second level with the ads switch
+ * off by default.
+ */
+import { pathFor, t, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = t(locale).consent;
+---
+
+<section
+  id="consent"
+  class="consent"
+  role="region"
+  aria-labelledby="consent-title"
+  tabindex="-1"
+  data-consent-banner
+  data-policy="v1"
+  hidden
+>
+  <p class="consent-title" id="consent-title">
+    {c.title}
+  </p>
+  <p class="consent-text">
+    {c.text} <a href={pathFor({ route: 'privacy' }, locale)}>{c.policyLink}</a>
+  </p>
+  <div class="consent-prefs" id="consent-prefs" hidden>
+    <div class="consent-cat">
+      <p>
+        <span class="cat-title">{c.necessary}</span>
+        <span class="cat-desc">{c.necessaryDesc}</span>
+      </p>
+      <span class="chip">{c.alwaysOn}</span>
+    </div>
+    <div class="consent-cat">
+      <label for="consent-ads">
+        <span class="cat-title">{c.ads}</span>
+        <span class="cat-desc">{c.adsDesc}</span>
+      </label>
+      <input type="checkbox" role="switch" class="switch" id="consent-ads" />
+    </div>
+  </div>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-secondary" data-consent="reject">
+      {c.reject}
+    </button>
+    <button
+      type="button"
+      class="btn btn-secondary"
+      data-consent="customize"
+      aria-expanded="false"
+      aria-controls="consent-prefs"
+    >
+      {c.customize}
+    </button>
+    <button type="button" class="btn btn-secondary" data-consent="accept">
+      {c.accept}
+    </button>
+    <button type="button" class="btn btn-secondary" data-consent="save" hidden>
+      {c.save}
+    </button>
+    <button type="button" class="btn btn-secondary consent-google" data-consent-google hidden>
+      {c.google}
+    </button>
+  </div>
+</section>

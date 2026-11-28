@@ -6,6 +6,7 @@ interface ImportMetaEnv {
   readonly PUBLIC_ADSENSE_SLOT_SIDEBAR?: string;
   readonly PUBLIC_ADSENSE_SLOT_FOOTER?: string;
   readonly PUBLIC_ADS_ENABLED?: string;
+  readonly PUBLIC_ADS_PLACEHOLDERS?: string;
 }
 
 interface ImportMeta {
