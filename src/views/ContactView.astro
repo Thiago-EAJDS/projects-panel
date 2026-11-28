@@ -29,6 +29,10 @@ const html = await renderCopy('contact', locale);
       <h2>{dict.github}</h2>
       <ExternalLink href={site.github.url}>github.com/{site.github.user}</ExternalLink>
     </li>
+    <li class="contact-card">
+      <h2>{dict.instagram}</h2>
+      <ExternalLink href={site.instagram.url}>@{site.instagram.user}</ExternalLink>
+    </li>
   </ul>
   <!-- Markdown body: <article> marks it as content (any https link allowed, always rel=noopener noreferrer). -->
   <article class="prose" aria-labelledby="page-title" set:html={html} />

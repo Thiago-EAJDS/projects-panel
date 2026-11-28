@@ -547,14 +547,25 @@
       white-space: nowrap;
     }
   }
+  /* Icon follows the theme already applied before first paint (html[data-theme]
+     from the bootstrap, else the OS preference), not aria-pressed set later by JS:
+     no icon swap on load or on page/language change. */
   .theme-toggle .icon-sun {
     display: none;
   }
-  .theme-toggle[aria-pressed='true'] .icon-sun {
+  :root[data-theme='dark'] .theme-toggle .icon-sun {
     display: block;
   }
-  .theme-toggle[aria-pressed='true'] .icon-moon {
+  :root[data-theme='dark'] .theme-toggle .icon-moon {
     display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .theme-toggle .icon-sun {
+      display: block;
+    }
+    :root:not([data-theme='light']) .theme-toggle .icon-moon {
+      display: none;
+    }
   }
   .menu-btn .icon-close {
     display: none;
@@ -1234,7 +1245,13 @@
       grid-template-columns: 1fr 1fr;
     }
   }
+  @media (min-width: 1024px) {
+    .contact-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
   .contact-card {
+    position: relative;
     display: grid;
     gap: var(--space-1);
     padding: var(--space-4);
@@ -1256,6 +1273,23 @@
     min-height: var(--target);
     font-weight: 700;
     overflow-wrap: anywhere;
+  }
+  /* Whole card is the link's hit area (stretched link; one link per card). */
+  .contact-card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .contact-card:hover {
+    border-color: var(--border);
+  }
+  .contact-card:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .contact-card a:focus-visible {
+    outline: none;
   }
 
   /* ----------------------------------------------------------- support */

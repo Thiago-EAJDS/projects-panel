@@ -12,6 +12,6 @@ const { href, allowlist, ...rest } = Astro.props;
 const safeHref = allowlist ? safeExternalHref(href, allowlist) : safeExternalHref(href);
 ---
 
-<a href={safeHref} rel={EXTERNAL_REL} {...rest}>
+<a href={safeHref} rel={EXTERNAL_REL} target="_blank" {...rest}>
   <slot />
 </a>

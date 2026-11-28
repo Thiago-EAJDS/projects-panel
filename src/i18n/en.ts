@@ -25,7 +25,7 @@ export const en: Dictionary = {
   },
   footer: {
     privacyPreferences: 'Privacy preferences',
-    rights: 'Open-source projects; see each one for its license.',
+    rights: 'Open-Source Projects.',
   },
   ad: {
     label: 'Advertisements',
@@ -49,14 +49,8 @@ export const en: Dictionary = {
     home: {
       title: 'Open-source projects',
       description: 'Open-source tools and apps to download and learn from.',
-      heroTitle: 'Open-source tools to download, use and learn from',
-      heroLead:
-        'Free projects by Thiago Araújo, with source code on GitHub and a plain explanation in English and Portuguese before you download.',
-      points: [
-        'Free and open source',
-        'Downloads come straight from GitHub, never from this site',
-        'No sign-up. Ads only if you accept.',
-      ],
+      heroTitle: 'Projects from my videos, free for you.',
+      heroLead: 'Download, use and read the code.',
       howItWorks: 'How this site works',
       featured: 'Featured',
       noFeatured: 'The first projects are coming soon. Meanwhile, the code is already on GitHub.',
@@ -128,6 +122,7 @@ export const en: Dictionary = {
       description: 'Reach me by email or on GitHub.',
       email: 'Email',
       github: 'GitHub',
+      instagram: 'Instagram',
     },
     privacy: {
       title: 'Privacy policy',

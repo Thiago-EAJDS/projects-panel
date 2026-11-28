@@ -8,20 +8,9 @@ A ideia do site é simples: reunir num só lugar ferramentas que hoje estão esp
 
 ## Quem escreve
 
-Sou desenvolvedor full stack em Teresina (PI) e mantenho estes projetos por conta própria, no tempo livre. Programo há cerca de dois anos, com mais experiência em JavaScript e TypeScript, Python e Java, passando por React, React Native, Flutter, Node.js e Flask, e bancos como PostgreSQL, MySQL, SQLite, Firebase e Supabase. Gosto de transformar problemas do dia a dia em ferramentas simples e de compartilhar o que aprendo com a comunidade de código aberto. Meu portfólio fica em https://portfolio-thiagoaraujo.vercel.app/.
+Sou desenvolvedor full stack em Teresina (PI) e mantenho estes projetos por conta própria, no tempo livre. Meu portfólio fica em https://portfolio-thiagoaraujo.vercel.app/.
 
 Meu perfil no GitHub é [github.com/Thiago-EAJDS](https://github.com/Thiago-EAJDS). É lá que fica todo o código, o histórico de mudanças e as discussões sobre cada projeto.
-
-## Como cada projeto é apresentado
-
-Toda página de projeto segue o mesmo formato, para que você saiba o que esperar:
-
-- **Descrição própria**, escrita para esta vitrine, e não apenas uma cópia do README.
-- **Para que serve e para quem é**, com os casos de uso principais.
-- **Requisitos** (sistema operacional, versões, dependências) e **como instalar ou usar**.
-- **Limitações conhecidas**, quando existirem. Prefiro dizer o que a ferramenta não faz a deixar você descobrir depois.
-- **Licença** do projeto e **link para o código-fonte**.
-- **Status** (por exemplo, ativo, em manutenção ou arquivado), para você saber se ainda recebe atualizações.
 
 ## Downloads: sempre na fonte original
 
@@ -68,20 +57,9 @@ The idea is simple: bring together tools that are otherwise scattered across rep
 
 ## Who writes this
 
-I am a full-stack developer from Teresina, Brazil, and I maintain these projects on my own, in my spare time. I have been programming for about two years, mostly with JavaScript and TypeScript, Python and Java, working with React, React Native, Flutter, Node.js and Flask, and databases such as PostgreSQL, MySQL, SQLite, Firebase and Supabase. I like turning everyday problems into simple tools and sharing what I learn with the open-source community. My portfolio is at https://portfolio-thiagoaraujo.vercel.app/.
+I am a full-stack developer from Teresina, Brazil, and I maintain these projects on my own, in my spare time. My portfolio is at https://portfolio-thiagoaraujo.vercel.app/.
 
 My GitHub profile is [github.com/Thiago-EAJDS](https://github.com/Thiago-EAJDS). All the code, the change history and the discussions about each project live there.
-
-## How each project is presented
-
-Every project page follows the same format, so you know what to expect:
-
-- **An original description**, written for this showcase rather than copied from the README.
-- **What it does and who it is for**, with its main use cases.
-- **Requirements** (operating system, versions, dependencies) and **how to install or use it**.
-- **Known limitations**, when there are any. I would rather tell you what a tool does not do than let you find out later.
-- The project's **license** and a **link to its source code**.
-- Its **status** (for example active, maintenance only or archived), so you know whether it still gets updates.
 
 ## Downloads: always from the original source
 

@@ -29,6 +29,10 @@ export const site = {
   url: resolveSiteUrl(import.meta.env?.PUBLIC_SITE_URL),
   author: 'Thiago Araújo',
   email: 'thiagoeajds.dev@gmail.com',
+  instagram: {
+    user: 'thiagoeajds.dev',
+    url: 'https://www.instagram.com/thiagoeajds.dev/',
+  },
   github: {
     user: 'Thiago-EAJDS',
     url: 'https://github.com/Thiago-EAJDS',
@@ -47,7 +51,7 @@ export const site = {
 export const contentDomains: readonly string[] = ['github.com'];
 
 /** Hosts allowed for any external link rendered by components (superset of contentDomains). */
-export const externalLinkDomains: readonly string[] = [...contentDomains, 'www.paypal.com'];
+export const externalLinkDomains: readonly string[] = [...contentDomains, 'www.paypal.com', 'www.instagram.com'];
 
 export const donate = {
   pix: {

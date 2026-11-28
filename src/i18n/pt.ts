@@ -24,7 +24,7 @@ export const pt = {
   },
   footer: {
     privacyPreferences: 'Preferências de privacidade',
-    rights: 'Projetos open-source; veja a licença de cada um.',
+    rights: 'Projetos Open-Source.',
   },
   ad: {
     label: 'Publicidade',
@@ -48,14 +48,8 @@ export const pt = {
     home: {
       title: 'Projetos open-source',
       description: 'Ferramentas e aplicativos open-source para baixar e estudar.',
-      heroTitle: 'Ferramentas open-source para baixar, usar e estudar',
-      heroLead:
-        'Projetos gratuitos de Thiago Araújo, com código aberto no GitHub e explicação em português e inglês antes de você baixar.',
-      points: [
-        'Gratuitos e com código aberto',
-        'Download direto do GitHub, nunca deste site',
-        'Sem cadastro. Anúncios só se você aceitar.',
-      ],
+      heroTitle: 'Projetos de meus vídeos, livres para você.',
+      heroLead: 'Baixe, use e veja o código.',
       howItWorks: 'Como o site funciona',
       featured: 'Em destaque',
       noFeatured: 'Os primeiros projetos chegam em breve. Enquanto isso, o código já está no GitHub.',
@@ -127,6 +121,7 @@ export const pt = {
       description: 'Fale comigo por e-mail ou pelo GitHub.',
       email: 'E-mail',
       github: 'GitHub',
+      instagram: 'Instagram',
     },
     privacy: {
       title: 'Política de privacidade',
