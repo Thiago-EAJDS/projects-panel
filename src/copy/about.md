@@ -8,7 +8,7 @@ A ideia do site é simples: reunir num só lugar ferramentas que hoje estão esp
 
 ## Quem escreve
 
-Sou desenvolvedor e mantenho estes projetos por conta própria, no tempo livre. <!-- PREENCHER: 2 a 4 frases sobre sua trajetória, áreas de interesse e tecnologias que você mais usa. Ex.: há quanto tempo programa, o que te levou ao código aberto. Apenas fatos verdadeiros. -->
+Sou desenvolvedor e mantenho estes projetos por conta própria, no tempo livre. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. <!-- PREENCHER (lorem ipsum provisório): 2 a 4 frases sobre sua trajetória, áreas de interesse e tecnologias que você mais usa. Ex.: há quanto tempo programa, o que te levou ao código aberto. Apenas fatos verdadeiros. -->
 
 Meu perfil no GitHub é [github.com/Thiago-EAJDS](https://github.com/Thiago-EAJDS). É lá que fica todo o código, o histórico de mudanças e as discussões sobre cada projeto.
 
@@ -68,7 +68,7 @@ The idea is simple: bring together tools that are otherwise scattered across rep
 
 ## Who writes this
 
-I am a developer and maintain these projects on my own, in my spare time. <!-- FILL IN: 2 to 4 sentences about your background, interests and the technologies you use most, e.g. how long you have been programming and what drew you to open source. Facts only. -->
+I am a developer and maintain these projects on my own, in my spare time. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. <!-- FILL IN (temporary lorem ipsum): 2 to 4 sentences about your background, interests and the technologies you use most, e.g. how long you have been programming and what drew you to open source. Facts only. -->
 
 My GitHub profile is [github.com/Thiago-EAJDS](https://github.com/Thiago-EAJDS). All the code, the change history and the discussions about each project live there.
 
