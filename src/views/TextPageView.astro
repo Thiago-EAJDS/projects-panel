@@ -31,7 +31,11 @@ const html = await renderCopy(route, locale);
   {route === 'about' ? (
     <div class="with-aside">
       <article class="prose" aria-labelledby="page-title" set:html={html} />
-      <AdSlot locale={locale} name="sidebar" />
+      <div class="aside-ads">
+        <AdSlot locale={locale} name="sidebar" />
+        <AdSlot locale={locale} name="sidebar" />
+        <AdSlot locale={locale} name="sidebar" />
+      </div>
     </div>
   ) : (
     <article class="prose" aria-labelledby="page-title" set:html={html} />

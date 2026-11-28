@@ -362,8 +362,11 @@
   .site-main {
     flex: 1 0 auto;
     padding-top: var(--space-5);
-    padding-bottom: var(--space-7);
+    padding-bottom: var(--space-5);
     outline: none;
+  }
+  .site-main > :last-child {
+    margin-bottom: 0;
   }
   .site-main > * + * {
     margin-top: var(--space-6);
@@ -675,7 +678,7 @@
 
   /* ------------------------------------------------------------ footer */
   .site-footer {
-    margin-top: var(--space-7);
+    margin-top: 0;
     background: var(--surface);
     border-top: 1px solid var(--border-soft);
     font-size: var(--text-xs);
@@ -1242,28 +1245,51 @@
     padding: 0;
     list-style: none;
   }
-  @media (min-width: 720px) {
+  @media (min-width: 560px) {
     .contact-cards {
       grid-template-columns: 1fr 1fr;
     }
   }
   @media (min-width: 1024px) {
     .contact-cards {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
   }
   .contact-card {
     position: relative;
     display: grid;
-    gap: var(--space-1);
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--space-3);
+    align-items: center;
     padding: var(--space-4);
     background: var(--surface);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-1, none);
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+  .contact-icon {
+    grid-row: 1 / span 2;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--primary);
+  }
+  .contact-icon svg {
+    width: 22px;
+    height: 22px;
   }
   .contact-card h2 {
     margin: 0;
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted);
   }
   .contact-card p {
     margin: 0;
@@ -1272,8 +1298,10 @@
   .contact-card a {
     display: inline-flex;
     align-items: center;
-    min-height: var(--target);
+    min-height: 28px;
     font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
     overflow-wrap: anywhere;
   }
   /* Whole card is the link's hit area (stretched link; one link per card). */
@@ -1284,7 +1312,12 @@
     border-radius: inherit;
   }
   .contact-card:hover {
-    border-color: var(--border);
+    border-color: var(--primary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .contact-card:hover {
+      transform: translateY(-2px);
+    }
   }
   .contact-card:focus-within {
     outline: 3px solid var(--focus);
@@ -1526,7 +1559,11 @@
       column-gap: var(--space-7);
       align-items: start;
     }
-    .with-aside > .ad-wrap-sidebar {
+    .aside-ads {
+      display: grid;
+      gap: var(--space-6);
+    }
+    .aside-ads > .ad-wrap-sidebar {
       margin-block: 0;
     }
   }

@@ -33,6 +33,10 @@ export const site = {
     user: 'thiagoeajds.dev',
     url: 'https://www.instagram.com/thiagoeajds.dev/',
   },
+  linkedin: {
+    label: 'thiago-dev',
+    url: 'https://www.linkedin.com/in/thiago-dev-952368452/',
+  },
   github: {
     user: 'Thiago-EAJDS',
     url: 'https://github.com/Thiago-EAJDS',
@@ -51,7 +55,12 @@ export const site = {
 export const contentDomains: readonly string[] = ['github.com'];
 
 /** Hosts allowed for any external link rendered by components (superset of contentDomains). */
-export const externalLinkDomains: readonly string[] = [...contentDomains, 'www.paypal.com', 'www.instagram.com'];
+export const externalLinkDomains: readonly string[] = [
+  ...contentDomains,
+  'www.paypal.com',
+  'www.instagram.com',
+  'www.linkedin.com',
+];
 
 export const donate = {
   pix: {

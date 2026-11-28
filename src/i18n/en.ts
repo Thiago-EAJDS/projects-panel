@@ -123,6 +123,7 @@ export const en: Dictionary = {
       email: 'Email',
       github: 'GitHub',
       instagram: 'Instagram',
+      linkedin: 'LinkedIn',
     },
     privacy: {
       title: 'Privacy policy',

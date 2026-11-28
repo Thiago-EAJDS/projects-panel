@@ -122,6 +122,7 @@ export const pt = {
       email: 'E-mail',
       github: 'GitHub',
       instagram: 'Instagram',
+      linkedin: 'LinkedIn',
     },
     privacy: {
       title: 'Política de privacidade',

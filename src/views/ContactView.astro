@@ -2,6 +2,7 @@
 /** Contact: mailto + GitHub only (no form). No <AdSlot> on this page. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExternalLink from '../components/ExternalLink.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../config/site.ts';
 import { t, type Locale } from '../i18n/index.ts';
 import { renderCopy } from '../lib/copy.ts';
@@ -13,6 +14,18 @@ interface Props {
 const { locale } = Astro.props;
 const dict = t(locale).pages.contact;
 const html = await renderCopy('contact', locale);
+const channels = [
+  { icon: 'mail', title: dict.email, href: `mailto:${site.email}`, text: site.email, external: false },
+  { icon: 'github', title: dict.github, href: site.github.url, text: `github.com/${site.github.user}`, external: true },
+  { icon: 'linkedin', title: dict.linkedin, href: site.linkedin.url, text: site.linkedin.label, external: true },
+  {
+    icon: 'instagram',
+    title: dict.instagram,
+    href: site.instagram.url,
+    text: `@${site.instagram.user}`,
+    external: true,
+  },
+] as const;
 ---
 
 <BaseLayout locale={locale} page={{ route: 'contact' }} title={dict.title} description={dict.description}>
@@ -21,18 +34,15 @@ const html = await renderCopy('contact', locale);
     <p class="lead">{dict.description}</p>
   </div>
   <ul class="contact-cards">
-    <li class="contact-card">
-      <h2>{dict.email}</h2>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-    </li>
-    <li class="contact-card">
-      <h2>{dict.github}</h2>
-      <ExternalLink href={site.github.url}>github.com/{site.github.user}</ExternalLink>
-    </li>
-    <li class="contact-card">
-      <h2>{dict.instagram}</h2>
-      <ExternalLink href={site.instagram.url}>@{site.instagram.user}</ExternalLink>
-    </li>
+    {channels.map((c) => (
+      <li class="contact-card">
+        <span class="contact-icon">
+          <Icon name={c.icon} />
+        </span>
+        <h2>{c.title}</h2>
+        {c.external ? <ExternalLink href={c.href}>{c.text}</ExternalLink> : <a href={c.href}>{c.text}</a>}
+      </li>
+    ))}
   </ul>
   <!-- Markdown body: <article> marks it as content (any https link allowed, always rel=noopener noreferrer). -->
   <article class="prose" aria-labelledby="page-title" set:html={html} />
