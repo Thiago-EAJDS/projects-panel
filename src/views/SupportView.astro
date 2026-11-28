@@ -66,13 +66,14 @@ const pixSvg = await qrSvg(pixPayload, { label: `${dict.pixQrLabel} ${pix.receiv
           <p class="field-label" id="pix-key-label">
             {dict.pixKey}
           </p>
-          <code class="copy-value" id="pix-key" aria-labelledby="pix-key-label">
+          <code class="copy-value" id="pix-key">
             {pix.key}
           </code>
           <button
             type="button"
             class="btn btn-secondary js-only"
             data-copy="pix-key"
+            aria-describedby="pix-key-label"
             data-copied={dict.copiedKey}
             data-error={dict.copyError}
           >
@@ -83,13 +84,14 @@ const pixSvg = await qrSvg(pixPayload, { label: `${dict.pixQrLabel} ${pix.receiv
           <p class="field-label" id="pix-code-label">
             {dict.pixCopyPaste}
           </p>
-          <code class="copy-value" id="pix-code" aria-labelledby="pix-code-label">
+          <code class="copy-value" id="pix-code">
             {pixPayload}
           </code>
           <button
             type="button"
             class="btn btn-secondary js-only"
             data-copy="pix-code"
+            aria-describedby="pix-code-label"
             data-copied={dict.copiedPayload}
             data-error={dict.copyError}
           >
@@ -112,6 +114,7 @@ const pixSvg = await qrSvg(pixPayload, { label: `${dict.pixQrLabel} ${pix.receiv
           <ExternalLink href={paypal.url} class="btn btn-support" target="_blank">
             <Icon name="heart" />
             {dict.paypalLink}
+            <span class="sr-only">{dict.newTab}</span>
           </ExternalLink>
         </p>
         <p>{dict.paypalQrHint}</p>

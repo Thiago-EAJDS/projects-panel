@@ -23,7 +23,9 @@
     return boxes.filter((b) => b.dataset.filterKey === key && b.checked).map((b) => b.value);
   }
 
-  function apply(updateUrl) {
+  // updateUrl = user action. On load the count is server-rendered; it is only
+  // rewritten (and announced) when the URL brought filters.
+  function apply(updateUrl, announce) {
     const q = norm(search ? search.value : '');
     const platforms = selected('platform');
     const tags = selected('tag');
@@ -38,7 +40,7 @@
       item.hidden = !ok;
       if (ok) shown++;
     }
-    if (status) {
+    if (status && (updateUrl || announce)) {
       const tpl = shown === 0 ? root.dataset.none : shown === 1 ? root.dataset.one : root.dataset.many;
       status.textContent = (tpl || '').replace('{n}', String(shown));
     }
@@ -88,5 +90,5 @@
       if (search) search.focus();
     });
   }
-  apply(false);
+  apply(false, params.has('q') || params.has('platform') || params.has('tag'));
 })();

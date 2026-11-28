@@ -7,13 +7,18 @@
 
   function show(message, isError) {
     if (!toast) return;
-    toast.textContent = message;
-    toast.toggleAttribute('data-error', Boolean(isError));
-    toast.setAttribute('data-show', '');
+    // Clear first so a repeated message is announced again by screen readers.
+    toast.textContent = '';
     window.clearTimeout(timer);
-    timer = window.setTimeout(function () {
-      toast.removeAttribute('data-show');
-    }, 4000);
+    window.setTimeout(function () {
+      toast.textContent = message;
+      toast.toggleAttribute('data-error', Boolean(isError));
+      toast.setAttribute('data-show', '');
+      timer = window.setTimeout(function () {
+        toast.removeAttribute('data-show');
+        toast.textContent = '';
+      }, 4000);
+    }, 50);
   }
 
   function selectText(el) {

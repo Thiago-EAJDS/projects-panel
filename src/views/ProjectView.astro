@@ -112,6 +112,9 @@ const statusIcon = { ativo: 'check', beta: 'alert', arquivado: 'archive' } as co
             {data.disclaimer[locale]}
           </p>
         )}
+        <h2 class="sr-only" id="about-heading">
+          {labels.about}
+        </h2>
         <div class="prose" set:html={bodyHtml} />
         {data.screenshots.length > 0 && (
           <section class="screenshots" aria-labelledby="screenshots-heading">

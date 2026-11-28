@@ -21,6 +21,18 @@
       button.focus();
     }
   });
+  // Click/tap outside the button and the list closes the menu.
+  document.addEventListener('click', function (e) {
+    const target = e.target;
+    if (
+      button.getAttribute('aria-expanded') === 'true' &&
+      target instanceof window.Node &&
+      !button.contains(target) &&
+      !list.contains(target)
+    ) {
+      set(false);
+    }
+  });
   desktop.addEventListener('change', function () {
     set(false);
   });
