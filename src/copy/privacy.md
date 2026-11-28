@@ -39,11 +39,13 @@ O site grava no seu próprio dispositivo apenas estas informações. Elas **não
 
 | Chave | Conteúdo | Para que serve | Quanto tempo fica |
 |---|---|---|---|
-| `theme` | Tema escolhido: claro ou escuro | Lembrar sua preferência visual entre visitas | Até você limpar os dados do site no navegador |
+| `theme` | Tema escolhido: `light` (claro) ou `dark` (escuro). Só é gravado se você usar o botão de tema; sem isso, o site segue a configuração do seu sistema | Lembrar sua preferência visual entre visitas | Até você limpar os dados do site no navegador |
 | `ads-consent` | `on` (aceitou anúncios) ou `off` (recusou) | Saber, antes de exibir a página, se pode carregar anúncios | Até você mudar a escolha ou limpar os dados do site |
-| `consent.v1` | Sua escolha sobre anúncios, data e hora da escolha e versão desta política | Comprovar quando e como você consentiu ou recusou, e pedir sua escolha de novo quando necessário | Até você mudar a escolha ou limpar os dados do site; a escolha é pedida de novo após 12 meses |
+| `consent.v1` | Registro no formato `{v, ads, ts, policy}`: versão do formato (`1`), sua escolha sobre anúncios (`true` = aceitou, `false` = recusou), data e hora da escolha (`ts`) e versão desta política (`v1`) | Comprovar quando e como você consentiu ou recusou, e pedir sua escolha de novo quando necessário | Até você mudar a escolha ou limpar os dados do site; a escolha é pedida de novo após 12 meses, quando esta política mudar de versão ou se o registro estiver incompleto ou não combinar com `ads-consent` |
 
 Essas informações são estritamente necessárias para o funcionamento das funções que você usa (tema e gestão do consentimento). Por isso, ficam ativas mesmo sem consentimento para anúncios. Base legal: legítimo interesse em oferecer as funções solicitadas pelo próprio visitante e cumprimento da obrigação de registrar o consentimento (LGPD, art. 7º, IX, e art. 8º, §2º).
+
+Se o seu navegador bloquear o armazenamento local, nada é gravado: sua escolha vale só para a página aberta e o aviso aparece de novo na próxima. Se o JavaScript estiver desativado, o aviso não aparece, nada é gravado e nenhum anúncio é carregado.
 
 ### 3.2 Registros técnicos de acesso (hospedagem na Vercel)
 
@@ -58,7 +60,7 @@ O site é hospedado pela **Vercel Inc.** (Estados Unidos). Como acontece com qua
 
 O site exibe anúncios do **Google AdSense**, fornecido pela Google LLC (Estados Unidos) e, no Espaço Econômico Europeu e na Suíça, pela Google Ireland Limited.
 
-**Nada é carregado sem a sua escolha.** Na primeira visita, os espaços de anúncio aparecem vazios e o site mostra um aviso com três opções de mesmo destaque: **Aceitar**, **Recusar** e **Personalizar**. Nenhuma opção vem pré-marcada e continuar navegando não vale como consentimento.
+**Nada é carregado sem a sua escolha.** Na primeira visita, os espaços de anúncio aparecem vazios e o site mostra um aviso com três opções de mesmo destaque: **Recusar**, **Personalizar** e **Aceitar**. Em "Personalizar", a categoria Publicidade vem desligada. Nenhuma opção vem pré-marcada e continuar navegando não vale como consentimento.
 
 - **Se você recusar:** o script do Google nunca é carregado, nenhum cookie de publicidade é gravado e nenhum dado seu é enviado ao Google por meio de anúncios. Os espaços de anúncio deixam de ser exibidos. O conteúdo do site continua inteiramente disponível.
 - **Se você aceitar:** o navegador carrega o script do AdSense, a partir de `pagead2.googlesyndication.com`. A partir daí, o Google e seus parceiros podem ler e gravar cookies e identificadores semelhantes no seu navegador, usar *web beacons* e coletar seu endereço IP e informações do dispositivo para veicular anúncios, limitar a frequência de exibição, medir resultados e prevenir fraudes. <!-- VERIFICAR: lista dos principais cookies gravados (ex.: `__gads`, `__gpi`, `__eoi`, `IDE`) conferida em produção. -->
@@ -113,8 +115,8 @@ O site tem links para o GitHub (código-fonte e downloads), PayPal e outros site
 ## 4. Como mudar ou retirar seu consentimento
 
 - Clique em **"Preferências de privacidade"**, no rodapé de qualquer página, e escolha de novo. Retirar o consentimento é tão simples quanto dar.
-- Se você tinha aceitado e passar a recusar, a página é recarregada para descarregar o script de anúncios. Os cookies que o Google já tinha gravado podem continuar no navegador até expirarem; você pode apagá-los nas configurações do navegador.
-- No Espaço Econômico Europeu, Reino Unido e Suíça, o mesmo painel permite reabrir a mensagem do Google para alterar suas escolhas por finalidade e parceiro.
+- Se você tinha aceitado e passar a recusar (em "Recusar" ou desligando Publicidade em "Personalizar"), a página é recarregada para descarregar o script de anúncios. Os cookies que o Google já tinha gravado podem continuar no navegador até expirarem; você pode apagá-los nas configurações do navegador.
+- No Espaço Econômico Europeu, Reino Unido e Suíça, quando os anúncios já foram carregados na página, o mesmo painel mostra o botão **"Alterar consentimento de anúncios (Google)"**, que reabre a mensagem do Google para alterar suas escolhas por finalidade e parceiro.
 - Limpar os dados do site no navegador apaga todas as escolhas; o aviso aparece de novo na próxima visita.
 - Por segurança jurídica, sua escolha é pedida de novo **após 12 meses** ou quando esta política mudar de versão.
 
@@ -209,11 +211,13 @@ The site stores only the following on your own device. This information is **not
 
 | Key | Content | Purpose | How long it stays |
 |---|---|---|---|
-| `theme` | Chosen theme: light or dark | Remember your visual preference between visits | Until you clear the site's data in your browser |
+| `theme` | Chosen theme: `light` or `dark`. Only stored if you use the theme button; otherwise the site follows your system setting | Remember your visual preference between visits | Until you clear the site's data in your browser |
 | `ads-consent` | `on` (accepted ads) or `off` (declined) | Know, before the page is shown, whether ads may be loaded | Until you change your choice or clear the site's data |
-| `consent.v1` | Your ad choice, the date and time of that choice and the version of this policy | Record when and how you consented or declined, and ask again when needed | Until you change your choice or clear the site's data; you are asked again after 12 months |
+| `consent.v1` | A record in the form `{v, ads, ts, policy}`: format version (`1`), your ad choice (`true` = accepted, `false` = declined), date and time of the choice (`ts`) and the version of this policy (`v1`) | Record when and how you consented or declined, and ask again when needed | Until you change your choice or clear the site's data; you are asked again after 12 months, when this policy gets a new version, or if the record is incomplete or does not match `ads-consent` |
 
 This information is strictly necessary for features you use (theme and consent management), so it is active even without consent to ads. Legal basis: legitimate interest in providing the features the visitor requests and the obligation to keep a record of consent (LGPD, art. 7, IX, and art. 8, §2; GDPR art. 6(1)(c) and (f) where applicable).
+
+If your browser blocks local storage, nothing is stored: your choice applies only to the open page and the notice appears again on the next one. If JavaScript is turned off, the notice does not appear, nothing is stored and no ads are loaded.
 
 ### 3.2 Technical access logs (hosting by Vercel)
 
@@ -228,7 +232,7 @@ The site is hosted by **Vercel Inc.** (United States). As with any website, when
 
 The site shows ads from **Google AdSense**, provided by Google LLC (United States) and, in the European Economic Area and Switzerland, by Google Ireland Limited.
 
-**Nothing is loaded before you choose.** On your first visit, ad spaces are empty and the site shows a notice with three equally prominent options: **Accept**, **Decline** and **Customize**. No option is pre-selected, and continuing to browse does not count as consent.
+**Nothing is loaded before you choose.** On your first visit, ad spaces are empty and the site shows a notice with three equally prominent options: **Decline**, **Customize** and **Accept**. Under "Customize", the Advertising category is switched off. No option is pre-selected, and continuing to browse does not count as consent.
 
 - **If you decline:** Google's script is never loaded, no advertising cookies are set and none of your data is sent to Google through ads. Ad spaces are no longer shown. All site content remains available.
 - **If you accept:** your browser loads the AdSense script from `pagead2.googlesyndication.com`. From then on, Google and its partners may read and set cookies and similar identifiers in your browser, use web beacons and collect your IP address and device information to serve ads, cap how often they are shown, measure results and prevent fraud. <!-- VERIFY: list of main cookies set (e.g. `__gads`, `__gpi`, `__eoi`, `IDE`) checked in production. -->
@@ -283,8 +287,8 @@ The site links to GitHub (source code and downloads), PayPal and other external 
 ## 4. How to change or withdraw your consent
 
 - Click **"Privacy preferences"** in the footer of any page and choose again. Withdrawing consent is as easy as giving it.
-- If you had accepted and now decline, the page reloads to unload the ad script. Cookies Google already set may remain in your browser until they expire; you can delete them in your browser settings.
-- In the European Economic Area, the United Kingdom and Switzerland, the same panel lets you reopen Google's message to change your choices by purpose and partner.
+- If you had accepted and now decline (with "Decline" or by switching Advertising off under "Customize"), the page reloads to unload the ad script. Cookies Google already set may remain in your browser until they expire; you can delete them in your browser settings.
+- In the European Economic Area, the United Kingdom and Switzerland, once ads have been loaded on the page, the same panel shows a **"Change ad consent (Google)"** button that reopens Google's message so you can change your choices by purpose and partner.
 - Clearing the site's data in your browser removes all choices; the notice appears again on your next visit.
 - You are asked to choose again **after 12 months** or whenever this policy gets a new version.
 

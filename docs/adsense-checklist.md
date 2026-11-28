@@ -31,19 +31,19 @@ Fontes: requisitos de qualificação https://support.google.com/adsense/answer/9
 
 Fontes: LGPD arts. 7º I, 8º, 9º, 18 (https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) · Guia de cookies da ANPD (https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf)
 
-- [ ] Nenhum recurso do Google (script, iframe, pixel, preconnect) carrega antes da escolha.
-- [ ] Botões **Aceitar / Recusar / Personalizar** com mesmo tamanho, cor e peso; alvos ≥ 44×44 px.
-- [ ] Fechar (X), se existir, equivale a Recusar.
-- [ ] Nenhuma opção pré-marcada; navegar não vale como aceite.
-- [ ] 2º nível: categorias **Necessários** (sempre ativos, descritos) e **Publicidade (Google AdSense)** (opt-in).
-- [ ] Recusar grava `ads-consent=off` + `consent.v1` e **nunca** injeta `adsbygoogle.js`.
-- [ ] Aceitar grava `ads-consent=on` + `consent.v1` e só então injeta o script.
-- [ ] `consent.v1` = `{"v":1,"ads":"on"|"off","ts":"<ISO-8601>","policy":"v1"}`.
-- [ ] Banner reaparece se: não há registro, `ts` > 12 meses ou `policy` ≠ versão atual.
-- [ ] Link **"Preferências de privacidade" / "Privacy preferences"** no rodapé de **todas** as páginas, reabrindo o banner.
-- [ ] Revogar um aceite recarrega a página.
-- [ ] Sem JS: banner não aparece e nenhum anúncio carrega.
-- [ ] Bootstrap inline só compara `ads-consent` com literais `'on'`/`'off'` e seta `data-ads` (aprovado pelo Sentinel).
+- [x] Nenhum recurso do Google (script, iframe, pixel, preconnect) carrega antes da escolha. _(código + preview, 2026-11-27)_
+- [x] Botões **Recusar / Personalizar / Aceitar** (mesma ordem em pt e en), todos `btn-secondary`; alvos ≥ 44×44 px. _(código)_
+- [x] Fechar (X), se existir, equivale a Recusar. _(não há X)_
+- [x] Nenhuma opção pré-marcada; navegar não vale como aceite.
+- [x] 2º nível: categorias **Necessários** (sempre ativos, descritos) e **Publicidade (Google AdSense)** (opt-in).
+- [x] Recusar grava `ads-consent=off` + `consent.v1` e **nunca** injeta `adsbygoogle.js`.
+- [x] Aceitar grava `ads-consent=on` + `consent.v1` e só então injeta o script.
+- [x] `consent.v1` = `{"v":1,"ads":true|false,"ts":<epoch ms>,"policy":"v1"}` (formato real gravado por `src/scripts/modules/consent.js:46`; `ads` é booleano e `ts` é número, não ISO). Política descreve esse formato.
+- [x] Banner reaparece se: não há registro, `ts` > 365 dias, `policy` ≠ `data-policy` do banner, ou `ads-consent` não bate com `consent.v1.ads`.
+- [x] Link **"Preferências de privacidade" / "Privacy preferences"** no rodapé de **todas** as páginas, reabrindo o banner.
+- [x] Revogar um aceite recarrega a página.
+- [x] Sem JS: banner não aparece e nenhum anúncio carrega.
+- [x] Bootstrap inline só compara `ads-consent` com literais `'on'`/`'off'` e seta `data-ads` (aprovado pelo Sentinel).
 
 ### 2.2 EEA, Reino Unido e Suíça (CMP do Google, TCF)
 
@@ -52,7 +52,7 @@ Fontes: https://support.google.com/adsense/answer/13554116 · https://support.go
 - [ ] Mensagem "Regulamentações europeias" publicada em AdSense → Privacidade e mensagens, **3 botões** (inclui "Não consentir"), idiomas pt + en.
 - [ ] URLs de política cadastradas: `/privacidade` e `/en/privacy`.
 - [ ] "Maximize message coverage" ativado.
-- [ ] Painel de preferências oferece reabrir a mensagem do Google (`googlefc.showRevocationMessage()`), só se o script já carregou.
+- [x] Painel de preferências oferece reabrir a mensagem do Google (`googlefc.showRevocationMessage()`), só se o script já carregou. _(código)_
 - [ ] Testado com VPN no EEA: TC string gerada e anúncios respeitam a escolha.
 
 ### 2.3 Estados dos EUA
@@ -65,15 +65,15 @@ Fontes: https://support.google.com/adsense/answer/13554116 · https://support.go
 
 Fontes: Políticas de posição de anúncios https://support.google.com/adsense/answer/1346295?hl=pt-BR · Políticas do programa https://support.google.com/adsense/answer/48182?hl=pt-BR
 
-- [ ] Todo anúncio via `<AdSlot>`; nenhuma tag manual fora dele.
-- [ ] Rótulo exato: **"Publicidade"** (pt) / **"Advertisements"** (en). Nunca "recursos", "links úteis", "ofertas".
-- [ ] Nenhum slot no mesmo bloco/card que **Baixar, GitHub, Pix ou PayPal**; regra interna ≥ 150 px de separação vertical e um elemento de conteúdo entre eles.
-- [ ] Nenhum slot dentro de card de projeto, colado ao menu ou logo abaixo do título como se fosse conteúdo.
-- [ ] Nada que incentive clique ("clique nos anúncios", setas, "apoie clicando").
-- [ ] Mobile: no máximo 2 slots por página; nenhum sticky, âncora ou vinheta.
+- [x] Todo anúncio via `<AdSlot>`; nenhuma tag manual fora dele.
+- [x] Rótulo exato: **"Publicidade"** (pt) / **"Advertisements"** (en). Nunca "recursos", "links úteis", "ofertas".
+- [ ] Nenhum slot no mesmo bloco/card que **Baixar, GitHub, Pix ou PayPal**; regra interna ≥ 150 px de separação vertical e um elemento de conteúdo entre eles. **Pendente:** in-feed colado aos botões do 6º card e topo da home colado aos botões do hero (ver `docs/compliance-review.md` A1, M1).
+- [x] Nenhum slot dentro de card de projeto, colado ao menu ou logo abaixo do título como se fosse conteúdo.
+- [x] Nada que incentive clique ("clique nos anúncios", setas, "apoie clicando"). _(código + textos i18n, 2026-11-27)_
+- [x] Mobile: no máximo 2 slots por página; nenhum sticky, âncora ou vinheta. _(código: máx. 2 em /projetos)_
 - [x] **[DECIDIDO 2026-11-27]** Anúncios automáticos (âncora/vinheta) desligados no painel.
-- [ ] Páginas **sem anúncio**: `/privacidade`, `/en/privacy`, aviso legal, contato, 404, qualquer página de redirecionamento externo e projetos com `ads: false`.
-- [ ] `/privacidade` e `/en/privacy` sem `adsbygoogle.js` em nenhuma hipótese (exigência para páginas linkadas pela mensagem de consentimento: https://support.google.com/adsense/answer/10961370).
+- [x] Páginas **sem anúncio**: `/privacidade`, `/en/privacy`, aviso legal, contato, 404, qualquer página de redirecionamento externo e projetos com `ads: false`. _(preview 2026-11-27)_
+- [x] `/privacidade` e `/en/privacy` sem `adsbygoogle.js` em nenhuma hipótese (exigência para páginas linkadas pela mensagem de consentimento: https://support.google.com/adsense/answer/10961370). _(preview 2026-11-27)_
 
 ## 4. CLS
 
