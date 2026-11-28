@@ -8,7 +8,7 @@ A ideia do site é simples: reunir num só lugar ferramentas que hoje estão esp
 
 ## Quem escreve
 
-Sou desenvolvedor e mantenho estes projetos por conta própria, no tempo livre. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. <!-- PREENCHER (lorem ipsum provisório): 2 a 4 frases sobre sua trajetória, áreas de interesse e tecnologias que você mais usa. Ex.: há quanto tempo programa, o que te levou ao código aberto. Apenas fatos verdadeiros. -->
+Sou desenvolvedor full stack em Teresina (PI) e mantenho estes projetos por conta própria, no tempo livre. Programo há cerca de dois anos, com mais experiência em JavaScript e TypeScript, Python e Java, passando por React, React Native, Flutter, Node.js e Flask, e bancos como PostgreSQL, MySQL, SQLite, Firebase e Supabase. Gosto de transformar problemas do dia a dia em ferramentas simples e de compartilhar o que aprendo com a comunidade de código aberto. Meu portfólio fica em https://portfolio-thiagoaraujo.vercel.app/.
 
 Meu perfil no GitHub é [github.com/Thiago-EAJDS](https://github.com/Thiago-EAJDS). É lá que fica todo o código, o histórico de mudanças e as discussões sobre cada projeto.
 
@@ -68,7 +68,7 @@ The idea is simple: bring together tools that are otherwise scattered across rep
 
 ## Who writes this
 
-I am a developer and maintain these projects on my own, in my spare time. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. <!-- FILL IN (temporary lorem ipsum): 2 to 4 sentences about your background, interests and the technologies you use most, e.g. how long you have been programming and what drew you to open source. Facts only. -->
+I am a full-stack developer from Teresina, Brazil, and I maintain these projects on my own, in my spare time. I have been programming for about two years, mostly with JavaScript and TypeScript, Python and Java, working with React, React Native, Flutter, Node.js and Flask, and databases such as PostgreSQL, MySQL, SQLite, Firebase and Supabase. I like turning everyday problems into simple tools and sharing what I learn with the open-source community. My portfolio is at https://portfolio-thiagoaraujo.vercel.app/.
 
 My GitHub profile is [github.com/Thiago-EAJDS](https://github.com/Thiago-EAJDS). All the code, the change history and the discussions about each project live there.
 
