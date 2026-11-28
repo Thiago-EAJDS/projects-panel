@@ -28,3 +28,7 @@ Thumbs.db
 
 # generated at build time from PUBLIC_ADSENSE_CLIENT
 public/ads.txt
+
+.vercel
+.env*
+!.env.example
