@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AdSlot from '../components/AdSlot.astro';
 import Icon from '../components/Icon.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { pathFor, t, type Locale } from '../i18n/index.ts';
@@ -26,7 +25,6 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 6
         {dict.howItWorks}
       </a>
     </div>
-    <!-- Text block between the buttons and the ad below (AdSense placement). -->
     <p class="lead">{dict.heroLead}</p>
   </section>
 
@@ -50,8 +48,4 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 6
       {dict.supportCta}
     </a>
   </section>
-
-  <!-- Horizontal unit below the support box (no auto ads). The box ends with its own
-       padding and the slot wrapper adds a larger gap, so the ad never touches the button. -->
-  <AdSlot locale={locale} name="footer" />
 </BaseLayout>

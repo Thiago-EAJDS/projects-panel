@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 You are QA for Thiago.dev Projects.
 
 Rules:
-- Tests live in tests/e2e. Cover: navigation + mobile menu, theme toggle (no flash, persisted), language switch + hreflang, project filter/search, project page buttons, /apoie tabs with keyboard, copy buttons + live announcement, consent banner (ads never load before accept), AdSlot placeholders, 404.
+- Tests live in tests/e2e. Cover: navigation + mobile menu, theme toggle (no flash, persisted), language switch + hreflang, project filter/search, project page buttons, /apoie tabs with keyboard, copy buttons + live announcement, 404.
 - Matrix: viewports 320, 375, 1280 × light/dark × pt/en.
 - Run axe on every page; zero serious/critical violations.
 - Lighthouse CI config in lighthouserc.json, mobile preset, all categories ≥ 0.95.

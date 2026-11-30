@@ -34,7 +34,6 @@ Pesquisa feita de boa-fé, dentro do escopo abaixo e seguindo esta política, n�
 
 - não faça testes de negação de serviço (DoS), spam ou engenharia social;
 - não acesse, altere ou apague dados que não sejam seus;
-- não interaja com anúncios de forma artificial (cliques ou impressões geradas por teste violam as políticas do Google AdSense);
 - dê tempo razoável para a correção antes de divulgar publicamente.
 
 ## Versões suportadas
@@ -59,12 +58,12 @@ O site é publicado continuamente a partir da branch `main`. Não há releases n
 **Fora do escopo:**
 
 - os projetos listados no site (cada um tem o próprio repositório e a própria política: relate lá);
-- serviços de terceiros: Google AdSense, CMP do Google, PayPal, GitHub, Vercel, Netlify;
-- ausência de headers que a pesquisa decidiu não usar de propósito, como `Cross-Origin-Embedder-Policy` (quebraria os anúncios) — ver `docs/security-research.md`;
+- serviços de terceiros: PayPal, GitHub, Vercel, Netlify;
+- ausência de headers que a pesquisa decidiu não usar de propósito, como `Cross-Origin-Embedder-Policy` — ver `docs/security-research.md`;
 - relatos gerados só por scanners automáticos, sem impacto demonstrado;
 - ataques que exigem acesso físico ou um dispositivo já comprometido.
 
-O site **não tem** backend, login, banco de dados nem formulários. Os IDs `PUBLIC_*` (por exemplo, o ID do AdSense) e a chave Pix exibida na página são públicos por natureza e não são vazamento.
+O site **não tem** backend, login, banco de dados nem formulários. As variáveis `PUBLIC_*` e a chave Pix exibida na página são públicos por natureza e não são vazamento.
 
 ## Recomendações de hardening do repositório (GitHub)
 
@@ -134,15 +133,6 @@ Referências usadas em `docs/security-research.md`:
 - [Astro 5.11 — `experimentalStaticHeaders`](https://astro.build/blog/astro-5110/)
 - [Astro — `security.csp`](https://docs.astro.build/en/reference/configuration-reference/#securitycsp)
 - [Astro — `set:html`](https://docs.astro.build/en/reference/directives-reference/#sethtml)
-
-**Google AdSense e CMP**
-- [AdSense — Content Security Policy](https://support.google.com/adsense/answer/16283098?hl=en)
-- [Google Publisher Tag — Integrate with CSP](https://developers.google.com/publisher-tag/guides/content-security-policy)
-- [Report URI — guia Google AdSense](https://docs.report-uri.com/platforms/google-adsense/)
-- [AdSense — Privacidade e mensagens](https://support.google.com/adsense/answer/10075997)
-- [Ad Manager — FAQ de mensagens europeias](https://support.google.com/admanager/answer/11546682?hl=en)
-- [Funding Choices (CMP)](https://developers.google.com/funding-choices)
-- [Feroot — Funding Choices (scan público)](https://www.feroot.com/trackers-database/funding-choices)
 
 **Hospedagem e pagamentos**
 - [Vercel — security headers](https://vercel.com/docs/headers/security-headers)

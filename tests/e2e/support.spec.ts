@@ -6,7 +6,7 @@ const supportPath = { pt: '/apoie/', en: '/en/support/' } as const;
 
 for (const locale of ['pt', 'en'] as const) {
   test.describe(`/apoie (${locale})`, () => {
-    test('mostra chave Pix e link PayPal; sem AdSlot na página', async ({ page }) => {
+    test('mostra chave Pix e link PayPal', async ({ page }) => {
       await page.goto(supportPath[locale]);
       await expect(page.getByText(donate.pix.key, { exact: true })).toBeVisible();
       // com JS o PayPal fica na 2ª aba
@@ -15,8 +15,6 @@ for (const locale of ['pt', 'en'] as const) {
       const paypal = page.getByRole('link', { name: locale === 'pt' ? 'Doar com PayPal' : /paypal/i });
       await expect(paypal).toHaveAttribute('href', /^https:\/\/www\.paypal\.com\//);
       await expect(paypal).toHaveAttribute('rel', /noopener/);
-      await expect(page.getByRole('complementary', { name: ui[locale].ad })).toHaveCount(0);
-      await expect(page.locator('ins.adsbygoogle')).toHaveCount(0);
     });
 
     test.describe('abas Pix/PayPal (ARIA tabs)', () => {

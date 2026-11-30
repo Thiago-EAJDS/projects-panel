@@ -23,26 +23,7 @@ export const pt = {
     switchTo: 'English',
   },
   footer: {
-    privacyPreferences: 'Preferências de privacidade',
     rights: 'Projetos Open-Source.',
-  },
-  ad: {
-    label: 'Publicidade',
-  },
-  consent: {
-    title: 'Cookies e anúncios',
-    text: 'Usamos o Google AdSense para exibir anúncios. Ele usa cookies e pode personalizar os anúncios. Se você recusar, o site funciona igual, só que sem anúncios.',
-    policyLink: 'Política de privacidade',
-    reject: 'Recusar',
-    customize: 'Personalizar',
-    accept: 'Aceitar',
-    save: 'Salvar escolhas',
-    necessary: 'Necessários',
-    necessaryDesc: 'Guardam o tema escolhido e a sua decisão sobre anúncios, só no seu navegador.',
-    alwaysOn: 'Sempre ativos',
-    ads: 'Publicidade (Google AdSense)',
-    adsDesc: 'Carrega anúncios do Google, que usam cookies e podem ser personalizados.',
-    google: 'Alterar consentimento de anúncios (Google)',
   },
   pages: {
     home: {
@@ -126,7 +107,7 @@ export const pt = {
     },
     privacy: {
       title: 'Política de privacidade',
-      description: 'Como este site trata dados, cookies e anúncios.',
+      description: 'Como este site trata dados e cookies.',
     },
     legal: {
       title: 'Aviso legal',

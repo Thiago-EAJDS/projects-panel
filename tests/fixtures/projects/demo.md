@@ -23,7 +23,6 @@ status: beta
 disclaimer:
   pt: Projeto fictício, apenas para testes.
   en: Fictional project, for tests only.
-ads: true
 ---
 
 ## pt

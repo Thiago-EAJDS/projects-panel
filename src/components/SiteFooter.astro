@@ -25,12 +25,6 @@ const dict = t(locale);
         <li>
           <a href={pathFor({ route: 'legal' }, locale)}>{dict.nav.legal}</a>
         </li>
-        <li class="js-only">
-          <!-- Reopens the consent banner (/scripts/consent.js); hidden without JS. -->
-          <button type="button" data-consent-open>
-            {dict.footer.privacyPreferences}
-          </button>
-        </li>
         <li>
           <ExternalLink href={site.github.url}>GitHub</ExternalLink>
         </li>

@@ -136,11 +136,6 @@ table.tok th { width: 160px; background: #fafafb; }
   .dA .btn { flex: 0 0 auto; }
 }
 
-/* Anúncio A */
-.dA .ad { border: 1px dashed var(--border); border-radius: var(--r-card); padding: var(--sp-2) var(--sp-3) var(--sp-3); }
-.dA .ad-label { margin: 0 0 var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
-.dA .ad-box { min-height: 250px; display: grid; place-items: center; background: repeating-linear-gradient(135deg, transparent 0 10px, var(--border-soft) 10px 11px); color: var(--muted); font-size: var(--fs-sm); text-align: center; padding: var(--sp-3); }
-@container (min-width: 720px) { .dA .ad-box { min-height: 90px; } }
 
 /* =========================================================
    DIREÇÃO B — "Quintal"
@@ -219,11 +214,6 @@ table.tok th { width: 160px; background: #fafafb; }
   .dB .card > .actions { grid-column: 1; display: flex; gap: var(--sp-2); }
 }
 
-/* Anúncio B */
-.dB .ad { border-radius: var(--r-card); border: 1.5px dashed var(--border); padding: var(--sp-2) var(--sp-3) var(--sp-3); }
-.dB .ad-label { margin: 0 0 var(--sp-1); font-size: var(--fs-xs); color: var(--muted); }
-.dB .ad-box { min-height: 250px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--tint); color: var(--muted); font-size: var(--fs-sm); text-align: center; padding: var(--sp-3); }
-@container (min-width: 720px) { .dB .ad-box { min-height: 90px; } }
 
 /* Especímenes tipográficos */
 .spec { background: #fff; border: 1px solid #dcdce2; padding: 16px 20px; display: grid; gap: 6px; }
@@ -338,7 +328,6 @@ table.tok th { width: 160px; background: #fafafb; }
               <a class="btn btn-secondary" href="#a">Ver no GitHub</a>
             </div>
           </article>
-          <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 300 × 250<br>(altura fixa, sem salto de layout)</div></aside>
         </main>
       </div>
     </div>
@@ -369,7 +358,6 @@ table.tok th { width: 160px; background: #fafafb; }
               <a class="btn btn-secondary" href="#a">Ver no GitHub</a>
             </div>
           </article>
-          <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 300 × 250<br>(altura fixa, sem salto de layout)</div></aside>
         </main>
       </div>
     </div>
@@ -403,7 +391,6 @@ table.tok th { width: 160px; background: #fafafb; }
             <a class="btn btn-secondary" href="#a">Ver no GitHub</a>
           </div>
         </article>
-        <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 728 × 90 (altura fixa)</div></aside>
       </main>
     </div>
   </div>
@@ -436,7 +423,6 @@ table.tok th { width: 160px; background: #fafafb; }
             <a class="btn btn-secondary" href="#a">View on GitHub</a>
           </div>
         </article>
-        <aside class="ad" aria-label="Advertisement"><p class="ad-label">Advertisement</p><div class="ad-box">Reserved 728 × 90 (fixed height)</div></aside>
       </main>
     </div>
   </div>
@@ -531,7 +517,6 @@ table.tok th { width: 160px; background: #fafafb; }
               <a class="btn btn-secondary" href="#b">Ver no GitHub</a>
             </div>
           </article>
-          <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 300 × 250<br>(altura fixa, sem salto de layout)</div></aside>
         </main>
       </div>
     </div>
@@ -562,7 +547,6 @@ table.tok th { width: 160px; background: #fafafb; }
               <a class="btn btn-secondary" href="#b">Ver no GitHub</a>
             </div>
           </article>
-          <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 300 × 250<br>(altura fixa, sem salto de layout)</div></aside>
         </main>
       </div>
     </div>
@@ -596,7 +580,6 @@ table.tok th { width: 160px; background: #fafafb; }
             <a class="btn btn-secondary" href="#b">Ver no GitHub</a>
           </div>
         </article>
-        <aside class="ad" aria-label="Publicidade"><p class="ad-label">Publicidade</p><div class="ad-box">Espaço reservado 728 × 90 (altura fixa)</div></aside>
       </main>
     </div>
   </div>
@@ -629,7 +612,6 @@ table.tok th { width: 160px; background: #fafafb; }
             <a class="btn btn-secondary" href="#b">View on GitHub</a>
           </div>
         </article>
-        <aside class="ad" aria-label="Advertisement"><p class="ad-label">Advertisement</p><div class="ad-box">Reserved 728 × 90 (fixed height)</div></aside>
       </main>
     </div>
   </div>
@@ -643,9 +625,9 @@ table.tok th { width: 160px; background: #fafafb; }
     <tr><th>Densidade</th><td>Alta: mais projetos por tela</td><td>Média: menos por tela, leitura calma</td></tr>
     <tr><th>Fontes / peso</th><td>2 famílias variáveis (≈ 2 × 40–60 KB latin)</td><td>1 família variável (≈ 90–110 KB latin)</td></tr>
     <tr><th>Risco</th><td>Amarelo pode parecer "aviso" se usado demais; fica restrito a títulos e logotipo</td><td>Eixo casual em excesso infantiliza; fica restrito a títulos e ao botão Baixar</td></tr>
-    <tr><th>Doações</th><td>Botões Pix/PayPal em primary/secondary, separados de anúncios</td><td>Cor própria (açaí) só para apoio, separada de anúncios</td></tr>
+    <tr><th>Doações</th><td>Botões Pix/PayPal em primary/secondary</td><td>Cor própria (açaí) só para apoio</td></tr>
   </table>
-  <p class="note">Regras comuns às duas: anúncio só via <code>&lt;AdSlot&gt;</code>, rotulado "Publicidade", com altura reservada (250 px mobile, 90 px desktop) e nunca encostado em Baixar/GitHub/Pix/PayPal; alvos de toque de 44 px ou mais; foco visível com cor própria; status sempre com texto além da cor.</p>
+  <p class="note">Regras comuns às duas: alvos de toque de 44 px ou mais; foco visível com cor própria; status sempre com texto além da cor.</p>
 </section>
 </div>
 </body>

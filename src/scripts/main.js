@@ -4,7 +4,6 @@
 // script are allowed. Feature modules live in src/scripts/modules/ and are
 // served at /scripts/<name>.js (src/pages/scripts/[name].js.ts); each one is
 // a small self-contained classic script, loaded only where the page needs it.
-// adsbygoogle.js is injected by consent.js only after "Aceitar".
 
 /** @param {string} name */
 function load(name) {
@@ -16,7 +15,6 @@ function load(name) {
 
 load('theme');
 load('menu');
-load('consent');
 if (document.querySelector('[data-filter]')) load('filter');
 if (document.querySelector('[data-tabs]')) load('tabs');
 if (document.querySelector('[data-copy]')) load('copy');

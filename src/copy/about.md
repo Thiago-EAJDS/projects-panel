@@ -21,18 +21,14 @@ Este site **não hospeda nenhum arquivo para download**. O botão "Baixar" de ca
 O site foi construído para coletar o mínimo possível:
 
 - É um site **estático**: não tem login, cadastro, formulários, banco de dados nem área de comentários.
-- **Não usa ferramentas de análise de audiência** (*analytics*) nem pixels de rastreamento.
+- A única ferramenta de análise de audiência (*analytics*) é a da própria Vercel, apenas para saber de onde vem o público (sou curioso). Sem pixels de rastreamento.
 - As fontes tipográficas são servidas pelo próprio site, sem chamadas a serviços externos.
-- Os anúncios do Google só são carregados **depois que você aceita** no aviso de privacidade. Se você recusar, nenhum script de publicidade é carregado e o site funciona do mesmo jeito.
 
 Os detalhes estão na [Política de privacidade](/privacidade/).
 
 ## Como o site se mantém
 
-Manter projetos de código aberto custa tempo: corrigir erros, acompanhar novas versões de sistemas e dependências, responder dúvidas e escrever documentação. Para ajudar a cobrir esse tempo, o site tem duas fontes de receita:
-
-1. **Anúncios do Google AdSense**, exibidos apenas com o seu consentimento, sempre identificados com o rótulo "Publicidade" e posicionados longe dos botões de download e de doação, para evitar cliques por engano. Eu não escolho os anunciantes individualmente e a exibição de um anúncio não significa que eu recomende o produto anunciado.
-2. **Doações voluntárias** via Pix ou PayPal. Doar é totalmente opcional: não desbloqueia recursos, não dá direito a suporte prioritário e não cria nenhuma obrigação de entrega. Todos os projetos continuam gratuitos para todo mundo, doando ou não.
+Manter projetos de código aberto custa tempo: corrigir erros, acompanhar novas versões de sistemas e dependências, responder dúvidas e escrever documentação. Para ajudar a cobrir esse tempo, o site aceita **doações voluntárias** via Pix ou PayPal. Doar é totalmente opcional: não desbloqueia recursos, não dá direito a suporte prioritário e não cria nenhuma obrigação de entrega. Todos os projetos continuam gratuitos para todo mundo, doando ou não.
 
 ## Independência e marcas de terceiros
 
@@ -70,18 +66,14 @@ This site **does not host any downloadable files**. Each project's "Download" bu
 The site was built to collect as little as possible:
 
 - It is a **static** site: no login, no sign-up, no forms, no database and no comments.
-- It **does not use audience analytics** or tracking pixels.
+- The only audience analytics tool is Vercel's own, just to know where visitors come from (I'm curious). No tracking pixels.
 - Fonts are served by the site itself, with no calls to external font services.
-- Google ads are only loaded **after you accept** in the privacy notice. If you decline, no advertising script is loaded and the site works exactly the same.
 
 The details are in the [Privacy policy](/en/privacy/).
 
 ## How the site is funded
 
-Maintaining open-source projects takes time: fixing bugs, keeping up with new operating system and dependency versions, answering questions and writing documentation. Two sources of income help cover that time:
-
-1. **Google AdSense ads**, shown only with your consent, always marked with the label "Advertisements" and placed away from download and donation buttons to avoid accidental clicks. I do not pick individual advertisers, and an ad being shown does not mean I recommend the advertised product.
-2. **Voluntary donations** via Pix or PayPal. Donating is entirely optional: it does not unlock features, does not entitle you to priority support and does not create any obligation to deliver anything. Every project stays free for everyone, whether they donate or not.
+Maintaining open-source projects takes time: fixing bugs, keeping up with new operating system and dependency versions, answering questions and writing documentation. To help cover that time, the site accepts **voluntary donations** via Pix or PayPal. Donating is entirely optional: it does not unlock features, does not entitle you to priority support and does not create any obligation to deliver anything. Every project stays free for everyone, whether they donate or not.
 
 ## Independence and third-party trademarks
 

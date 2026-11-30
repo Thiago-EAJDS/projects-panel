@@ -61,8 +61,6 @@ const projects = defineCollection({
         featured: z.boolean().default(false),
         status: z.enum(statuses),
         disclaimer: localized.optional(),
-        /** false = no <AdSlot> on this project's pages (policy-risky content). */
-        ads: z.boolean().default(true),
       })
       .strict(),
 });

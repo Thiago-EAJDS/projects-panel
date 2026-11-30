@@ -49,7 +49,7 @@ export default defineConfig({
       })),
     ),
   ],
-  // Exige dist/ de `npm run build:fixtures` (demo + PUBLIC_ADS_PLACEHOLDERS=true).
+  // Exige dist/ de `npm run build:fixtures` (demo).
   // Local: reutiliza um preview já aberto em :4321 (Astro 7 só permite UM preview por projeto).
   webServer: {
     command: `npm run preview -- --host 127.0.0.1 --port ${PORT}`,

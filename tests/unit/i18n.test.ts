@@ -1,8 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { alternatesFor, pathFor, resolvePath, routes } from '../../src/i18n/index.ts';
-import { pt } from '../../src/i18n/pt.ts';
-import { en } from '../../src/i18n/en.ts';
 
 const SITE = 'https://example.com';
 
@@ -30,9 +28,4 @@ test('resolvePath round-trips', () => {
   assert.deepEqual(resolvePath('/en/projects/x-1/'), { ref: { route: 'project', slug: 'x-1' }, locale: 'en' });
   assert.deepEqual(resolvePath('/projetos/'), { ref: { route: 'projects' }, locale: 'pt' });
   assert.equal(resolvePath('/nope/'), null);
-});
-
-test('ad label follows AdSense wording', () => {
-  assert.equal(pt.ad.label, 'Publicidade');
-  assert.equal(en.ad.label, 'Advertisements');
 });

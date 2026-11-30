@@ -59,7 +59,6 @@ Obrigado pelo interesse! Este guia mostra como propor mudanças no **Thiago.dev 
 - **Textos de interface** em `src/i18n/pt.ts` e `src/i18n/en.ts`. Toda página tem versão em pt-BR (`/`) e em inglês (`/en/`).
 - **Cores e espaçamentos** só pelos tokens de `src/styles/global.css` (ver `docs/design-system.md`).
 - **Acessibilidade:** mobile-first desde 320 px, alvos de toque ≥ 44×44 px, WCAG 2.2 AA.
-- **Anúncios** só via `<AdSlot>`, nunca ao lado dos botões Baixar, GitHub, Pix ou PayPal.
 - **Headers de segurança** iguais em `vercel.json`, `netlify.toml` e `public/_headers`. Para regenerar: `npm run build` e depois `npm run headers:write`.
 
 ## Dependências novas

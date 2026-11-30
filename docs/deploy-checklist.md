@@ -30,7 +30,7 @@ concatenar valores, um header pode sair duplicado (ex.: duas CSPs = a interseç�
 
    A saída deve ser vazia.
 4. Confira que não existe `content-security-policy-report-only` (a CSP é enforce).
-5. Repita para um arquivo de `/fonts/` e para `/ads.txt` e confira `cache-control` / `content-type` também 1 vez.
+5. Repita para um arquivo de `/fonts/` e confira `cache-control` / `content-type` também 1 vez.
 
 Se algum header vier duplicado, **não** publique: avise o security-auditor e o Maestro.
 

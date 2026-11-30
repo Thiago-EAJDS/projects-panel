@@ -1,6 +1,6 @@
 # Thiago.dev Projects
 
-Vitrine dos meus projetos open-source: cada projeto tem uma página com descrição, capturas de tela, plataformas e links para o código e para o download no GitHub. O site é **estático** (sem backend, login, banco ou formulários), bilíngue (pt-BR em `/`, inglês em `/en/`) e se sustenta com Google AdSense (só depois do consentimento) e doações via Pix ou PayPal.
+Vitrine dos meus projetos open-source: cada projeto tem uma página com descrição, capturas de tela, plataformas e links para o código e para o download no GitHub. O site é **estático** (sem backend, login, banco ou formulários), bilíngue (pt-BR em `/`, inglês em `/en/`) e se sustenta com doações via Pix ou PayPal.
 
 Repositório: [github.com/Thiago-EAJDS/projects-panel](https://github.com/Thiago-EAJDS/projects-panel)
 
@@ -19,7 +19,7 @@ Requisito: **Node.js 24+**.
 ```bash
 npm ci               # instala exatamente o que está no package-lock.json
 cp .env.example .env # opcional: só PUBLIC_* (ver abaixo)
-npm run dev          # http://localhost:4321 — anúncios viram placeholders
+npm run dev          # http://localhost:4321
 ```
 
 Build de produção:
@@ -51,12 +51,6 @@ Todas são `PUBLIC_*`: valores **públicos por natureza**, que acabam no HTML. E
 | Variável | Para que serve | Padrão |
 |---|---|---|
 | `PUBLIC_SITE_URL` | URL canônica, `https://` e sem barra no final | `https://thiagodev-projects.vercel.app` |
-| `PUBLIC_ADSENSE_CLIENT` | ID do editor AdSense (`ca-pub-...`). Vazio desliga os anúncios. Também gera `public/ads.txt` | vazio |
-| `PUBLIC_ADSENSE_SLOT_TOP` | ID do bloco de anúncio do topo | vazio |
-| `PUBLIC_ADSENSE_SLOT_INFEED` | ID do bloco in-feed | vazio |
-| `PUBLIC_ADSENSE_SLOT_SIDEBAR` | ID do bloco lateral | vazio |
-| `PUBLIC_ADSENSE_SLOT_FOOTER` | ID do bloco do rodapé | vazio |
-| `PUBLIC_ADS_ENABLED` | `true` só no deploy de produção para mostrar anúncios reais | `false` |
 
 ## Deploy
 
@@ -78,7 +72,6 @@ Atalho: copie `src/content/projects/_template.md` para `src/content/projects/<sl
 - [`docs/adding-a-project.md`](docs/adding-a-project.md) — cadastro de projetos
 - [`docs/design-system.md`](docs/design-system.md) — tokens e componentes
 - [`docs/security-research.md`](docs/security-research.md) — pesquisa de CSP, headers e cadeia de suprimentos
-- [`docs/adsense-research.md`](docs/adsense-research.md) — pesquisa sobre AdSense e consentimento
 
 ## Licença
 

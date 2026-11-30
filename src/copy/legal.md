@@ -51,11 +51,7 @@ Se você é titular de uma marca ou de um direito autoral e acredita que algum c
 
 O site contém links para sites de terceiros, como GitHub, PayPal e documentação de outros projetos. Esses sites têm seus próprios termos e políticas de privacidade, e eu não controlo nem me responsabilizo pelo conteúdo, pela disponibilidade ou pelas práticas deles. Todo link externo abre fora deste site.
 
-## 7. Anúncios
-
-O site exibe anúncios do Google AdSense, somente com o seu consentimento (veja a [Política de privacidade](/privacidade/)). Os anúncios são escolhidos pelo Google, sempre identificados com o rótulo "Publicidade" e não representam recomendação minha. Eu não me responsabilizo por produtos, serviços ou ofertas anunciados; qualquer relação que você tenha com um anunciante é só entre você e ele.
-
-## 8. Doações
+## 7. Doações
 
 As doações por Pix ou PayPal são **voluntárias** e funcionam como um apoio ao trabalho de manutenção dos projetos. Por isso:
 
@@ -67,15 +63,15 @@ As doações por Pix ou PayPal são **voluntárias** e funcionam como um apoio a
 
 Os pagamentos são processados pelo PayPal ou pelo seu banco, sob os termos desses serviços. O site não recebe dados de pagamento.
 
-## 9. Precisão das informações
+## 8. Precisão das informações
 
 Procuro manter as descrições, requisitos e instruções corretos e atualizados, mas o conteúdo pode conter erros ou ficar desatualizado, principalmente depois de mudanças em sistemas ou serviços de terceiros. Em caso de dúvida, a documentação no repositório de cada projeto é a referência mais atual.
 
-## 10. Mudanças neste aviso
+## 9. Mudanças neste aviso
 
 Este aviso pode ser atualizado quando o site ou os projetos mudarem. A data da última atualização aparece no topo da página.
 
-## 11. Lei aplicável
+## 10. Lei aplicável
 
 Este aviso é regido pelas leis da República Federativa do Brasil. <!-- VERIFICAR: se o dono quiser indicar foro, sugerimos "fica eleito o foro da comarca de Teresina/PI, ressalvado o direito do consumidor de ajuizar ação no foro do seu domicílio". -->
 
@@ -132,11 +128,7 @@ If you own a trademark or copyright and believe that content on this site infrin
 
 The site links to third-party websites such as GitHub, PayPal and other projects' documentation. Those sites have their own terms and privacy policies, and I do not control and am not responsible for their content, availability or practices. Every external link opens outside this site.
 
-## 7. Advertising
-
-The site shows Google AdSense ads, only with your consent (see the [Privacy policy](/en/privacy/)). Ads are selected by Google, always marked with the label "Advertisements" and are not my recommendations. I am not responsible for advertised products, services or offers; any dealings you have with an advertiser are solely between you and that advertiser.
-
-## 8. Donations
+## 7. Donations
 
 Donations via Pix or PayPal are **voluntary** and support the work of maintaining the projects. Therefore:
 
@@ -148,14 +140,14 @@ Donations via Pix or PayPal are **voluntary** and support the work of maintainin
 
 Payments are processed by PayPal or your bank under their own terms. The site does not receive payment data.
 
-## 9. Accuracy of information
+## 8. Accuracy of information
 
 I try to keep descriptions, requirements and instructions accurate and up to date, but content may contain errors or become outdated, especially after changes to third-party systems or services. When in doubt, the documentation in each project's repository is the most current reference.
 
-## 10. Changes to this notice
+## 9. Changes to this notice
 
 This notice may be updated when the site or the projects change. The date of the last update is shown at the top of the page.
 
-## 11. Governing law
+## 10. Governing law
 
 This notice is governed by the laws of the Federative Republic of Brazil. <!-- VERIFY: if the owner wants to set a venue, suggested wording: "the courts of Teresina, Piauí, Brazil, without prejudice to a consumer's right to sue in their place of residence". -->

@@ -12,5 +12,4 @@ Rules:
 - External links: rel="noopener noreferrer", URLs validated by src/lib/url.ts.
 - Every page: title, description, canonical, hreflang, Open Graph, Twitter Card, in both languages.
 - Images via astro:assets with explicit dimensions (no CLS). Fonts self-hosted woff2.
-- Ads only through <AdSlot>, never adjacent to Download/GitHub/Pix/PayPal buttons.
 - Run `npm run build` (must be warning-free) before reporting done.

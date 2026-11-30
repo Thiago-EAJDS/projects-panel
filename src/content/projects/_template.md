@@ -24,7 +24,6 @@ status: ativo # ativo | beta | arquivado
 # disclaimer:
 #   pt: Projeto não afiliado à Empresa X.
 #   en: Not affiliated with Company X.
-ads: true # false = no ads on this project's page
 ---
 
 ## pt

@@ -1,15 +1,13 @@
 ---
 /**
  * Page shell. Head: title, description, canonical, hreflang alternates,
- * OG/Twitter, font preloads. Body: skip link, consent banner (hidden until
- * /scripts/consent.js decides), header, <main>, footer.
+ * OG/Twitter, font preloads. Body: skip link, header, <main>, footer.
  *
- * <html> has no static data-ads: the hashed bootstrap always sets it, so CSS
- * uses `html[data-ads]` as the "scripts run" signal (.js-only, collapsed menu).
+ * <html> has no static data-js: the hashed bootstrap always sets it, so CSS
+ * uses `html[data-js]` as the "scripts run" signal (.js-only, collapsed menu).
  */
 import '../styles/global.css';
 import ThemeBootstrap from '../components/ThemeBootstrap.astro';
-import ConsentBanner from '../components/ConsentBanner.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../config/site.ts';
@@ -29,10 +27,6 @@ const dict = t(locale);
 const siteUrl = Astro.site?.origin ?? site.url;
 const fullTitle = page?.route === 'home' ? site.name : `${title} · ${site.name}`;
 const desc = description ?? dict.meta.defaultDescription;
-// AdSense site verification (meta tag method): no script, so it works under the CSP
-// and before consent. Only a well-formed publisher ID from the env is emitted.
-const adsenseClient = (import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '').trim();
-const adsenseAccount = /^ca-pub-\d{16}$/.test(adsenseClient) ? adsenseClient : null;
 const canonical = page ? new URL(pathFor(page, locale), siteUrl).href : null;
 const alternates = page ? alternatesFor(page, siteUrl) : [];
 const meta = localeMeta[locale];
@@ -50,7 +44,6 @@ const preloadFonts = [
     <ThemeBootstrap />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
-    {adsenseAccount && <meta name="google-adsense-account" content={adsenseAccount} />}
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {alternates.map((a) => (
@@ -80,7 +73,6 @@ const preloadFonts = [
     <a class="skip-link" href="#main">
       {dict.a11y.skipToContent}
     </a>
-    <ConsentBanner locale={locale} />
     <SiteHeader locale={locale} page={page} />
     <main id="main" class="wrap site-main" tabindex="-1">
       <slot />

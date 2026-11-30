@@ -31,7 +31,7 @@ test('scanHtml ignores text that merely looks like a handler', () => {
 test('the three header files carry the same CSP', () => {
   const rules = headerRules('sha256-TEST');
   const csp = Object.values(rules[0]?.headers ?? {})[0] ?? '';
-  assert.match(csp, /script-src 'sha256-TEST' 'strict-dynamic' https:/);
+  assert.match(csp, /script-src 'sha256-TEST' 'strict-dynamic'(;|$)/);
   assert.doesNotMatch(csp, /unsafe-eval/);
   for (const out of [renderVercel(rules), renderNetlify(rules), renderHeadersFile(rules)]) {
     assert.ok(out.includes(csp.replaceAll('"', '\\"')) || out.includes(csp));

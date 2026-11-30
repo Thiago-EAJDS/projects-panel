@@ -24,26 +24,7 @@ export const en: Dictionary = {
     switchTo: 'Português',
   },
   footer: {
-    privacyPreferences: 'Privacy preferences',
     rights: 'Open-Source Projects.',
-  },
-  ad: {
-    label: 'Advertisements',
-  },
-  consent: {
-    title: 'Cookies and ads',
-    text: 'We use Google AdSense to show ads. It uses cookies and may personalize the ads. If you decline, the site works the same, just without ads.',
-    policyLink: 'Privacy policy',
-    reject: 'Decline',
-    customize: 'Customize',
-    accept: 'Accept',
-    save: 'Save choices',
-    necessary: 'Necessary',
-    necessaryDesc: 'Stores your theme and your ad choice, only in your browser.',
-    alwaysOn: 'Always on',
-    ads: 'Advertising (Google AdSense)',
-    adsDesc: 'Loads Google ads, which use cookies and may be personalized.',
-    google: 'Change ad consent (Google)',
   },
   pages: {
     home: {
@@ -127,7 +108,7 @@ export const en: Dictionary = {
     },
     privacy: {
       title: 'Privacy policy',
-      description: 'How this site handles data, cookies and ads.',
+      description: 'How this site handles data and cookies.',
     },
     legal: {
       title: 'Legal notice',

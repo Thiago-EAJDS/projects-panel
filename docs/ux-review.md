@@ -3,41 +3,21 @@
 **Revisor:** Prism (ux-reviewer) · **Data:** 2026-11-27 · **Base:** `main` (a6a9b87) + HTML servido em `http://127.0.0.1:4321` (build:fixtures)
 **Método:** leitura de `src/` (layout, componentes, views, `global.css`, `src/scripts/modules/*`), `curl` das rotas pt/en, cálculo de contraste dos tokens nos 2 temas. Sem renderização visual: itens marcados **(verificar em 320 px)** pedem confirmação do qa-tester com Playwright.
 
+> Nota (30/11/2026): os anúncios e o banner de consentimento foram removidos do site. Os achados sobre eles foram retirados desta revisão (contagens ajustadas); a numeração original dos demais foi mantida.
+
 ## Resumo
 
 | Severidade | Qtde |
 |---|---|
 | Blocker | 0 |
-| Major | 6 |
-| Minor | 13 |
+| Major | 2 |
+| Minor | 9 |
 
 Nenhum bloqueio de entrega. A base está sólida: skip link funcional, landmarks corretos, tabs ARIA completas (roving tabindex, setas, Home/End), menu com `aria-expanded`/`aria-controls` + Escape, toast `role="status"`, filtros com `<fieldset>/<legend>` e foco visível nos chips, `prefers-reduced-motion` global, alvos de 44 px nos botões/links principais, contraste de texto ≥ 4,5:1 em todos os pares dos dois temas. Cópia de doação sem linguagem de venda e com aviso claro de "sem contrapartida".
 
 ---
 
 ## Major
-
-### M1. Banner de consentimento pode cobrir o elemento focado — WCAG 2.4.11 Focus Not Obscured (Minimum)
-- `src/styles/global.css:239` (reserva só `padding-bottom` no `body`) e `:1463-1481` (`.consent` fixo no rodapé); `src/scripts/modules/consent.js:52-54`.
-- Com o banner aberto, ao navegar por Tab o navegador rola o elemento focado para dentro da viewport, mas não desconta a área fixa: links/botões perto da borda inferior ficam inteiramente atrás do banner.
-- **Correção:** definir a variável no `<html>` e usar `scroll-padding`:
-  - `consent.js` → `document.documentElement.style.setProperty('--consent-h', …)` (e `removeProperty` no `close`).
-  - `global.css` → `html { scroll-padding-bottom: calc(var(--consent-h, 0px) + var(--space-4)); }` e manter o `padding-bottom` lendo a mesma variável. No desktop (≥ 760 px) somar o `bottom: var(--space-4)` do banner ao valor reservado.
-
-### M2. Foco se perde ao decidir no banner da primeira visita — WCAG 2.4.3 Focus Order
-- `src/scripts/modules/consent.js:73-78` (`close`) + `:161` (`open(false)` não grava `opener`).
-- Na primeira visita o usuário de teclado entra no banner (é o 2º item do DOM, após o skip link), clica Recusar/Aceitar, o banner recebe `hidden` e o foco cai no `<body>`; o próximo Tab recomeça do topo, sem contexto.
-- **Correção:** em `close()`, se não houver `opener` e o foco estava dentro do banner, enviar o foco para `#main` (já tem `tabindex="-1"`): `if (!opener && banner.contains(document.activeElement)) document.getElementById('main')?.focus();` — fazer isso **antes** de `banner.hidden = true`.
-
-### M3. Copy promete "sem rastreamento" mas o site usa AdSense com cookies — Nielsen #2 (correspondência com o mundo real) / confiança / risco LGPD
-- `src/i18n/pt.ts:57` "Sem cadastro e sem rastreamento"; `src/i18n/en.ts:58` "No sign-up and no tracking".
-- Após "Aceitar", o Google usa cookies e pode personalizar anúncios; a promessa da home contradiz o banner e a política de privacidade.
-- **Correção:** pt "Sem cadastro. Anúncios só se você aceitar." · en "No sign-up. Ads only if you accept." (alinhar com monetization-compliance).
-
-### M4. Botões do banner em 3 colunas estouram em 320 px e em zoom 200% — WCAG 1.4.10 Reflow **(verificar em 320 px)**
-- `src/styles/global.css:1577-1586` (`grid-template-columns: repeat(3, minmax(0, 1fr))`, `padding-inline: 8px`).
-- Em 320 px cada coluna tem ≈ 90 px; "Personalizar" em 14 px/700 + 16 px de padding passa disso e, por ser palavra única, não quebra: texto vaza/corta. Em zoom 200% num viewport de 640 px o efeito é o mesmo. Em pt também "Salvar escolhas" ocupa linha inteira (ok).
-- **Correção:** `grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));` — vira 1 coluna empilhada quando não cabe, mantendo o mesmo peso visual entre Recusar/Personalizar/Aceitar (decisão de design preservada).
 
 ### M5. Cabeçalho apertado em 320 px no idioma EN — WCAG 1.4.10 Reflow / alvos **(verificar em 320 px)**
 - `src/components/SiteHeader.astro:51-70`; `src/styles/global.css:472-535` e `:187-191`.
@@ -78,11 +58,6 @@ Nenhum bloqueio de entrega. A base está sólida: skip link funcional, landmarks
 - Inconsistente com os demais links externos (mesma aba). Quem chega ao link por Tab/lista de links não ouve o aviso.
 - **Correção:** remover `target="_blank"` (consistência) e ajustar a copy para "Abre o site do PayPal…"; ou manter e incluir `<span class="sr-only">(abre em nova aba)</span>` / "(opens in a new tab)".
 
-### m6. Switch de anúncios com 32 px de altura
-- `src/styles/global.css:1546-1557`.
-- Atende 2.5.8 (24 px) e o `<label>` também ativa, mas fica abaixo da regra do projeto (≥ 44 px).
-- **Correção:** `margin: 6px 0` → envolver/estender área com `padding` ou `::after` de 44 px; ou altura 44 px com trilho visual de 32 px via `background-clip`.
-
 ### m7. Toast pode cobrir o botão "Copiar" focado no mobile
 - `src/styles/global.css:1361-1366` (fixo, centralizado embaixo).
 - Some em 4 s e não é interativo, mas pode esconder o botão que acabou de receber foco se ele estiver na base da tela.
@@ -93,11 +68,6 @@ Nenhum bloqueio de entrega. A base está sólida: skip link funcional, landmarks
 - Escape funciona; clique fora não. Nielsen #3 (controle do usuário).
 - **Correção:** `document.addEventListener('click', e => { if (open && !button.contains(e.target) && !list.contains(e.target)) set(false); })`.
 
-### m9. Anúncio "top" entre o título e a busca em /projetos
-- `src/views/ProjectsView.astro:39`.
-- No mobile o usuário rola ~140 px de anúncio antes da tarefa principal (buscar). Nielsen #8 (foco no essencial).
-- **Correção:** mover o `AdSlot top` para depois do `.results-count` (antes da lista). Continua longe de Baixar/GitHub (o card começa pelo título). Validar com monetization-compliance.
-
 ### m10. Termos inconsistentes: "Tags" × "Assunto"
 - `src/i18n/pt.ts:88` "Tags" (card/detalhe) × `:75` "Assunto" (filtro); `en.ts:89` "Tags" × `:76` "Topic".
 - **Correção:** usar um termo só: pt "Assuntos" / en "Topics" nos dois lugares.
@@ -105,16 +75,6 @@ Nenhum bloqueio de entrega. A base está sólida: skip link funcional, landmarks
 ### m11. Nome do autor grafado de dois jeitos
 - `src/i18n/pt.ts:53` e `src/i18n/en.ts:54` "Thiago Araujo" × "Araújo" em `:4`/`:5` e no QR do Pix.
 - **Correção:** "Thiago Araújo" em todos.
-
-### m12. Texto do banner com referente ambíguo
-- `src/i18n/pt.ts:34`, `src/i18n/en.ts:35` — "anúncios, que usa cookies e pode personalizá-los".
-- **Correção:** pt "Usamos o Google AdSense para exibir anúncios. Ele usa cookies e pode personalizar os anúncios. Se você recusar, o site funciona igual, só que sem anúncios." · en "We use Google AdSense to show ads. It uses cookies and may personalize the ads. If you decline, the site works the same, just without ads."
-
-### m13. Descrição EN da categoria "Necessary" lida como ordem
-- `src/i18n/en.ts:42` "Remember your theme and your choice about ads…".
-- **Correção:** "Stores your theme and your ad choice, only in your browser." (pt `:41` já está no indicativo).
-
----
 
 ## Contraste dos tokens (calculado)
 
@@ -145,7 +105,6 @@ Observação: `--focus` contra `--primary`/`--accent` é ≈ 1,1–1,3, mas o `o
 | Componente | Tab | Enter/Espaço | Esc | Setas |
 |---|---|---|---|---|
 | Skip link | 1º item, visível no foco | vai para `#main` | — | — |
-| Banner de consentimento | 2º no DOM (visual embaixo) | ok | — (não modal, aceitável) | — |
 | Menu mobile | ok | abre/fecha | fecha e devolve foco ✓ | — |
 | Tema | ok, `aria-pressed` | alterna | — | — |
 | Filtros | busca → limpar → chips | marca/desmarca, URL atualizada | — | — |
@@ -153,5 +112,5 @@ Observação: `--focus` contra `--primary`/`--accent` é ≈ 1,1–1,3, mas o `o
 | Copiar | ok | copia + toast | — | — |
 
 ## Fora do escopo / a confirmar
-- Renderização real em 320/375 px nos 2 idiomas e 2 temas (M4, M5) e zoom de texto 200% → qa-tester (Playwright + axe).
-- Teste com NVDA/TalkBack para M1, M2, m1, m2.
+- Renderização real em 320/375 px nos 2 idiomas e 2 temas (M5) e zoom de texto 200% → qa-tester (Playwright + axe).
+- Teste com NVDA/TalkBack para m1, m2.

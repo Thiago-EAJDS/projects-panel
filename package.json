@@ -7,9 +7,7 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "predev": "node scripts/gen-ads-txt.ts",
     "dev": "astro dev",
-    "prebuild": "node scripts/gen-ads-txt.ts",
     "build": "astro build",
     "postbuild": "node scripts/security-headers.ts",
     "build:fixtures": "node scripts/build-fixtures.ts",

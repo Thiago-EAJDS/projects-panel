@@ -18,7 +18,7 @@ Nenhuma cor, tamanho ou sombra solta no código: se faltar um token, adicione-o 
 
 ## 1. Princípios
 
-1. **Baixar é verde, apoiar é roxo, anúncio é neutro.** Cada intenção tem uma cor e nunca empresta a do outro.
+1. **Baixar é verde, apoiar é roxo.** Cada intenção tem uma cor e nunca empresta a do outro.
 2. **Cor nunca é o único sinal.** Status, estado ativo e erros têm texto e/ou ícone.
 3. **Compacto, não apertado.** Densidade de catálogo, mas todo alvo de toque tem ≥ 44 × 44 px.
 4. **Sem decoração gratuita.** Uma sombra, um nível de elevação extra, nada de gradientes.
@@ -36,10 +36,10 @@ Valores aprovados da direção B, com dois ajustes descritos em 2.3.
 |---|---|---|---|
 | `bg` | `#F2F5EE` | `#121A15` | Fundo da página |
 | `surface` | `#FFFFFF` | `#1B2620` | Cards, header, painéis |
-| `surface-2` | `#F7FAF5` | `#24322A` | Elevado: banner de consentimento, menu aberto |
-| `tint` | `#E4EFE3` | `#22322A` | Fundos suaves: pílula de status, item de nav ativo, área do anúncio |
+| `surface-2` | `#F7FAF5` | `#24322A` | Elevado: menu aberto |
+| `tint` | `#E4EFE3` | `#22322A` | Fundos suaves: pílula de status, item de nav ativo |
 | `text` | `#1B2A21` | `#E8EFE9` | Texto principal |
-| `muted` | `#4E5E53` | `#A3B3A8` | Texto secundário, metadados, rótulo "Publicidade" |
+| `muted` | `#4E5E53` | `#A3B3A8` | Texto secundário, metadados |
 | `primary` | `#1E6B45` | `#7FD3A4` | Ação principal (Baixar), links, tab ativa |
 | `primary-hover` | `#17573A` | `#9BE0BA` | Hover/active do primary |
 | `on-primary` | `#FFFFFF` | `#121A15` | Texto sobre `primary` |
@@ -110,7 +110,7 @@ Calculado com a fórmula de luminância relativa da WCAG. Mínimos: texto 4,5:1;
 
 ### 2.4 Regras de uso
 
-- `accent` aparece **somente** em: botão de apoio, link "Apoiar" do header, página Apoiar, blocos Pix/PayPal. Nunca em Baixar, tags, status ou anúncios.
+- `accent` aparece **somente** em: botão de apoio, link "Apoiar" do header, página Apoiar, blocos Pix/PayPal. Nunca em Baixar, tags ou status.
 - `primary` e `success` são ambos verdes. Status sempre leva ícone e palavra ("Estável").
 - Links em texto corrido: `primary` + sublinhado. Sublinhado não é removido no hover.
 - `accent` amarelo, gradientes e cores fora desta tabela não existem.
@@ -133,7 +133,7 @@ Não há fonte mono própria: blocos de código usam `ui-monospace, "Cascadia Mo
 
 | Token | rem | px | Uso | Família / peso | Altura de linha |
 |---|---|---|---|---|---|
-| `text-xs` | 0.8125 | 13 | Rótulo "Publicidade", chips | Atkinson 400 | 1.4 |
+| `text-xs` | 0.8125 | 13 | Chips | Atkinson 400 | 1.4 |
 | `text-sm` | 0.875 | 14 | Metadados, status, dt | Atkinson 400/700 | 1.45 |
 | `text-base` | 1 | 16 | Corpo, botões | Atkinson 400 / 700 | 1.5 |
 | `text-md` | 1.25 | 20 | Subtítulos, logotipo | Bricolage 700 | 1.25 |
@@ -214,8 +214,8 @@ Preload só dos dois arquivos latin normal (`<link rel="preload" as="font" type=
 
 | Token | Valor | Uso |
 |---|---|---|
-| `radius-ctl` | 6 px | Botões, campos, tabs, toast, área do anúncio |
-| `radius-card` | 10 px | Cards, banner de consentimento |
+| `radius-ctl` | 6 px | Botões, campos, tabs, toast |
+| `radius-card` | 10 px | Cards |
 | `radius-pill` | 9999 px | **Só** chips e seletor de idioma |
 
 ### 4.3 Elevação
@@ -224,7 +224,7 @@ Preload só dos dois arquivos latin normal (`<link rel="preload" as="font" type=
 |---|---|---|
 | 0 | Sem sombra, `border-soft` 1 px | Card no fundo `bg` |
 | 1 | `shadow-1` + `surface` | Card (padrão), header fixo ao rolar |
-| 2 | `shadow-1` + `surface-2` + borda `border-soft` | Banner de consentimento, toast |
+| 2 | `shadow-1` + `surface-2` + borda `border-soft` | Toast |
 
 Sem "borda prateleira" e sem segunda sombra.
 
@@ -233,7 +233,7 @@ Sem "borda prateleira" e sem segunda sombra.
 | Token | Valor |
 |---|---|
 | `duration-fast` | 120 ms (hover, foco) |
-| `duration-base` | 200 ms (toast, banner entrando) |
+| `duration-base` | 200 ms (toast) |
 | `ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` |
 
 Com `prefers-reduced-motion: reduce`, durações viram 0 ms. Nada se move sem ação do usuário.
@@ -338,62 +338,7 @@ Pílula: fundo `tint`, raio pílula, `text-sm` 700, ícone 14 px + palavra.
 | Beta | `warning` | triângulo | Beta / Beta |
 | Arquivado | `muted` | caixa | Arquivado / Archived |
 
-### 6.6 AdSlot
-
-Único caminho para anúncios (`<AdSlot>`). Só renderiza o anúncio real após consentimento; antes disso e em `npm run dev` mostra o placeholder com a mesma altura.
-
-| Parte | Especificação |
-|---|---|
-| Container | `<aside aria-label="Publicidade">` (en: `aria-label="Advertisements"`), borda tracejada `border` 1 px, `radius-card`, padding `space-2 space-3 space-3` |
-| Rótulo | Texto visível "Publicidade" / "Advertisements", `muted` `text-xs`, acima do anúncio |
-| Área | Fundo `tint`, `radius-ctl`, **altura reservada por posição** (tabela abaixo; o rótulo fica fora dela). `overflow: hidden`. (Ledger) |
-| Distância | Nunca adjacente a Baixar/GitHub/Pix/PayPal: no mínimo `space-6` (32 px) e um elemento de conteúdo entre eles. Nunca dentro de um card de projeto |
-| Proibido | Imitar card de projeto ou botão; usar `primary`/`accent`; texto "Baixar" perto; `position: sticky`/`fixed`; cobrir conteúdo |
-
-**Alturas reservadas por posição (Ledger).** `min-height` no contêiner e tamanho fixo no `<ins>` com `data-full-width-responsive="false"`, para o anúncio nunca passar da altura reservada (sem CLS):
-
-| Posição | < 720 px | ≥ 720 px | Tamanho-alvo |
-|---|---|---|---|
-| Topo (abaixo do header, antes do conteúdo) | 100 px | 90 px | 320×100 / 728×90 |
-| Entre cards da listagem (no máx. 1 a cada 6 cards) | 250 px | 250 px | 300×250 |
-| Lateral (só ≥ 1024 px, não sticky) | não renderiza | 600 px | 300×600 |
-| Antes do footer (longe de Pix/PayPal/GitHub do footer) | 100 px | 90 px | 320×100 / 728×90 |
-
-**Estados (Ledger):**
-
-| Estado | Comportamento |
-|---|---|
-| Sem decisão / `npm run dev` | Placeholder neutro com a mesma altura: só o rótulo e fundo `tint`. Sem link, sem CTA, sem doação |
-| Recusou | `<html data-ads="off">` (setado pelo bootstrap antes do primeiro paint) e `.ad-slot { display: none }`. Nenhum script do Google |
-| Aceitou, `data-ad-status="unfilled"` | **Não** usar `display: none` no contêiner (gera CLS). Ocultar só o `<ins>` e manter a altura com o placeholder |
-| `PUBLIC_ADS_ENABLED=false` | O build não renderiza slots |
-
-**Limites (Ledger):** no máx. 2 slots por página no mobile. Sem slot em privacidade, aviso legal, 404 e páginas sem conteúdo próprio. Anúncios automáticos (âncora, vinheta e demais formatos automáticos) **desligados** no painel AdSense (decisão do dono). Rótulos aceitos pela política: "Publicidade" e "Advertisements" (não "Advertisement", "Links úteis" ou "Recursos"). Fontes: posição de anúncios, https://support.google.com/adsense/answer/1346295?hl=pt-BR · rótulos, https://support.google.com/adsense/answer/3394713?hl=pt-BR · `data-ad-status`, https://support.google.com/adsense/answer/10762946?hl=en
-
-### 6.7 Banner de consentimento
-
-Aparece em todos os países, fixo no rodapé, sem bloquear a página. **Nenhum script do Google e nenhum anúncio até "Aceitar"** (nem anúncio não personalizado). (Ledger)
-
-**Quando aparece (Ledger):** sem registro de consentimento; registro com mais de **12 meses** (`consent.v1.ts`); ou versão da política diferente da atual (`consent.v1.policy`). Também ao clicar no link fixo do footer "Preferências de privacidade" / "Privacy preferences", presente em todas as páginas (revogação tão fácil quanto consentir, LGPD art. 8º, §5º).
-
-| Parte | Especificação |
-|---|---|
-| Container | `<section role="region" aria-labelledby="...">`, `surface-2`, borda `border-soft`, `radius-card` (cantos inferiores 0 no mobile), `shadow-1`, padding `space-4`, max-width 720 px centralizado. Oculto no HTML; o script o mostra (sem JS: sem banner e sem anúncio). (Ledger) |
-| Título | Atkinson 700 `text-base`: "Cookies e anúncios" / "Cookies and ads" |
-| Texto | `text-sm`, 2 frases no máximo, link "Política de privacidade" em `primary` sublinhado. Precisa nomear o Google AdSense e a finalidade, e dizer que recusar não muda o site. (Ledger) Sugestão: "Usamos o Google AdSense para exibir anúncios, que usa cookies e pode personalizá-los. Se recusar, o site funciona igual, sem anúncios." / "We use Google AdSense to show ads, which uses cookies and may personalize them. If you decline, the site works the same, without ads." |
-| Ações | **Três** botões de **mesmo tamanho, cor e peso** (todos `secondary`, ≥ 44 × 44 px): "Recusar" / "Decline", "Personalizar" / "Customize", "Aceitar" / "Accept". Mesma ordem nos dois idiomas. Nada de aceite destacado, recusa em link ou opção de gerenciar escondida (Guia ANPD: rejeitar com o mesmo destaque do aceitar e opção de gerenciar já no 1º nível). (Ledger) |
-| Personalizar (2º nível) | Expande no próprio banner. Categorias: **Necessários** (sempre ativos, sem controle: tema e registro de consentimento) e **Publicidade (Google AdSense)**, switch **desligado por padrão**. Botão "Salvar escolhas" / "Save choices", também `secondary`. Nada pré-marcado. (Ledger) |
-| Fechar (X) | Evitar. Se existir, equivale a "Recusar". (Ledger) |
-| Após escolher | Grava `localStorage['ads-consent']` (`on`/`off`) e `consent.v1` (`{v, ads, ts, policy}`). Aceitar carrega o AdSense; recusar não carrega nada. Revogar um aceite **recarrega a página** (script carregado não se descarrega). (Ledger) |
-| Teclado | Entra na ordem de foco logo após o skip link; não prende o foco; Esc não fecha sem escolha |
-| Movimento | Entra com fade de `duration-base`; sem movimento com reduced motion |
-| Não cobrir | Enquanto visível, `padding-bottom` no `<body>` igual à altura do banner, para o fim da página continuar alcançável. (Ledger) |
-
-**Camadas do Google após "Aceitar" (Ledger):** no EEA/UK/CH o Google mostra a mensagem TCF da CMP certificada (Privacidade e mensagens). Nos estados dos EUA com lei de privacidade, mostra a mensagem de opt-out (**ativada**, decisão do dono). Essas mensagens são do Google e não seguem este design system. No EEA/UK/CH, o painel "Preferências de privacidade" oferece também "Alterar consentimento de anúncios (Google)", que chama `googlefc.showRevocationMessage()` só se o script já carregou.
-
-Fontes: LGPD arts. 5º XII, 8º e 9º, https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm · Guia orientativo ANPD "Cookies e proteção de dados pessoais" (out/2022), https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais · Exigência de CMP certificada, https://support.google.com/adsense/answer/13554116?hl=en. Detalhes em `docs/adsense-research.md`.
-
-### 6.8 Tabs
+### 6.6 Tabs
 
 Usadas na página de projeto (ex.: Windows / macOS / Linux nas instruções de instalação).
 
@@ -405,7 +350,7 @@ Usadas na página de projeto (ex.: Windows / macOS / Linux nas instruções de i
 | Lista | Borda inferior `border-soft`, rolagem horizontal no mobile |
 | Painel | Padding-top `space-4`, foco programático vai para o painel só se o usuário ativar |
 
-### 6.9 Toast de cópia
+### 6.7 Toast de cópia
 
 Confirma "Copiar chave Pix" e "Copiar comando".
 
@@ -413,7 +358,7 @@ Confirma "Copiar chave Pix" e "Copiar comando".
 |---|---|
 | Container | Fundo `inverse`, texto `on-inverse`, `radius-ctl`, `shadow-1`, padding `space-3 space-4`, `text-sm` 700, ícone 16 px |
 | Posição | Fixo, centralizado acima do rodapé (mobile, 16 px das bordas); canto inferior direito no desktop. Nunca cobre o botão que o originou |
-| Anúncio | Região `role="status"` (`aria-live="polite"`) já presente no DOM, vazia; o script troca o texto |
+| Leitor de tela | Região `role="status"` (`aria-live="polite"`) já presente no DOM, vazia; o script troca o texto |
 | Duração | 4 s, ou até o próximo clique; pausa com hover/foco |
 | Sucesso | Ícone check: "Chave Pix copiada" / "Pix key copied". O botão também troca para "Copiado" por 2 s |
 | Erro | Fundo `surface-2`, borda `danger` 1 px, texto `danger`: "Não foi possível copiar. Selecione a chave e copie manualmente." / "Couldn't copy. Select the key and copy it manually." A chave fica sempre visível e selecionável na página |
@@ -427,7 +372,6 @@ Confirma "Copiar chave Pix" e "Copiar comando".
 - [ ] Todo par novo de texto/fundo calculado e acrescentado à tabela 2.2 antes do merge.
 - [ ] Alvos ≥ 44 × 44 px; foco visível com offset 2 px.
 - [ ] Status e estados com texto ou ícone, não só cor.
-- [ ] Anúncio só via `<AdSlot>`, rotulado, altura reservada, ≥ 32 px e um bloco de conteúdo longe de botões de ação.
 - [ ] Testar em 320 px, 360 px, 768 px e 1280 px, nos dois temas e nos dois idiomas.
 - [ ] `prefers-reduced-motion` desliga transições.
 - [ ] Fontes: só os 6 woff2 de `public/fonts/`, conferidos por `SHA256SUMS`.

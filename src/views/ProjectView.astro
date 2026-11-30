@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AdSlot from '../components/AdSlot.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Icon from '../components/Icon.astro';
 import { contentDomains } from '../config/site.ts';
@@ -129,6 +128,4 @@ const statusIcon = { ativo: 'check', beta: 'alert', arquivado: 'archive' } as co
       </div>
     </div>
   </article>
-
-  <AdSlot locale={locale} name="footer" enabled={data.ads} />
 </BaseLayout>

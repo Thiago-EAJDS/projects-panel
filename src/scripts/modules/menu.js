@@ -1,5 +1,5 @@
 // Mobile menu (/scripts/menu.js): disclosure button with aria-expanded/aria-controls.
-// CSS collapses the list below 900 px only when scripts run (html[data-ads]).
+// CSS collapses the list below 900 px only when scripts run (html[data-js]).
 (function () {
   'use strict';
   const button = document.querySelector('[data-menu-toggle]');

@@ -7,8 +7,7 @@
 
 /**
  * true  = Content-Security-Policy (enforcing). Required for production (security-review H1).
- * false = Content-Security-Policy-Report-Only. Test AdSense in a preview deploy with ads
- *         on before relying on it in production. After a change: `npm run headers:write`.
+ * false = Content-Security-Policy-Report-Only. After a change: `npm run headers:write`.
  */
 export const CSP_ENFORCE = true;
 
@@ -21,13 +20,13 @@ export const BOOTSTRAP_HASH_TOKEN = '{{BOOTSTRAP_HASH}}';
 export function cspDirectives(bootstrapHash: string): string[] {
   const directives = [
     "default-src 'self'",
-    `script-src '${bootstrapHash}' 'strict-dynamic' https:`,
-    // AdSense / Google CMP inject inline styles. Never 'unsafe-inline' in script-src.
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: https:",
+    // Never 'unsafe-inline' in script-src. No third-party scripts, styles, images or frames.
+    `script-src '${bootstrapHash}' 'strict-dynamic'`,
+    "style-src 'self'",
+    "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self' https:",
-    'frame-src https:',
+    "connect-src 'self'",
+    "frame-src 'none'",
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
@@ -69,6 +68,5 @@ export function headerRules(bootstrapHash: string): HeaderRule[] {
     { path: '/*', headers: global },
     { path: '/fonts/*', headers: immutable },
     { path: '/_astro/*', headers: immutable },
-    { path: '/ads.txt', headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
   ];
 }

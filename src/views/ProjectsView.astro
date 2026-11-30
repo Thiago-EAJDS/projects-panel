@@ -5,7 +5,6 @@
  * Filter state lives in the URL (?q=, ?platform=, ?tag=), not in a form.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AdSlot from '../components/AdSlot.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { t, type Locale } from '../i18n/index.ts';
 import { getProjects, type Project } from '../lib/projects.ts';
@@ -90,9 +89,6 @@ const tags = [...tagMap.entries()].sort((a, b) => a[1].localeCompare(b[1], local
       <p class="results-count" role="status" data-filter-status>
         {(projects.length === 1 ? page.resultsOne : page.resultsMany).replace('{n}', String(projects.length))}
       </p>
-      {/* Only ad on this page: after the controls and the result count, before the first card title.
-          No in-feed (it would sit next to Download/GitHub buttons). */}
-      <AdSlot locale={locale} name="top" />
       <ProjectList locale={locale} projects={projects} headingLevel={2} />
     </>
   ) : (

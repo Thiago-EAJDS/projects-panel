@@ -41,7 +41,6 @@ status: ativo
 # disclaimer:
 #   pt: Projeto não afiliado à Receita Federal.
 #   en: Not affiliated with the Brazilian Federal Revenue Service.
-ads: true
 ---
 
 ## pt
@@ -86,7 +85,6 @@ O build **falha** se um campo obrigatório faltar, se o valor for inválido ou s
 | `featured` | não (padrão `false`) | `true`/`false` | Projetos em destaque aparecem primeiro. |
 | `status` | sim | `ativo`, `beta` ou `arquivado` | Escreva em português, sem acento, exatamente assim. |
 | `disclaimer.pt` / `.en` | não | texto | Aviso exibido na página (ex.: "não afiliado a…"). Se usar, preencha os dois idiomas. |
-| `ads` | não (padrão `true`) | `true`/`false` | `false` remove anúncios da página do projeto. Use para conteúdo que possa conflitar com as políticas do AdSense. [CONFERIR COM SCHEMA: o `<AdSlot>` ainda não lê este campo — `src/views/ProjectView.astro`] |
 
 ## Links: a allowlist
 
